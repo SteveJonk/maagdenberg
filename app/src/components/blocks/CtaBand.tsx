@@ -1,81 +1,43 @@
-import Image from "@/components/ui/Image";
-import { Button } from "@/components/ui/Button";
-import { Eyebrow } from "@/components/ui/Eyebrow";
-import { Reveal } from "@/components/ui/Reveal";
-import { Wrap } from "@/components/ui/Wrap";
-import { cn } from "@/lib/cn";
-import { CTA_BAND } from "@/lib/demo-content";
+import { Button } from '@/components/ui/Button';
+import { CtaButton } from '@/components/ui/CtaButton';
+import Image from '@/components/ui/Image';
+import { Wrap } from '@/components/ui/Wrap';
+import { telHref } from '@/lib/site';
+import { toImage } from '@/sanity/image';
+import type { BlockProps } from '@/sanity/types';
 
-export type CtaBandImage = {
-  src: string;
-  alt: string;
-};
+export function CtaBand({ title, body, cta, image, context: { site } }: BlockProps<'ctaBand'>) {
+  const photo = toImage(image, 1200);
+  const { x = 0.5, y = 0.5 } = image.hotspot ?? {};
 
-export type CtaBandCta = {
-  label: string;
-  href: string;
-};
-
-export type CtaBandProps = {
-  image?: CtaBandImage;
-  eyebrow?: string;
-  title?: string;
-  body?: string;
-  primaryCta?: CtaBandCta;
-  secondaryCta?: CtaBandCta;
-};
-
-const DEFAULTS: Required<CtaBandProps> = CTA_BAND;
-
-export function CtaBand({
-  image = DEFAULTS.image,
-  eyebrow = DEFAULTS.eyebrow,
-  title = DEFAULTS.title,
-  body = DEFAULTS.body,
-  primaryCta = DEFAULTS.primaryCta,
-  secondaryCta = DEFAULTS.secondaryCta,
-}: CtaBandProps = {}) {
   return (
-    <section
-      className={cn(
-        "relative overflow-hidden",
-        "after:absolute after:inset-0 after:bg-[linear-gradient(90deg,rgba(30,23,20,0.82),rgba(30,23,20,0.35))]",
-        "max-sm:after:bg-[linear-gradient(180deg,rgba(30,23,20,0.5),rgba(30,23,20,0.86))]",
-      )}
-    >
-      <Image
-        src={image.src}
-        alt={image.alt}
-        fill
-        sizes="100vw"
-        className="object-cover"
-      />
-      <Wrap className="relative z-[2] py-[130px] max-sm:py-[88px]">
-        <Reveal>
-          <Eyebrow light>{eyebrow}</Eyebrow>
-          <h2 className="mb-[22px] max-w-[15ch] text-[clamp(2.1rem,4vw,3.5rem)] text-white">
-            {title}
-          </h2>
-          <p className="mb-[34px] max-w-[46ch] leading-[1.7] text-white/85">
-            {body}
-          </p>
-          <div className="flex flex-wrap gap-[14px]">
-            <Button
-              href={primaryCta.href}
-              variant="primary"
-              className="max-sm:w-full max-sm:flex-1 max-sm:basis-full max-sm:justify-center"
-            >
-              {primaryCta.label}
-            </Button>
-            <Button
-              href={secondaryCta.href}
-              variant="line"
-              className="max-sm:w-full max-sm:flex-1 max-sm:basis-full max-sm:justify-center"
-            >
-              {secondaryCta.label}
-            </Button>
+    <section className='pb-24 lg:pb-28'>
+      <Wrap>
+        <div className='reveal-scale grid overflow-hidden rounded-4xl bg-accent-soft lg:grid-cols-2 lg:rounded-[2.5rem]'>
+          <div className='self-center p-8 sm:p-10 lg:p-14'>
+            <h2 className='mb-4 text-h2 text-heading'>{title}</h2>
+            <p className='mb-8 text-lead text-muted'>{body}</p>
+            <div className='flex flex-wrap gap-3.5'>
+              <CtaButton cta={cta} arrow />
+              <Button href={telHref(site.phone)} variant='outline'>
+                {site.phone}
+              </Button>
+            </div>
           </div>
-        </Reveal>
+          <div className='relative min-h-[260px] bg-linear-135/srgb from-inverse to-accent-strong'>
+            {photo ? (
+              <Image
+                {...photo}
+                alt={photo.alt}
+                fill
+                sizes='(min-width: 1180px) 566px, (min-width: 1024px) 50vw, 100vw'
+                className='object-cover'
+                // The box has no fixed shape, so the browser crops around the hotspot.
+                style={{ objectPosition: `${x * 100}% ${y * 100}%` }}
+              />
+            ) : null}
+          </div>
+        </div>
       </Wrap>
     </section>
   );

@@ -4,11 +4,12 @@ import type { FORM_SETTINGS_QUERY_RESULT } from '@/sanity/sanity.types';
 
 /**
  * Mail sending for `/api/submit-form` and `/api/test-mail`: Mailjet's or
- * Resend's HTTP API, or the client's own SMTP server, picked by Form settings →
+ * Resend's HTTP API, or the client's own SMTP server, picked by Formulierinstellingen →
  * Mail provider.
  *
- * Env wins over the studio settings throughout: a dataset is readable by
- * anyone with the project id, so credentials belong in the environment.
+ * Credentials come from the environment and nowhere else: the dataset is
+ * readable by anyone with the project id. The studio only holds what may be
+ * public, such as the provider and the server name; env wins there too.
  */
 
 export type MailMessage = {
@@ -148,9 +149,8 @@ export function sendMail(transport: MailTransport, message: MailMessage) {
 }
 
 /**
- * Provider, credentials and sender from env + Form settings. `transport` is
- * null when incomplete, and `missing` names what to set (by env var; each also
- * has a field in Form settings).
+ * Provider, credentials and sender from env + Formulierinstellingen. `transport` is
+ * null when incomplete, and `missing` names what to set, by env var.
  */
 export function resolveMailSettings(settings: FORM_SETTINGS_QUERY_RESULT | null) {
   const provider = process.env.MAIL_PROVIDER || settings?.mailProvider || 'mailjet';
@@ -159,8 +159,8 @@ export function resolveMailSettings(settings: FORM_SETTINGS_QUERY_RESULT | null)
   if (provider === 'smtp') {
     const host = process.env.SMTP_HOST || settings?.smtpHost;
     const security = (process.env.SMTP_SECURITY || settings?.smtpSecurity || 'starttls') as SmtpSecurity;
-    const user = process.env.SMTP_USER || settings?.smtpUser || undefined;
-    const password = process.env.SMTP_PASSWORD || settings?.smtpPassword || undefined;
+    const user = process.env.SMTP_USER || undefined;
+    const password = process.env.SMTP_PASSWORD || undefined;
     if (!host) missing.push('SMTP_HOST');
     if (!(security in SMTP_PORTS)) missing.push('SMTP_SECURITY (ssl, starttls or none)');
     // Encrypted servers always want a login; 'none' is for local relays/sinks.
@@ -179,12 +179,12 @@ export function resolveMailSettings(settings: FORM_SETTINGS_QUERY_RESULT | null)
       };
     }
   } else if (provider === 'resend') {
-    const apiKey = process.env.RESEND_API_KEY || settings?.resendApiKey;
+    const apiKey = process.env.RESEND_API_KEY;
     if (!apiKey) missing.push('RESEND_API_KEY');
     else transport = { provider, apiKey };
   } else {
-    const apiKey = process.env.MAILJET_API_KEY || settings?.mailjetApiKey;
-    const apiSecret = process.env.MAILJET_API_SECRET || settings?.mailjetApiSecret;
+    const apiKey = process.env.MAILJET_API_KEY;
+    const apiSecret = process.env.MAILJET_API_SECRET;
     if (!apiKey) missing.push('MAILJET_API_KEY');
     if (!apiSecret) missing.push('MAILJET_API_SECRET');
     if (apiKey && apiSecret) transport = { provider: 'mailjet', apiKey, apiSecret };
@@ -206,5 +206,5 @@ export function resolveMailSettings(settings: FORM_SETTINGS_QUERY_RESULT | null)
 
 /** "Missing mail settings: …" for the response and the logs. */
 export function missingMailMessage(provider: string, missing: string[]) {
-  return `Mail (${provider}) is not configured. Missing: ${missing.join(', ')}. Set these in the hosting environment or in the studio under Form settings.`;
+  return `Mail (${provider}) is not configured. Missing: ${missing.join(', ')}. Set these in the hosting environment.`;
 }

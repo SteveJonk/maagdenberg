@@ -1,16 +1,16 @@
-import type { MouseEventHandler, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { cn } from '@/lib/cn';
+import { newTab } from '@/lib/links';
 import Link from 'next/link';
 
 type ButtonVariant = 'primary' | 'line' | 'outline' | 'quiet';
 
-type ButtonProps = {
+export type ButtonProps = {
   href: string;
   children: ReactNode;
   variant?: ButtonVariant;
   size?: 'md' | 'sm';
   className?: string;
-  onClick?: MouseEventHandler<HTMLAnchorElement>;
 };
 
 const baseClass =
@@ -45,22 +45,9 @@ export function Button({
   variant = 'primary',
   size = 'md',
   className,
-  onClick,
 }: ButtonProps) {
-  return onClick ? (
-    <a
-      href={href}
-      className={buttonClass(variant, size, className)}
-      onClick={onClick}
-    >
-      {children}
-    </a>
-  ) : (
-    <Link
-      href={href}
-      className={buttonClass(variant, size, className)}
-      onClick={onClick}
-    >
+  return (
+    <Link href={href} {...newTab(href)} className={buttonClass(variant, size, className)}>
       {children}
     </Link>
   );

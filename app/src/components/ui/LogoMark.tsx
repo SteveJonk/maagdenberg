@@ -6,7 +6,7 @@ export function LogoMark({ className }: { className?: string }) {
   return (
     <Image
       src='/images/logo.png'
-      alt='van den Maagdenberg Advies en Administratie'
+      alt='van den Maagdenberg Administratie en Advies'
       width={420}
       height={191}
       loading='eager'

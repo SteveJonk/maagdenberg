@@ -1,124 +1,116 @@
-import Image from '@/components/ui/Image';
-import { Button } from '@/components/ui/Button';
-import { Eyebrow } from '@/components/ui/Eyebrow';
+import { FacadeDrawing } from '@/components/sections/FacadeDrawing';
+import { Breadcrumb } from '@/components/ui/Breadcrumb';
+import { CtaButton } from '@/components/ui/CtaButton';
+import { Photo } from '@/components/ui/Photo';
+import { RichText } from '@/components/ui/RichText';
+import { Swirl } from '@/components/ui/Swirl';
 import { Wrap } from '@/components/ui/Wrap';
-import { PAGE_HERO } from '@/lib/demo-content';
-import Link from 'next/link';
-
-export type PageHeroImage = {
-  src: string;
-  alt: string;
-};
-
-export type PageHeroCta = {
-  label: string;
-  href: string;
-};
-
-export type PageHeroProps = {
-  image?: PageHeroImage;
-  breadcrumbLabel?: string;
-  eyebrow?: string;
-  title?: string;
-  titleHighlight?: string;
-  lead?: string;
-  primaryCta?: PageHeroCta;
-  secondaryCta?: PageHeroCta;
-};
-
-const DEFAULTS: Required<PageHeroProps> = PAGE_HERO;
+import { cn } from '@/lib/cn';
+import { breadcrumbTrail, topicId } from '@/lib/links';
+import { toImage } from '@/sanity/image';
+import type { BlockProps } from '@/sanity/types';
 
 export function PageHero({
-  image = DEFAULTS.image,
-  breadcrumbLabel = DEFAULTS.breadcrumbLabel,
-  eyebrow = DEFAULTS.eyebrow,
-  title = DEFAULTS.title,
-  titleHighlight = DEFAULTS.titleHighlight,
-  lead = DEFAULTS.lead,
-  primaryCta = DEFAULTS.primaryCta,
-  secondaryCta = DEFAULTS.secondaryCta,
-}: PageHeroProps = {}) {
+  title,
+  lead,
+  primaryCta,
+  secondaryCta,
+  visual,
+  image,
+  context: { index, page },
+}: BlockProps<'pageHero'>) {
+  const Heading = index === 0 ? 'h1' : 'h2';
+  const breadcrumb = <Breadcrumb trail={breadcrumbTrail(page)} current={page.title} />;
+  // The questions further down the page, as jump links.
+  const topics = page.content?.flatMap((block) => (block._type === 'faqTopics' ? block.topics : []));
+  const jumpLinks = topics?.length ? (
+    <ul className='reveal flex flex-wrap gap-2.5 [--d:.12s]'>
+      {topics.map((topic) => (
+        <li key={topic._key}>
+          <a
+            href={`#${topicId(topic.title)}`}
+            className='inline-block rounded-full border-2 border-heading/15 bg-surface px-5 py-2.5 font-semibold text-heading transition-colors hover:border-heading'
+          >
+            {topic.title}
+          </a>
+        </li>
+      ))}
+    </ul>
+  ) : null;
+  const buttons =
+    primaryCta || secondaryCta ? (
+      <div className='reveal flex flex-wrap gap-3.5 [--d:.18s]'>
+        <CtaButton cta={primaryCta} arrow />
+        <CtaButton cta={secondaryCta} variant='outline' />
+      </div>
+    ) : null;
+
+  if (visual === 'none') {
+    // A contact form right after this slides up over the background.
+    const beforeForm = page.content?.[index + 1]?._type === 'contactForm';
+
+    return (
+      <section
+        className={cn(
+          'relative overflow-hidden bg-linear-to-b/srgb from-surface-alt to-surface pt-10 lg:pt-14',
+          beforeForm ? 'pb-24 lg:pb-28' : 'pb-14 lg:pb-16',
+        )}
+      >
+        <Swirl
+          width={420}
+          className='top-[10px] right-[-60px] z-0 hidden text-accent opacity-30 lg:block'
+        />
+        <Wrap className='relative'>
+          {breadcrumb}
+          <Heading className='reveal mb-6 text-h1 text-heading'>{title}</Heading>
+          <div
+            className={cn(
+              'reveal space-y-[1em] text-[1.15rem] text-muted [--d:.06s]',
+              jumpLinks ? 'max-w-[36rem]' : 'max-w-[38rem]',
+              (jumpLinks || buttons) && 'mb-8',
+            )}
+          >
+            <RichText value={lead} />
+          </div>
+          {buttons}
+          {jumpLinks}
+        </Wrap>
+      </section>
+    );
+  }
+
+  const photo = toImage(image, 1200, 900);
+
   return (
-    <header
-      className={[
-        'relative flex min-h-[74vh] items-end overflow-hidden py-40 pb-[104px]',
-        'max-md:min-h-0 max-md:pt-[150px] max-md:pb-[92px]',
-        'max-sm:pt-[132px] max-sm:pb-[76px]',
-      ].join(' ')}
-    >
-      <Image
-        src={image.src}
-        alt={image.alt}
-        fill
-        priority
-        sizes='100vw'
-        className='object-cover'
-      />
+    <section className='relative overflow-hidden bg-linear-to-b/srgb from-surface-alt to-surface pt-10 pb-20 lg:pt-14 lg:pb-24'>
       <div
-        className='absolute inset-0 bg-[linear-gradient(180deg,rgba(30,23,20,0.52)_0%,rgba(30,23,20,0.2)_42%,rgba(30,23,20,0.68)_100%)]'
         aria-hidden='true'
+        className='pointer-events-none absolute -top-40 -right-32 size-[520px] rounded-full bg-accent/20 blur-3xl'
       />
-      <Wrap className='relative z-[3]'>
-        <nav
-          className='mb-6 flex items-center gap-2.5 text-[0.78rem] text-white/72 max-sm:mb-[18px] max-sm:text-[0.74rem]'
-          aria-label='Kruimelpad'
-        >
-          <Link
-            href='/'
-            className='transition-colors duration-[250ms] ease-brand hover:text-white hover:underline hover:underline-offset-[3px]'
-          >
-            Home
-          </Link>
-          <svg
-            width='11'
-            height='11'
-            viewBox='0 0 14 14'
-            fill='none'
-            aria-hidden='true'
-            className='opacity-60'
-          >
-            <path d='M5 3l4 4-4 4' stroke='currentColor' strokeWidth='1.3' />
-          </svg>
-          <b className='font-medium text-white'>{breadcrumbLabel}</b>
-        </nav>
-        <Eyebrow light>{eyebrow}</Eyebrow>
-        <h1
-          className={[
-            'mb-[22px] max-w-[17ch] text-[clamp(2.5rem,5.6vw,4.6rem)] text-white',
-            'max-sm:mb-[18px] max-sm:max-w-none max-sm:text-[clamp(2.05rem,8.6vw,3.2rem)]',
-            'max-xs:text-[2rem]',
-          ].join(' ')}
-        >
-          {title}
-          {titleHighlight ? (
-            <em className='text-accent italic'>{titleHighlight}</em>
+      <Swirl
+        width={480}
+        className='top-[40px] right-[-90px] z-0 hidden text-accent opacity-30 lg:block'
+      />
+      <Wrap className='relative grid items-center gap-12 lg:grid-cols-[1.1fr_.9fr] lg:gap-16'>
+        <div>
+          {breadcrumb}
+          <Heading className='reveal mb-6 text-h1 text-balance text-heading [--d:.06s]'>
+            {title}
+          </Heading>
+          <div className='reveal mb-9 max-w-[35rem] space-y-[1em] text-[1.15rem] text-muted [--d:.12s]'>
+            <RichText value={lead} />
+          </div>
+          {buttons}
+          {jumpLinks}
+        </div>
+        <div className='reveal relative [--d:.12s]'>
+          {visual === 'drawing' ? (
+            <FacadeDrawing />
+          ) : photo ? (
+            <Photo {...photo} preload className='aspect-[4/3] rounded-br-[7rem] shadow-photo' />
           ) : null}
-        </h1>
-        <p
-          className={[
-            'mb-8 max-w-[50ch] text-[1.06rem] leading-[1.68] text-white/90',
-            'max-sm:mb-[26px] max-sm:max-w-none max-sm:text-[0.97rem]',
-          ].join(' ')}
-        >
-          {lead}
-        </p>
-        <div className='flex flex-wrap gap-[14px]'>
-          <Button
-            href={primaryCta.href}
-            variant='primary'
-            className='max-sm:w-full max-sm:flex-1 max-sm:basis-full max-sm:justify-center'
-          >
-            {primaryCta.label}
-          </Button>
-          <Button
-            href={secondaryCta.href}
-            variant='line'
-            className='max-sm:w-full max-sm:flex-1 max-sm:basis-full max-sm:justify-center'
-          >
-            {secondaryCta.label}
-          </Button>
         </div>
       </Wrap>
-    </header>
+    </section>
   );
 }

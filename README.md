@@ -9,9 +9,8 @@ studio and it is live.
 
 ## What's in it
 
-- **Page builder** — ten blocks, each one CMS-editable, composable in any order
-- **Three pages to start from** — a home page, a content page (`/about`) and a
-  working contact page
+- **Page builder** — 25 blocks in five groups, composable in any order
+- **The approved site** — twelve pages, seeded with their real text and photos
 - **SEO** — per-page meta title, description, OG image and `noindex`, driven
   from the CMS with sensible site-wide fallbacks
 - **Redirects** — managed in the studio, 301 by default, 302/307/308 per redirect
@@ -24,7 +23,7 @@ studio and it is live.
 - **Analytics** — GTM and the Meta pixel, both off until you set an id
 - **Everything in the CMS** — pages, menus and the site's own details, with
   code-level defaults behind every field
-- **Seeding** — one command fills a fresh Sanity project with working content
+- **Seeding** — one command fills an empty dataset with the approved content
 
 ## Setup
 
@@ -46,7 +45,7 @@ npm run dev                   # http://localhost:3333
 cd ../app
 cp .env.example .env          # same project id, plus a write token for seeding
 npm install
-npm run seed                  # site details, forms, the pages and the menus
+npm run seed                  # the approved content; skips what already exists
 npm run dev                   # http://localhost:3000
 ```
 
@@ -94,16 +93,14 @@ care.
 
 ### Site details
 
-Company name, description, phone, email, address, language and footer badges
-live in the CMS, as the **Site information** singleton at the top of the
-studio's menu. They drive the header, the footer, the page title template and
-the structured data.
+Company name, description, phone, email, address, opening hours, language and
+social links live in the CMS, as the **Bedrijfsgegevens** singleton at the top
+of the studio's menu. Blocks never repeat them: the phone buttons, the contact
+panel and the contact options all read from here.
 
-`app/src/lib/site.ts` holds the defaults for all of it, and does the same two
-jobs `demo-content.ts` does for blocks: it is what the front end falls back to
-when a field is empty **or the CMS is unreachable**, *and* it is what
-`npm run seed:site` pushes into Sanity. Replace the constants once and both
-sides move together.
+`app/src/lib/site.ts` holds the defaults: what the front end falls back to when
+a field is empty or the CMS is unreachable, and what `npm run seed` pushes into
+an empty dataset.
 
 Read the resolved values with `getSiteInformation()`
 (`app/src/sanity/site-information.ts`) — never `SITE_DEFAULTS` directly in a
@@ -115,53 +112,48 @@ One detail stays in code: **`SITE_URL`**, from `NEXT_PUBLIC_SITE_URL`. It
 differs per deploy, and `metadataBase`, `robots.txt` and the structured data all
 need it before — or without — a CMS round trip.
 
-### Copy
+### Content
 
-`app/src/lib/demo-content.ts` holds the demo copy for every block, and it does
-two jobs at once: it is what a block falls back to when the CMS has not supplied
-a field, **and** it is what `npm run seed` pushes into Sanity. Replace the
-strings there and both sides move together.
-
-The copy is written for an invented studio ("Fieldnote") so that a seeded site
-reads like a real site instead of a page of lorem ipsum — it is easier to judge
-spacing and hierarchy against sentences of realistic length. It is still filler:
-replace it, along with the matching details in `app/src/lib/site.ts`.
+All page content lives in Sanity; the code holds none of it. `npm run seed`
+puts the approved content (`app/scripts/seed/`) into an empty dataset. It only
+creates what is missing, so running it again never overwrites an editor's work.
 
 ## The blocks
 
-| Block        | What it is                                       |
-| ------------ | ------------------------------------------------ |
-| `hero`       | Full-bleed opener with a cycling image and badge |
-| `pageHero`   | Shorter opener for inner pages, with breadcrumb  |
-| `intro`      | Text and image with a stat row                   |
-| `services`   | Three cards plus an optional dark highlight band |
-| `mediaText`  | Text column beside a supporting photo            |
-| `benefits`   | Icon list beside an image                        |
-| `steps`      | Numbered process with a sticky image             |
-| `faqs`       | Accordion, fed by reusable FAQ documents         |
-| `contactForm`| A form from Forms, with a contact panel beside it |
-| `crossLinks` | Two cards pointing at related pages              |
-| `ctaBand`    | Closing call to action over a photo              |
+| Group | Blocks |
+| ----- | ------ |
+| Opening | `hero`, `pageHero`, `confirmation` |
+| Diensten en bedrijf | `keyFacts`, `services`, `serviceLinks`, `audience`, `team`, `benefits`, `reviews` |
+| Tekst | `mediaText`, `textWithList`, `topics`, `statement`, `highlight`, `infoPanel` |
+| Stappen en antwoorden | `steps`, `switching`, `faqs`, `faqTopics`, `glossary`, `fiscalCalendar` |
+| Contact | `contactForm`, `contactOptions`, `ctaBand` |
+
+Blocks hold content, not styling. Where a block has more than one layout, its
+content decides: `steps` with a photo looks different from `steps` with a lead.
+The studio's field descriptions tell the editor which is which.
+
+Services, people, reviews, questions and forms are documents of their own, which
+blocks refer to. Which services show, and in what order, is set once, in
+**Navigatie**.
+
+**Links** are a page, a section of a page (`#contact`, `#diensten`) or another
+address. `resolveHref` in `app/src/lib/links.ts` is the only place that turns
+one into an href.
 
 ## Adding a block
-
-Four touchpoints, in this order:
 
 1. **`studio/schemaTypes/blocks/<name>Type.ts`** — define the fields
 2. **`studio/schemaTypes/index.ts`** and **`pageBuilderType.ts`** — register it
    so editors can insert it
-3. **`app/src/sanity/queries.ts`** — project any link or reference fields inside
-   `PAGE_QUERY`; a link you forget here arrives as an unresolved reference, and
-   a nested one (inside an object, as on `contactForm`'s panel) needs its own
-   branch
-4. **`app/src/components/PageBuilder.tsx`** — add a `case`, and the component in
-   `app/src/components/blocks/`
-5. **`npm run typegen`** — regenerate the types for the new fields (see
-   [Types](#types))
+3. **`app/src/sanity/queries.ts`** — write its fragment and add it to
+   `PAGE_QUERY`; use the shared `cta`, `richText` and `image` fragments, or a
+   link arrives as an unresolved reference
+4. **`npm run typegen`** — regenerate the types (see [Types](#types))
+5. **`app/src/components/blocks/<Name>.tsx`** — the component, typed with
+   `BlockProps<'<name>'>`, plus a line in `PageBuilder.tsx`; TypeScript reports
+   the block as missing until you add it
 
-Give the component optional props with defaults from `demo-content.ts` and it
-renders before an editor has filled anything in. Unknown block types log a
-warning and render nothing, so a half-built block never breaks a page.
+Unknown block types log a warning in development and render nothing.
 
 ## Types
 
@@ -225,13 +217,13 @@ It is **one graph per page**, with `@id`s pointing at each other, rather than
 separate blocks repeating the same facts:
 
 - `#organization` and `#website` are on every page — the layout renders them
-  from the **Site information** singleton, including its social links
+  from the **Bedrijfsgegevens** singleton, including its social links
   (`sameAs`), with `src/lib/site.ts` as the fallback behind every field
 - each page adds a `WebPage` with its title, description and OG image
-- a page with an `faqs` block is *also* an `FAQPage`, on the same node — two
+- a page with an `faqs` or `faqTopics` block is *also* an `FAQPage`, on the same node — two
   nodes for one URL would claim two pages that do not exist
-- a `pageHero` block's breadcrumb label becomes a `BreadcrumbList`, so the
-  structured data matches the breadcrumb the visitor actually sees
+- the levels above a page (its parent, or Diensten for a service) become a
+  `BreadcrumbList`, from the same function as the visible breadcrumb
 
 Two rules are load-bearing and easy to undo by accident:
 
@@ -290,24 +282,18 @@ build fails, rather than shipping without the redirects.
 Forms are authored in the studio and rendered by one component, so adding a
 field is an editor's job, not a deploy.
 
-- **Forms** (a document) — the fields, the button labels, the confirmation, and
-  where the answers are mailed. Switch **Type** to *In steps* and the same
+- **Formulieren** (a document) — the fields, the button labels, the confirmation, and
+  where the answers are mailed. Switch **Soort** to *In stappen* and the same
   fields spread over several steps with a progress bar and per-step validation.
-- **Form settings** (a singleton) — the shared mail settings, the mail's logo
+- **Formulierinstellingen** (a singleton) — the shared mail settings, the mail's logo
   and colours, and the spam check (off, reCAPTCHA or Turnstile).
 - **`contactForm`** (a block) — drops a form onto a page, with the surrounding
-  copy and an optional contact panel beside it. The form is a *reference*, so
+  copy and the contact details beside it. The form is a *reference*, so
   the same one can appear on several pages and its fields live in one place.
 
 ```bash
-npm run seed:forms      # form settings + a working contact form
-npm run seed:contact    # /contact, the page that renders it
 npm run check:form      # assertions over the layout and the allow-list
 ```
-
-`seed:forms` writes the form document and the shared settings; `seed:contact`
-writes the page that references it, and `seed:nav` points the Contact menu
-items at that page. Run in that order, or let `npm run seed` do it for you.
 
 ### How a submission travels
 
@@ -318,7 +304,7 @@ items at that page. Run in that order, or let `npm run seed` do it for you.
    mail. `npm run check:form` asserts that the query and the renderer agree,
    because if they drift the form quietly stops recording answers.
 3. Answers are rendered into an HTML + plain-text mail (`src/lib/form-mail.ts`)
-   and sent through Mailjet, Resend or the client's own SMTP server (Form settings →
+   and sent through Mailjet, Resend or the client's own SMTP server (Formulierinstellingen →
    Mail provider). `src/lib/mail.ts` is the only provider-specific file:
    `resolveMailSettings` picks the provider and credentials, `sendMail` sends.
 
@@ -330,19 +316,18 @@ a row**, everything else gets its own.
 
 A **hidden** field carries context the visitor never types. Its value may
 contain `{{token}}` placeholders, filled from what the page passes as
-`context` — the starter passes `{{path}}`, so the mail says which page the form
+`context` — the site passes `{{path}}`, so the mail says which page the form
 was sent from. An unknown token is sent empty rather than leaking the raw
 `{{…}}`.
 
 ### Mail and spam settings
 
-The credentials belong in `app/.env`, not in the CMS — a Sanity dataset is
-readable by anyone who knows the project id. The route prefers the environment
-and falls back to Form settings, which is convenient locally and wrong in
-production:
+Credentials exist only in the environment (`app/.env`, or the host's settings).
+The Sanity dataset is readable by anyone who knows the project id, so the studio
+has no fields for them:
 
 ```bash
-MAIL_PROVIDER=          # mailjet | resend | smtp — overrides Form settings
+MAIL_PROVIDER=          # mailjet | resend | smtp — overrides Formulierinstellingen
 MAILJET_API_KEY=        MAILJET_API_SECRET=
 RESEND_API_KEY=
 SMTP_HOST=              SMTP_PORT=          SMTP_SECURITY=   # starttls | ssl | none
@@ -353,7 +338,7 @@ RECAPTCHA_SECRET_KEY=   # only when reCAPTCHA is the spam check
 TURNSTILE_SECRET_KEY=   # only when Turnstile is the spam check
 ```
 
-**Send test mail.** Form settings → Mail has a panel that sends one mail with
+**Testmail versturen.** Formulierinstellingen → E-mail has a panel that sends one mail with
 the *published* settings through `POST /api/test-mail`, and shows the
 provider's error verbatim when it fails ("Invalid login", "Sender not
 validated", …). The route refuses everything unless `MAIL_TEST_SECRET` is set
@@ -364,14 +349,14 @@ the dataset or the studio bundle. The panel posts to `SANITY_STUDIO_SITE_URL`
 
 The spam check is off by default, and while it is off **no third-party script
 is loaded** — same stance as the analytics tags. Pick Google reCAPTCHA v2 or
-Cloudflare Turnstile in Form settings → Spam, put that provider's site key
+Cloudflare Turnstile in Formulierinstellingen → Spam, put that provider's site key
 there (it is public and ships in the page) and its secret in `.env`. Even when
 on, the script is only fetched on a page with a form, once the visitor scrolls
 near it.
 
 A bad or missing token is a rejected submission. Only when the provider itself
 cannot be reached does a submission go through, mailed with an
-`[Unverified]` subject so it can be filtered. The route asks the provider even
+`[Niet gecontroleerd]` subject so it can be filtered. The route asks the provider even
 when the browser sent no token, so a bot cannot fake an outage.
 
 Uploads are capped at 5 MB and travel as mail attachments; nothing is stored.
@@ -559,17 +544,17 @@ app/
     TrackingScripts   GTM + Meta pixel, both opt-in
     JsonLd            renders one structured-data graph
   src/hooks/          scroll, sticky header, mobile nav
-  src/lib/            site defaults, demo copy, link resolution, env,
+  src/lib/            site defaults, link resolution, env,
                       json-ld (schema.org), form-fields + form-mail
   src/sanity/         client, queries, image helpers, metadata mapping,
                       site-information fetch, redirects, generated types
-  scripts/seed/       one file per seeded page, plus the singletons and forms
+  scripts/seed/       the approved pages, documents and photos for `npm run seed`
   scripts/check-jsonld.ts   assertions over the structured data
   scripts/check-form.ts     assertions over the form layout + allow-list
 studio/
   schemaTypes/
     blocks/           one file per block
-    objects/          shared field groups (seo, link, cta)
+    objects/          shared field groups (seo, link, cta, richText)
   tools/              custom studio panels (the media library)
   structure.ts        studio menu and singletons
                       (site information, navigation, footer)
@@ -589,7 +574,7 @@ Configure it once, under **Settings → Secrets and variables → Actions**:
 | Variables      | `SANITY_STUDIO_PROJECT_ID` | yes      | Same project id as `studio/.env`                                   |
 | Variables      | `SANITY_STUDIO_DATASET`    | optional | Defaults to `production`                                           |
 | Variables      | `SANITY_STUDIO_TITLE`      | optional | Defaults to `Studio`                                               |
-| Variables      | `SANITY_STUDIO_SITE_URL`   | optional | Public site address, for "Send test mail" in Form settings          |
+| Variables      | `SANITY_STUDIO_SITE_URL`   | optional | Public site address, for "Testmail versturen" in Formulierinstellingen          |
 | Variables      | `SANITY_STUDIO_HOSTNAME`   | optional | Which `*.sanity.studio` to deploy to; unset reuses the existing one |
 
 None of the `SANITY_STUDIO_*` values is a secret — they ship inside the studio
@@ -616,9 +601,7 @@ is a real secret and stays scanned.
 npm run dev          npm run build        npm run start
 npm run lint         npm run typecheck    npm run typegen
 npm run check:jsonld npm run check:form
-npm run seed         npm run seed:site    npm run seed:forms
-npm run seed:home    npm run seed:about   npm run seed:contact
-npm run seed:nav
+npm run seed
 
 # studio/
 npm run dev          npm run build        npm run deploy
@@ -631,10 +614,8 @@ npm run typegen      npm run schema:extract
   from CMS content. The header and footer degrade gracefully if the CMS is
   unreachable; page content does not, on purpose — an outage should surface as
   an error, not as a silently empty page.
-- Placeholder images live in `app/public/images/`. Replace them with real photos
-  and update the paths in `demo-content.ts`.
 - Sanity reads are cached under one tag (`sanity`, see `src/sanity/fetch.ts`) and refresh at most once a day on their own. To make a publish go live within seconds, per project:
   1. Set `SANITY_REVALIDATE_SECRET` on the host to a long random string.
   2. In sanity.io/manage -> API -> Webhooks, add one: URL `<site>/api/revalidate`, dataset `production`, trigger on create/update/delete, projection `{_type}`, method POST, and the same secret.
 
-  Without the webhook the site still works; edits just take up to a day to appear. **Refresh website** in the studio expires the cache by hand (it needs `SANITY_STUDIO_SITE_URL` in `studio/.env`, and the editor pastes `SANITY_REVALIDATE_SECRET` once).
+  Without the webhook the site still works; edits just take up to a day to appear. **Website verversen** in the studio expires the cache by hand (it needs `SANITY_STUDIO_SITE_URL` in `studio/.env`, and the editor pastes `SANITY_REVALIDATE_SECRET` once).

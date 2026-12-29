@@ -2,32 +2,33 @@ import {defineField, defineType} from 'sanity'
 
 export const seoType = defineType({
   name: 'seo',
-  title: 'SEO',
+  title: 'Zoekmachines',
   type: 'object',
   fields: [
     defineField({
       name: 'title',
-      title: 'Meta Title',
+      title: 'Titel in zoekresultaten',
       type: 'string',
-      validation: (rule) => rule.max(65).warning('May be truncated in search results'),
+      description: 'De bedrijfsnaam komt er vanzelf achter. Leeg = de paginatitel.',
+      validation: (rule) => rule.max(65).warning('Wordt mogelijk afgekapt in zoekresultaten'),
     }),
     defineField({
       name: 'description',
-      title: 'Meta Description',
+      title: 'Omschrijving in zoekresultaten',
       type: 'text',
       rows: 3,
-      validation: (rule) => rule.max(160).warning('May be truncated in search results'),
+      validation: (rule) => rule.max(160).warning('Wordt mogelijk afgekapt in zoekresultaten'),
     }),
     defineField({
       name: 'ogImage',
-      title: 'Open Graph Image',
+      title: 'Afbeelding bij delen',
       type: 'image',
       options: {hotspot: true},
       validation: (rule) => rule.assetRequired(),
     }),
     defineField({
       name: 'noIndex',
-      title: 'No Index',
+      title: 'Verbergen voor zoekmachines',
       type: 'boolean',
       initialValue: false,
     }),

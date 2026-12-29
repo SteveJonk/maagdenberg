@@ -183,42 +183,35 @@ export function faqQuestions(faqs: readonly FaqInput[] | null | undefined): Json
     .filter((faq) => faq?.question && faq?.answer)
     .map((faq) => ({
       '@type': 'Question',
-      name: faq.question!.trim(),
+      // Without the soft hyphens that let a long word break on screen.
+      name: faq.question!.replace(/\u00ad/g, '').trim(),
       acceptedAnswer: { '@type': 'Answer', text: faq.answer!.trim() },
     }));
 }
 
 /** One page-builder block, seen from the outside. */
-type ContentBlock = { _type?: string } & Record<string, unknown>;
+type ContentBlock = { _type?: string; [field: string]: unknown };
 
-/**
- * The questions on a page, from the `faqs` blocks in the page builder. The FAQ
- * entries are references and `PAGE_QUERY` already resolves them, so what
- * arrives here is the question (`title`) with its answer.
- */
-export function pageFaqs(
-  content: readonly ContentBlock[] | null | undefined,
-): FaqInput[] {
-  return (content ?? [])
-    .filter((block) => block?._type === 'faqs')
-    .flatMap((block) => (Array.isArray(block.faqs) ? block.faqs : []))
-    .filter((faq): faq is { title?: string; answer?: string } => Boolean(faq))
-    .map((faq) => ({ question: faq.title, answer: faq.answer }));
+/** The text of a `richText` value; paragraphs become separate lines. */
+export function plainText(value: unknown): string {
+  if (!Array.isArray(value)) return '';
+  return (value as { children?: { text?: string }[] }[])
+    .map((block) => (block.children ?? []).map((span) => span.text ?? '').join(''))
+    .filter(Boolean)
+    .join('\n');
 }
 
 /**
- * The label the `pageHero` block shows in its visible breadcrumb.
- *
- * Structured data should describe what is on the page, so the breadcrumb in
- * the graph follows the one the visitor sees; the page title is the fallback
- * for pages without a `pageHero`.
+ * The questions on a page, from its `faqs` and `faqTopics` blocks.
+ * `PAGE_QUERY` already resolves the references, so what arrives here is the
+ * question (`title`) with its answer.
  */
-export function pageBreadcrumbLabel(
-  content: readonly ContentBlock[] | null | undefined,
-): string | undefined {
-  const hero = (content ?? []).find((block) => block?._type === 'pageHero');
-  const label = hero?.breadcrumbLabel;
-  return typeof label === 'string' && label.trim() ? label.trim() : undefined;
+export function pageFaqs(content: readonly ContentBlock[] | null | undefined): FaqInput[] {
+  return (content ?? [])
+    .flatMap((block) => (block._type === 'faqTopics' ? (block.topics as ContentBlock[]) : [block]))
+    .flatMap((group) => (Array.isArray(group?.faqs) ? group.faqs : []))
+    .filter((faq): faq is { title?: string; answer?: unknown } => Boolean(faq))
+    .map((faq) => ({ question: faq.title, answer: plainText(faq.answer) }));
 }
 
 export type PageInput = {

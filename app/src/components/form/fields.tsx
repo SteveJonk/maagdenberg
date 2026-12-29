@@ -3,49 +3,15 @@ import type { ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 import type { FormFieldDefinition } from '@/lib/form-fields';
 
-/** `stacked` is the roomy page form, `compact` fits a narrow card or sidebar. */
-export type FormFieldVariant = 'stacked' | 'compact';
+const labelClass = 'mb-2 block text-[15px] font-semibold text-heading';
+const controlClass =
+  'w-full rounded-2xl border-2 border-surface-alt bg-surface px-4 py-3 text-[17px] transition focus:border-accent-strong focus:ring-4 focus:ring-accent-strong/15 focus:outline-none';
+const checkClass = 'size-5 shrink-0 cursor-pointer accent-accent-strong';
 
-const controlBase = cn(
-  'w-full rounded-[3px] border border-fg/16 bg-surface text-fg',
-  'transition-[border-color,box-shadow] duration-250 ease-brand placeholder:text-subtle',
-  'focus:border-accent-strong focus:ring-[3px] focus:ring-accent-strong/20 focus:outline-none',
-);
-
-const VARIANTS = {
-  stacked: {
-    wrapper: 'mb-5',
-    label: 'mb-[9px] block text-[0.78rem] font-semibold tracking-[0.1em] text-muted uppercase',
-    control: 'px-[18px] py-4 text-[0.97rem]',
-    caretY: '24px',
-    checkboxWrapper: 'my-1.5 mb-[26px] flex items-start gap-3 max-sm:gap-3.5',
-    checkboxInput:
-      'mt-px size-[22px] shrink-0 cursor-pointer accent-accent-strong max-sm:size-[26px]',
-    checkboxLabel: 'cursor-pointer text-[0.88rem] leading-[1.6] text-muted',
-  },
-  compact: {
-    wrapper: 'mb-4',
-    label: 'mb-2 block text-[0.86rem] font-medium text-fg',
-    control: 'px-[18px] py-[15px] text-[0.95rem]',
-    caretY: '22px',
-    checkboxWrapper: 'my-1 mb-5 flex items-start gap-3',
-    checkboxInput: 'mt-[3px] size-[20px] shrink-0 cursor-pointer accent-accent-strong',
-    checkboxLabel: 'cursor-pointer text-[0.85rem] leading-[1.6] text-muted',
-  },
-} as const satisfies Record<FormFieldVariant, Record<string, string>>;
-
-/**
- * The dropdown chevron, drawn with two gradients so it needs no asset. Built
- * from the theme's `--color-muted`, so recolouring the theme recolours it.
- */
-function selectCaret(offsetY: string) {
-  return {
-    backgroundImage:
-      'linear-gradient(45deg,transparent 50%,var(--color-muted) 50%),linear-gradient(135deg,var(--color-muted) 50%,transparent 50%)',
-    backgroundPosition: `calc(100% - 21px) ${offsetY}, calc(100% - 15px) ${offsetY}`,
-    backgroundSize: '6px 6px, 6px 6px',
-    backgroundRepeat: 'no-repeat',
-  } as const;
+/** Lets the browser fill in what it knows; the field names are the editor's. */
+function autoComplete({ type, name }: FormFieldDefinition) {
+  if (type === 'email' || type === 'tel' || type === 'url') return type;
+  return /^(naam|name)$/i.test(name) ? 'name' : undefined;
 }
 
 /** Turns `[label](href)` in editor copy into a real link. */
@@ -71,108 +37,130 @@ export function linkify(text: string): ReactNode {
   return nodes;
 }
 
-export function FormField({
-  field,
-  variant = 'stacked',
-  idPrefix = 'field',
-}: {
+type FormFieldProps = {
   field: FormFieldDefinition;
-  variant?: FormFieldVariant;
-  idPrefix?: string;
-}) {
-  const styles = VARIANTS[variant];
-  const id = `${idPrefix}-${field.name}`;
-  const controlClass = cn(controlBase, styles.control);
+  idPrefix: string;
+  /** Selected from the start when this dropdown has it as an option. */
+  preselect?: string;
+  /** Shown behind the label of a field that may stay empty. */
+  optionalText: string;
+};
 
-  // Hidden fields are drawn by the renderer itself — it is the only place that
+export function FormField({ field, idPrefix, preselect, optionalText }: FormFieldProps) {
+  const id = `${idPrefix}-${field.name}`;
+
+  // Hidden fields are drawn by the renderer itself: it is the only place that
   // knows the page context their value is filled from.
   if (field.type === 'hidden') return null;
 
   // Checkboxes carry their own label per option, so they skip the field label.
   if (field.type === 'checkbox') {
     return (
-      <>
+      <div className='mb-5 space-y-3 last:mb-7'>
         {(field.checkboxOptions ?? []).map((option, index) => (
-          <div key={option} className={styles.checkboxWrapper}>
+          <div key={option} className='flex items-start gap-3'>
             <input
               type='checkbox'
               id={`${id}-${index}`}
               name={field.name}
               value={option}
               required={field.isRequired}
-              className={styles.checkboxInput}
+              className={cn(checkClass, 'mt-0.5')}
             />
-            <label htmlFor={`${id}-${index}`} className={styles.checkboxLabel}>
+            <label htmlFor={`${id}-${index}`} className='cursor-pointer text-[15px] text-muted'>
               {linkify(option)}
             </label>
           </div>
         ))}
-      </>
+      </div>
+    );
+  }
+
+  const label = (
+    <>
+      {field.label}
+      {field.isRequired || field.type === 'select' ? null : (
+        <span className='font-normal text-muted'> ({optionalText})</span>
+      )}
+    </>
+  );
+
+  if (field.type === 'radio') {
+    return (
+      <fieldset className='mb-5 last:mb-7'>
+        <legend className={labelClass}>{label}</legend>
+        <div className='flex flex-wrap gap-x-6 gap-y-2.5'>
+          {(field.radioOptions ?? []).map((option) => (
+            <label key={option} className='flex cursor-pointer items-center gap-2.5 text-muted'>
+              <input
+                type='radio'
+                name={field.name}
+                value={option}
+                required={field.isRequired}
+                className={checkClass}
+              />
+              {option}
+            </label>
+          ))}
+        </div>
+        {field.helpText ? (
+          <p className='mt-2 text-[14px] text-muted'>{linkify(field.helpText)}</p>
+        ) : null}
+      </fieldset>
     );
   }
 
   return (
-    <div className={styles.wrapper}>
-      <label htmlFor={id} className={styles.label}>
-        {field.label}
+    <div className='mb-5 last:mb-7'>
+      <label htmlFor={id} className={labelClass}>
+        {label}
       </label>
 
       {field.type === 'textarea' ? (
         <textarea
           id={id}
           name={field.name}
+          rows={3}
           required={field.isRequired}
           placeholder={field.placeholder}
-          className={cn(controlClass, 'min-h-[150px] resize-y leading-[1.6]')}
+          className={controlClass}
         />
       ) : field.type === 'select' ? (
         <select
           id={id}
           name={field.name}
           required={field.isRequired}
+          // Without a match or placeholder the browser picks the first option.
           // With a placeholder the empty option is the initial value, so a
-          // required dropdown actually blocks submitting; without one the
-          // browser preselects the first real option.
-          defaultValue={field.placeholder ? '' : undefined}
-          style={selectCaret(styles.caretY)}
-          className={cn(controlClass, 'cursor-pointer appearance-none pr-[46px]')}
+          // required dropdown actually blocks submitting.
+          defaultValue={
+            preselect && field.selectOptions?.includes(preselect)
+              ? preselect
+              : field.placeholder
+                ? ''
+                : undefined
+          }
+          className={cn(controlClass, 'min-h-[54px]')}
         >
           {field.placeholder ? <option value=''>{field.placeholder}</option> : null}
           {(field.selectOptions ?? []).map((option) => (
             <option key={option}>{option}</option>
           ))}
         </select>
-      ) : field.type === 'radio' ? (
-        <div className='flex flex-wrap gap-x-6 gap-y-2.5'>
-          {(field.radioOptions ?? []).map((option) => (
-            <label
-              key={option}
-              className='flex cursor-pointer items-center gap-2.5 text-[0.95rem] text-muted'
-            >
-              <input
-                type='radio'
-                name={field.name}
-                value={option}
-                required={field.isRequired}
-                className='size-[18px] cursor-pointer accent-accent-strong'
-              />
-              {option}
-            </label>
-          ))}
-        </div>
       ) : (
         <input
           type={field.type}
           id={id}
           name={field.name}
+          autoComplete={autoComplete(field)}
           required={field.isRequired}
           placeholder={field.placeholder}
-          className={controlClass}
+          className={cn(controlClass, 'min-h-[54px]')}
         />
       )}
 
       {field.helpText ? (
-        <p className='mt-2 text-[0.82rem] text-subtle'>{linkify(field.helpText)}</p>
+        <p className='mt-2 text-[14px] text-muted'>{linkify(field.helpText)}</p>
       ) : null}
     </div>
   );

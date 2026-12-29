@@ -5,168 +5,132 @@ import {MailTest} from '../tools/MailTest'
 /**
  * Mail and spam settings shared by every `form`. A singleton.
  *
- * Sending goes through Mailjet's or Resend's HTTP API or the client's own SMTP server,
- * picked by `mailProvider` — see the app's `src/lib/mail.ts`.
- *
- * The credentials below are a fallback for local work only. A Sanity dataset
- * is readable by anyone who knows the project id, so in production these
- * belong in the app environment (MAILJET_API_KEY / MAILJET_API_SECRET,
- * RESEND_API_KEY, SMTP_USER / SMTP_PASSWORD), which wins over whatever is stored here.
+ * NO SECRETS HERE. Anyone who knows the project id can read this dataset, so
+ * API keys, the SMTP login and the spam check's secret key exist only in the
+ * app environment: see `app/src/lib/mail.ts` and `app/.env.example`.
  */
 type CaptchaProvider = 'none' | 'recaptcha' | 'turnstile'
 
 /** Mirrors the GROQ fallback in the app's queries.ts. */
 function captchaOf(document?: Record<string, unknown>) {
-  return (document?.captchaProvider ?? (document?.recaptchaEnabled ? 'recaptcha' : 'none')) as CaptchaProvider
+  return (document?.captchaProvider ??
+    (document?.recaptchaEnabled ? 'recaptcha' : 'none')) as CaptchaProvider
 }
 
-/** Site key (public) and secret (fallback for the env var) of one provider. */
-function captchaKeyFields(provider: CaptchaProvider, label: string) {
-  const env = `${provider.toUpperCase()}_SECRET_KEY`
-  return [
-    defineField({
-      name: `${provider}SiteKey`,
-      title: `${label} site key`,
-      type: 'string',
-      group: 'spam',
-      description: 'Public — it ships in the page.',
-      hidden: ({document}) => captchaOf(document) !== provider,
-      validation: (rule) =>
-        rule.custom((field, context) =>
-          captchaOf(context.document) === provider && !field
-            ? `Site key is required when ${label} is the spam check`
-            : true,
-        ),
-    }),
-    defineField({
-      name: `${provider}SecretKey`,
-      title: `${label} secret key`,
-      type: 'string',
-      group: 'spam',
-      description: `Fallback only — prefer ${env} in the app environment.`,
-      hidden: ({document}) => captchaOf(document) !== provider,
-    }),
-  ]
+/** The public half of one provider's keys. The secret half is an environment variable. */
+function siteKeyField(provider: CaptchaProvider, label: string) {
+  return defineField({
+    name: `${provider}SiteKey`,
+    title: `${label}: site key`,
+    type: 'string',
+    group: 'spam',
+    description: `Openbaar. De geheime sleutel hoort in ${provider.toUpperCase()}_SECRET_KEY op de server.`,
+    hidden: ({document}) => captchaOf(document) !== provider,
+    validation: (rule) =>
+      rule.custom((field, context) =>
+        captchaOf(context.document) === provider && !field
+          ? `Vul de site key in om ${label} te gebruiken.`
+          : true,
+      ),
+  })
 }
 
 export const formGeneralSettingsType = defineType({
   name: 'formGeneralSettings',
-  title: 'Form settings',
+  title: 'Formulierinstellingen',
   type: 'document',
   icon: CogIcon,
   groups: [
-    {name: 'mail', title: 'Mail', default: true},
-    {name: 'branding', title: 'Mail design'},
+    {name: 'mail', title: 'E-mail', default: true},
+    {name: 'branding', title: 'Vormgeving e-mail'},
     {name: 'spam', title: 'Spam'},
-    {name: 'text', title: 'Interface text'},
+    {name: 'text', title: 'Vaste teksten'},
   ],
   fields: [
     defineField({
       name: 'adminEmail',
-      title: 'Admin e-mail',
+      title: 'Ontvanger',
       type: 'string',
       group: 'mail',
-      description: 'Default recipient. A form with its own "Recipients" overrides this.',
+      description:
+        'Waar formulieren naartoe gaan. Een formulier met eigen ontvangers gaat voor. Dit adres is openbaar op te vragen; zet een privé-adres in CONTACT_ADMIN_EMAIL op de server.',
       validation: (rule) => rule.required().email(),
     }),
     defineField({
       name: 'fromEmail',
-      title: 'Sender address',
+      title: 'Afzender: adres',
       type: 'string',
       group: 'mail',
       description:
-        'Address the mail is sent from. Must be a sender your mail provider has validated, or it is rejected. Falls back to the admin address.',
+        'Moet bij de mailprovider bekend zijn, anders wordt de mail geweigerd. Leeg = het adres van de ontvanger.',
       validation: (rule) => rule.email(),
     }),
     defineField({
       name: 'fromName',
-      title: 'Sender name',
+      title: 'Afzender: naam',
       type: 'string',
       group: 'mail',
     }),
     defineField({
       name: 'confirmationSubject',
-      title: 'Subject',
+      title: 'Onderwerp',
       type: 'string',
       group: 'mail',
-      description: 'Default subject of the mail to the recipients. A form can override it.',
-      initialValue: 'New message from the website',
+      description: 'Van de mail aan de ontvangers. Een formulier kan een eigen onderwerp hebben.',
+      initialValue: 'Nieuw bericht via de website',
       validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'confirmationMessage',
-      title: 'Message',
+      title: 'Bericht',
       type: 'text',
       rows: 4,
       group: 'mail',
-      description: 'Default intro above the table of answers. A form can override it.',
-      initialValue: 'A new message came in through the website.',
+      description: 'Inleiding boven de antwoorden. Een formulier kan een eigen bericht hebben.',
+      initialValue: 'Er is een nieuw bericht binnengekomen via de website.',
     }),
     defineField({
       name: 'mailProvider',
       title: 'Mail provider',
       type: 'string',
       group: 'mail',
-      description: 'MAIL_PROVIDER in the app environment overrides this.',
+      description:
+        'De inloggegevens staan op de server, niet hier. MAIL_PROVIDER op de server gaat voor deze keuze.',
       options: {
         list: [
           {title: 'Mailjet', value: 'mailjet'},
           {title: 'Resend', value: 'resend'},
-          {title: 'SMTP (own mail server)', value: 'smtp'},
+          {title: 'SMTP (eigen mailserver)', value: 'smtp'},
         ],
         layout: 'radio',
       },
       initialValue: 'mailjet',
     }),
     defineField({
-      name: 'mailjetApiKey',
-      title: 'Mailjet API key',
-      type: 'string',
-      group: 'mail',
-      description: 'Fallback only — prefer MAILJET_API_KEY in the app environment.',
-      hidden: ({document}) => (document?.mailProvider ?? 'mailjet') !== 'mailjet',
-    }),
-    defineField({
-      name: 'mailjetApiSecret',
-      title: 'Mailjet API secret',
-      type: 'string',
-      group: 'mail',
-      description: 'Fallback only — prefer MAILJET_API_SECRET in the app environment.',
-      hidden: ({document}) => (document?.mailProvider ?? 'mailjet') !== 'mailjet',
-    }),
-    defineField({
-      name: 'resendApiKey',
-      title: 'Resend API key',
-      type: 'string',
-      group: 'mail',
-      description: 'Fallback only — prefer RESEND_API_KEY in the app environment.',
-      hidden: ({document}) => document?.mailProvider !== 'resend',
-    }),
-    defineField({
       name: 'smtpHost',
-      title: 'SMTP server',
+      title: 'SMTP-server',
       type: 'string',
       group: 'mail',
-      description: 'E.g. smtp.office365.com or mail.example.com. SMTP_HOST overrides this.',
+      description: 'Bijvoorbeeld smtp.office365.com. SMTP_HOST op de server gaat voor.',
       hidden: ({document}) => document?.mailProvider !== 'smtp',
       validation: (rule) =>
         rule.custom((field, context) =>
           context.document?.mailProvider === 'smtp' && !field
-            ? 'SMTP server is required when SMTP is the mail provider'
+            ? 'Vul de SMTP-server in om via SMTP te versturen.'
             : true,
         ),
     }),
     defineField({
       name: 'smtpSecurity',
-      title: 'Encryption',
+      title: 'Versleuteling',
       type: 'string',
       group: 'mail',
-      description: 'Ask the mail host which one; STARTTLS on port 587 is the most common.',
+      description: 'Vraag dit na bij de mailhost. STARTTLS op poort 587 komt het meest voor.',
       options: {
         list: [
-          {title: 'STARTTLS (usually port 587)', value: 'starttls'},
-          {title: 'SSL/TLS (usually port 465)', value: 'ssl'},
-          {title: 'None (port 25, not recommended)', value: 'none'},
+          {title: 'STARTTLS (meestal poort 587)', value: 'starttls'},
+          {title: 'SSL/TLS (meestal poort 465)', value: 'ssl'},
+          {title: 'Geen (poort 25, niet aan te raden)', value: 'none'},
         ],
         layout: 'radio',
       },
@@ -175,44 +139,16 @@ export const formGeneralSettingsType = defineType({
     }),
     defineField({
       name: 'smtpPort',
-      title: 'Port',
+      title: 'Poort',
       type: 'number',
       group: 'mail',
-      description: 'Leave empty for the usual port of the chosen encryption.',
+      description: 'Leeg = de gebruikelijke poort bij de gekozen versleuteling.',
       hidden: ({document}) => document?.mailProvider !== 'smtp',
       validation: (rule) => rule.integer().min(1).max(65535),
     }),
     defineField({
-      name: 'smtpUser',
-      title: 'SMTP username',
-      type: 'string',
-      group: 'mail',
-      description:
-        'Usually the full e-mail address. Leave empty if the server needs no login. SMTP_USER overrides this.',
-      hidden: ({document}) => document?.mailProvider !== 'smtp',
-    }),
-    defineField({
-      name: 'smtpPassword',
-      title: 'SMTP password',
-      type: 'string',
-      group: 'mail',
-      description:
-        'Fallback only — prefer SMTP_PASSWORD in the app environment. Anything stored here is readable by anyone with the project id.',
-      hidden: ({document}) => document?.mailProvider !== 'smtp',
-      // A warning, not an error: it must stay possible for local work, but an
-      // editor filling it in should see the risk before publishing.
-      validation: (rule) =>
-        rule
-          .custom((field) =>
-            field
-              ? 'Not safe: this password is readable by anyone who knows the project id. Put it in SMTP_PASSWORD on the hosting (Netlify) instead and leave this empty.'
-              : true,
-          )
-          .warning(),
-    }),
-    defineField({
       name: 'mailTest',
-      title: 'Test mail',
+      title: 'Testmail',
       type: 'string',
       group: 'mail',
       // Not data: a panel with the "Send test mail" button. Nothing is ever
@@ -223,41 +159,40 @@ export const formGeneralSettingsType = defineType({
       // Not called `logo`: that field name also exists on siteInformation, and
       // queries that fetch singletons by _id would grow an extra branch.
       name: 'mailLogo',
-      title: 'Logo in the mail',
+      title: 'Logo in de e-mail',
       type: 'image',
       group: 'branding',
-      description: 'Sits at the top of every form mail. Leave empty to show only the sender name.',
+      description: 'Staat boven elke formuliermail. Leeg = alleen de naam van de afzender.',
       validation: (rule) => rule.assetRequired(),
     }),
     defineField({
       name: 'primaryColor',
-      title: 'Accent colour',
+      title: 'Accentkleur',
       type: 'string',
       group: 'branding',
-      description: 'Hex code, e.g. #0f172a. Used for the bar and the accents in the mail.',
+      description: 'Kleurcode, bijvoorbeeld #112370. Voor de balk en de accenten.',
       initialValue: '#0f172a',
-      validation: (rule) => rule.regex(/^#[0-9a-fA-F]{6}$/, {name: 'hex colour'}),
+      validation: (rule) => rule.regex(/^#[0-9a-fA-F]{6}$/, {name: 'kleurcode'}),
     }),
     defineField({
       name: 'textColor',
-      title: 'Text colour',
+      title: 'Tekstkleur',
       type: 'string',
       group: 'branding',
-      description: 'Hex code, e.g. #0f172a. The colour of the text in the mail.',
+      description: 'Kleurcode, bijvoorbeeld #0c1a52.',
       initialValue: '#0f172a',
-      validation: (rule) => rule.regex(/^#[0-9a-fA-F]{6}$/, {name: 'hex colour'}),
+      validation: (rule) => rule.regex(/^#[0-9a-fA-F]{6}$/, {name: 'kleurcode'}),
     }),
     defineField({
       name: 'captchaProvider',
-      title: 'Spam check',
+      title: 'Spamcontrole',
       type: 'string',
       group: 'spam',
-      description:
-        'Shown above the send button of every form. Its script only loads on pages with a form, once the visitor scrolls near it.',
+      description: 'Staat boven de knop Versturen van elk formulier.',
       options: {
         list: [
-          {title: 'Off', value: 'none'},
-          {title: 'Google reCAPTCHA v2 ("I am not a robot")', value: 'recaptcha'},
+          {title: 'Uit', value: 'none'},
+          {title: 'Google reCAPTCHA v2 ("Ik ben geen robot")', value: 'recaptcha'},
           {title: 'Cloudflare Turnstile', value: 'turnstile'},
         ],
         layout: 'radio',
@@ -272,63 +207,68 @@ export const formGeneralSettingsType = defineType({
       group: 'spam',
       hidden: true,
     }),
-    ...captchaKeyFields('recaptcha', 'reCAPTCHA'),
-    ...captchaKeyFields('turnstile', 'Turnstile'),
+    siteKeyField('recaptcha', 'reCAPTCHA'),
+    siteKeyField('turnstile', 'Turnstile'),
     defineField({
       name: 'formText',
-      title: 'Interface text',
+      title: 'Vaste teksten',
       type: 'object',
       group: 'text',
       description:
-        'Copy shared by every form. Words in {{braces}} are filled in for you. An empty field falls back to the built-in text.',
+        'Gelden voor elk formulier. Woorden tussen {{accolades}} worden vanzelf ingevuld. Leeg = de standaardtekst.',
       fields: [
         defineField({
           name: 'submitButtonText',
-          title: 'Send button',
+          title: 'Knop Versturen',
           type: 'string',
-          description: 'Used when a form leaves its own button text empty.',
+          description: 'Voor formulieren zonder eigen knoptekst.',
         }),
         defineField({
           name: 'nextButtonText',
-          title: 'Next button',
+          title: 'Knop Volgende',
           type: 'string',
-          description: 'Used when a form leaves its own button text empty.',
+          description: 'Voor formulieren zonder eigen knoptekst.',
         }),
         defineField({
           name: 'backButtonText',
-          title: 'Back button',
+          title: 'Knop Terug',
           type: 'string',
-          description: 'Used when a form leaves its own button text empty.',
+          description: 'Voor formulieren zonder eigen knoptekst.',
         }),
-        defineField({name: 'sendingText', title: 'Send button while sending', type: 'string'}),
+        defineField({name: 'sendingText', title: 'Knop tijdens het versturen', type: 'string'}),
         defineField({
           name: 'stepCounter',
-          title: 'Step counter',
+          title: 'Stappenteller',
           type: 'string',
-          description: 'Multi-step forms. {{step}} is the current step, {{total}} the number of steps.',
+          description: '{{step}} is de huidige stap, {{total}} het aantal stappen.',
         }),
-        defineField({name: 'recaptchaPrompt', title: 'Spam check not completed', type: 'string'}),
-        defineField({name: 'recaptchaFailed', title: 'Spam check failed', type: 'string'}),
-        defineField({name: 'sendFailed', title: 'Sending failed', type: 'string'}),
+        defineField({name: 'recaptchaPrompt', title: 'Spamcontrole niet ingevuld', type: 'string'}),
+        defineField({name: 'recaptchaFailed', title: 'Spamcontrole mislukt', type: 'string'}),
+        defineField({name: 'sendFailed', title: 'Versturen mislukt', type: 'string'}),
         defineField({
           name: 'requiredField',
-          title: 'Required field missing',
+          title: 'Verplicht veld leeg',
           type: 'string',
-          description: '{{label}} is the field label.',
+          description: '{{label}} is de naam van het veld.',
         }),
         defineField({
           name: 'fileTooLarge',
-          title: 'File too large',
+          title: 'Bestand te groot',
           type: 'string',
-          description: '{{file}} is the file name. The limit is 5 MB.',
+          description: '{{file}} is de bestandsnaam. De grens is 5 MB.',
         }),
-        defineField({name: 'emptyForm', title: 'Form sent empty', type: 'string'}),
+        defineField({name: 'emptyForm', title: 'Leeg formulier verstuurd', type: 'string'}),
+        defineField({
+          name: 'optionalField',
+          title: 'Achter een veld dat niet verplicht is',
+          type: 'string',
+        }),
       ],
     }),
   ],
   preview: {
     prepare() {
-      return {title: 'Form settings'}
+      return {title: 'Formulierinstellingen'}
     },
   },
 })

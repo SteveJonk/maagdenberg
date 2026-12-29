@@ -15,26 +15,6 @@
 export declare const internalGroqTypeReferenceTo: unique symbol;
 
 // Source: ../app/src/sanity/schema.json
-export type Highlight = {
-  badge?: string;
-  title?: string;
-  body?: string;
-  cta?: Cta;
-};
-
-export type Aside = {
-  title?: string;
-  body?: string;
-  items?: Array<{
-    icon: "phone" | "whatsapp" | "mail" | "pin";
-    title: string;
-    subtitle?: string;
-    _type: "contactItem";
-    _key: string;
-  }>;
-  cta?: Cta;
-};
-
 export type SanityImageAssetReference = {
   _ref: string;
   _type: "reference";
@@ -42,43 +22,79 @@ export type SanityImageAssetReference = {
   [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
 };
 
-export type ObjectImage = {
+export type Image1 = {
   asset: SanityImageAssetReference;
-  media?: unknown; // Unable to locate the referenced type "object.image.media" in schema
+  media?: unknown;
   hotspot?: SanityImageHotspot;
   crop?: SanityImageCrop;
   alt: string;
   _type: "image";
 };
 
-export type ItemsObjectImage = {
-  asset: SanityImageAssetReference;
-  media?: unknown; // Unable to locate the referenced type "items.object.image.media" in schema
-  hotspot?: SanityImageHotspot;
-  crop?: SanityImageCrop;
-  _type: "image";
+export type Topics = {
+  _type: "topics";
+  title: string;
+  lead?: string;
+  items: Array<{
+    title: string;
+    body: string;
+    _key: string;
+  }>;
 };
 
-export type FormReference = {
+export type TextWithList = {
+  _type: "textWithList";
+  title: string;
+  body: RichText;
+  listType: "benefits" | "topics" | "explained";
+  listTitle?: string;
+  items: Array<{
+    text: string;
+    description?: RichText;
+    _key: string;
+  }>;
+};
+
+export type PersonReference = {
   _ref: string;
   _type: "reference";
   _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "form";
+  [internalGroqTypeReferenceTo]?: "person";
 };
 
-export type ContactForm = {
-  _type: "contactForm";
+export type Team = {
+  _type: "team";
   eyebrow: string;
   title: string;
-  lead: string;
-  form: FormReference;
-  note?: string;
-  aside?: Aside;
+  body: string;
+  people: Array<
+    {
+      _key: string;
+    } & PersonReference
+  >;
+  quote?: string;
+  image: Image1;
 };
 
-export type CtaBand = {
-  _type: "ctaBand";
-  image: {
+export type Switching = {
+  _type: "switching";
+  eyebrow: string;
+  title: string;
+  body: string;
+  cta?: Cta;
+  items: Array<{
+    title: string;
+    body: string;
+    _key: string;
+  }>;
+};
+
+export type Steps = {
+  _type: "steps";
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+  image?: {
     asset: SanityImageAssetReference;
     media?: unknown;
     hotspot?: SanityImageHotspot;
@@ -86,19 +102,134 @@ export type CtaBand = {
     alt: string;
     _type: "image";
   };
-  eyebrow: string;
-  title: string;
-  body: string;
-  primaryCta?: Cta;
-  secondaryCta?: Cta;
-};
-
-export type CrossLinks = {
-  _type: "crossLinks";
   items: Array<{
     title: string;
     body: string;
-    link: Link;
+    _key: string;
+  }>;
+};
+
+export type Statement = {
+  _type: "statement";
+  title: string;
+  body: string;
+};
+
+export type Services = {
+  _type: "services";
+  eyebrow: string;
+  title: string;
+  lead: string;
+};
+
+export type ServiceLinks = {
+  _type: "serviceLinks";
+  title: string;
+};
+
+export type ReviewReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "review";
+};
+
+export type Reviews = {
+  _type: "reviews";
+  eyebrow: string;
+  title: string;
+  link?: Cta;
+  reviews: Array<
+    {
+      _key: string;
+    } & ReviewReference
+  >;
+};
+
+export type PageHero = {
+  _type: "pageHero";
+  title: string;
+  lead: RichText;
+  primaryCta?: Cta;
+  secondaryCta?: Cta;
+  visual: "photo" | "drawing" | "none";
+  image?: {
+    asset: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt: string;
+    _type: "image";
+  };
+};
+
+export type MediaText = {
+  _type: "mediaText";
+  title: string;
+  body: RichText;
+  closing?: string;
+  cta?: Cta;
+  image: Image1;
+};
+
+export type KeyFacts = {
+  _type: "keyFacts";
+  items: Array<{
+    value: string;
+    label: string;
+    _key: string;
+  }>;
+};
+
+export type InfoPanel = {
+  _type: "infoPanel";
+  title: string;
+  body: RichText;
+  checks?: Array<string>;
+  link?: Cta;
+};
+
+export type Highlight = {
+  _type: "highlight";
+  title: string;
+  intro?: string;
+  checks?: Array<string>;
+  keywords?: Array<string>;
+  closing?: string;
+};
+
+export type Hero = {
+  _type: "hero";
+  eyebrow: string;
+  title: string;
+  titleHighlight?: string;
+  lead: string;
+  primaryCta: Cta;
+  secondaryCta?: Cta;
+  note?: string;
+  image: Image1;
+  badgeTitle?: string;
+  badgeText?: string;
+};
+
+export type Glossary = {
+  _type: "glossary";
+  title: string;
+  items: Array<{
+    term: string;
+    meaning: string;
+    _key: string;
+  }>;
+};
+
+export type FiscalCalendar = {
+  _type: "fiscalCalendar";
+  title: string;
+  intro: string;
+  deadlines: Array<{
+    date: string;
+    topic: string;
+    body: string;
     _key: string;
   }>;
 };
@@ -108,6 +239,19 @@ export type FaqReference = {
   _type: "reference";
   _weak?: boolean;
   [internalGroqTypeReferenceTo]?: "faq";
+};
+
+export type FaqTopics = {
+  _type: "faqTopics";
+  topics: Array<{
+    title: string;
+    faqs: Array<
+      {
+        _key: string;
+      } & FaqReference
+    >;
+    _key: string;
+  }>;
 };
 
 export type Faqs = {
@@ -123,136 +267,67 @@ export type Faqs = {
   >;
 };
 
-export type Steps = {
-  _type: "steps";
-  eyebrow: string;
+export type CtaBand = {
+  _type: "ctaBand";
   title: string;
-  lead: string;
-  cta?: Cta;
+  body: string;
+  cta: Cta;
+  image: Image1;
+};
+
+export type ContactOptions = {
+  _type: "contactOptions";
+  title: string;
   items: Array<{
-    number: string;
-    title: string;
+    channel: "phone" | "email" | "route" | "facebook";
     body: string;
-    image: ItemsObjectImage;
     _key: string;
   }>;
+};
+
+export type FormReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "form";
+};
+
+export type ContactForm = {
+  _type: "contactForm";
+  title: string;
+  body: string;
+  form: FormReference;
+  subject?: string;
+};
+
+export type Confirmation = {
+  _type: "confirmation";
+  title: string;
+  body: string;
+  cta?: Cta;
 };
 
 export type Benefits = {
   _type: "benefits";
   eyebrow: string;
   title: string;
-  lead: string;
-  image: {
-    asset: SanityImageAssetReference;
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    alt: string;
-    _type: "image";
-  };
   items: Array<{
-    icon:
-      "person" | "camera" | "chart" | "doc" | "house" | "renovate" | "scale";
     title: string;
     body: string;
     _key: string;
   }>;
+  image: Image1;
 };
 
-export type PageHero = {
-  _type: "pageHero";
-  image: {
-    asset: SanityImageAssetReference;
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    alt: string;
-    _type: "image";
-  };
-  breadcrumbLabel?: string;
+export type Audience = {
+  _type: "audience";
   eyebrow: string;
   title: string;
-  titleHighlight?: string;
-  lead: string;
-  primaryCta?: Cta;
-  secondaryCta?: Cta;
-};
-
-export type MediaText = {
-  _type: "mediaText";
-  eyebrow: string;
-  title: string;
-  paragraphs: Array<string>;
-  cta?: Cta;
-  image: {
-    asset: SanityImageAssetReference;
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    alt: string;
-    _type: "image";
-  };
-};
-
-export type Services = {
-  _type: "services";
-  title: string;
-  lead: string;
   items: Array<{
-    label: string;
     title: string;
-    description: string;
-    image: ObjectImage;
-    link: Link;
+    body: string;
     _key: string;
   }>;
-  cardLinkLabel?: string;
-  highlight?: Highlight;
-};
-
-export type Intro = {
-  _type: "intro";
-  image: {
-    asset: SanityImageAssetReference;
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    alt: string;
-    _type: "image";
-  };
-  stampValue: string;
-  stampLabel: string;
-  eyebrow: string;
-  title: string;
-  titleHighlight?: string;
-  leads: Array<string>;
-  facts?: Array<{
-    value: string;
-    label: string;
-    _key: string;
-  }>;
-  link?: Cta;
-};
-
-export type Hero = {
-  _type: "hero";
-  slides: Array<{
-    asset: SanityImageAssetReference;
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    alt: string;
-    _type: "image";
-    _key: string;
-  }>;
-  eyebrow: string;
-  title: string;
-  titleHighlight?: string;
-  lead: string;
-  primaryCta: Cta;
-  secondaryCta: Cta;
-  badgeLabel: string;
 };
 
 export type PageBuilder = Array<
@@ -264,28 +339,70 @@ export type PageBuilder = Array<
     } & PageHero)
   | ({
       _key: string;
-    } & Intro)
+    } & Confirmation)
+  | ({
+      _key: string;
+    } & KeyFacts)
   | ({
       _key: string;
     } & Services)
   | ({
       _key: string;
-    } & MediaText)
+    } & ServiceLinks)
+  | ({
+      _key: string;
+    } & Audience)
+  | ({
+      _key: string;
+    } & Team)
   | ({
       _key: string;
     } & Benefits)
   | ({
       _key: string;
+    } & Reviews)
+  | ({
+      _key: string;
+    } & MediaText)
+  | ({
+      _key: string;
+    } & TextWithList)
+  | ({
+      _key: string;
+    } & Topics)
+  | ({
+      _key: string;
+    } & Statement)
+  | ({
+      _key: string;
+    } & Highlight)
+  | ({
+      _key: string;
+    } & InfoPanel)
+  | ({
+      _key: string;
     } & Steps)
+  | ({
+      _key: string;
+    } & Switching)
   | ({
       _key: string;
     } & Faqs)
   | ({
       _key: string;
+    } & FaqTopics)
+  | ({
+      _key: string;
+    } & Glossary)
+  | ({
+      _key: string;
+    } & FiscalCalendar)
+  | ({
+      _key: string;
     } & ContactForm)
   | ({
       _key: string;
-    } & CrossLinks)
+    } & ContactOptions)
   | ({
       _key: string;
     } & CtaBand)
@@ -323,11 +440,34 @@ export type PageReference = {
   [internalGroqTypeReferenceTo]?: "page";
 };
 
+export type RichText = Array<{
+  children?: Array<{
+    marks?: Array<string>;
+    text?: string;
+    _type: "span";
+    _key: string;
+  }>;
+  style?: "normal";
+  listItem?: never;
+  markDefs?: Array<{
+    linkType: "internal" | "external";
+    internalLink?: PageReference;
+    section?: "contact" | "diensten";
+    href?: string;
+    _type: "link";
+    _key: string;
+  }>;
+  level?: number;
+  _type: "block";
+  _key: string;
+}>;
+
 export type Cta = {
   _type: "cta";
   label: string;
   linkType: "internal" | "external";
   internalLink?: PageReference;
+  section?: "contact" | "diensten";
   href?: string;
 };
 
@@ -335,6 +475,7 @@ export type Link = {
   _type: "link";
   linkType: "internal" | "external";
   internalLink?: PageReference;
+  section?: "contact" | "diensten";
   href?: string;
 };
 
@@ -352,17 +493,6 @@ export type Seo = {
   noIndex?: boolean;
 };
 
-export type Redirect = {
-  _id: string;
-  _type: "redirect";
-  _createdAt: string;
-  _updatedAt: string;
-  _rev: string;
-  source: string;
-  destination: string;
-  statusCode: 301 | 302 | 307 | 308;
-};
-
 export type FormGeneralSettings = {
   _id: string;
   _type: "formGeneralSettings";
@@ -375,14 +505,9 @@ export type FormGeneralSettings = {
   confirmationSubject: string;
   confirmationMessage?: string;
   mailProvider?: "mailjet" | "resend" | "smtp";
-  mailjetApiKey?: string;
-  mailjetApiSecret?: string;
-  resendApiKey?: string;
   smtpHost?: string;
   smtpSecurity?: "starttls" | "ssl" | "none";
   smtpPort?: number;
-  smtpUser?: string;
-  smtpPassword?: string;
   mailTest?: string;
   mailLogo?: {
     asset: SanityImageAssetReference;
@@ -396,9 +521,7 @@ export type FormGeneralSettings = {
   captchaProvider?: "none" | "recaptcha" | "turnstile";
   recaptchaEnabled?: boolean;
   recaptchaSiteKey?: string;
-  recaptchaSecretKey?: string;
   turnstileSiteKey?: string;
-  turnstileSecretKey?: string;
   formText?: {
     submitButtonText?: string;
     nextButtonText?: string;
@@ -411,6 +534,7 @@ export type FormGeneralSettings = {
     requiredField?: string;
     fileTooLarge?: string;
     emptyForm?: string;
+    optionalField?: string;
   };
 };
 
@@ -430,6 +554,95 @@ export type SanityImageHotspot = {
   width: number;
 };
 
+export type SiteInformation = {
+  _id: string;
+  _type: "siteInformation";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  name: string;
+  description?: string;
+  logo?: {
+    asset: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    _type: "image";
+  };
+  language?: string;
+  phone?: string;
+  email?: string;
+  openingHours?: string;
+  openingNote?: string;
+  address?: Array<string>;
+  addressCountry?: string;
+  socialLinks?: Array<{
+    platform: string;
+    url: string;
+    _type: "socialLink";
+    _key: string;
+  }>;
+  interfaceText?: {
+    menuLabel?: string;
+    notFoundMetaTitle?: string;
+    notFoundEyebrow?: string;
+    notFoundTitle?: string;
+    notFoundBody?: string;
+    notFoundButtonLabel?: string;
+  };
+};
+
+export type Footer = {
+  _id: string;
+  _type: "footer";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  links?: Array<
+    {
+      _key: string;
+    } & Cta
+  >;
+  copyright?: string;
+};
+
+export type ServiceReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "service";
+};
+
+export type Navigation = {
+  _id: string;
+  _type: "navigation";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  services: Array<
+    {
+      _key: string;
+    } & ServiceReference
+  >;
+  links?: Array<
+    {
+      _key: string;
+    } & Cta
+  >;
+  cta?: Cta;
+};
+
+export type Redirect = {
+  _id: string;
+  _type: "redirect";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  source: string;
+  destination: string;
+  statusCode: 301 | 302 | 307 | 308;
+};
+
 export type Form = {
   _id: string;
   _type: "form";
@@ -438,6 +651,7 @@ export type Form = {
   _rev: string;
   title: string;
   showTitle?: boolean;
+  intro?: string;
   mode: "simple" | "steps";
   fields?: Array<
     {
@@ -469,90 +683,6 @@ export type Form = {
   copyMessage?: string;
 };
 
-export type SiteInformation = {
-  _id: string;
-  _type: "siteInformation";
-  _createdAt: string;
-  _updatedAt: string;
-  _rev: string;
-  name: string;
-  description?: string;
-  logo?: {
-    asset: SanityImageAssetReference;
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    _type: "image";
-  };
-  language?: string;
-  phone?: string;
-  email?: string;
-  address?: Array<string>;
-  addressCountry?: string;
-  socialLinks?: Array<{
-    platform: string;
-    url: string;
-    _type: "socialLink";
-    _key: string;
-  }>;
-  badges?: Array<string>;
-  interfaceText?: {
-    menuLabel?: string;
-    footerContactTitle?: string;
-    notFoundMetaTitle?: string;
-    notFoundEyebrow?: string;
-    notFoundTitle?: string;
-    notFoundBody?: string;
-    notFoundButtonLabel?: string;
-  };
-};
-
-export type Footer = {
-  _id: string;
-  _type: "footer";
-  _createdAt: string;
-  _updatedAt: string;
-  _rev: string;
-  linkGroups?: Array<{
-    title: string;
-    links?: Array<{
-      label: string;
-      linkType: "internal" | "external";
-      internalLink?: PageReference;
-      href?: string;
-      _type: "footerLink";
-      _key: string;
-    }>;
-    _type: "linkGroup";
-    _key: string;
-  }>;
-  copyright?: string;
-};
-
-export type Navigation = {
-  _id: string;
-  _type: "navigation";
-  _createdAt: string;
-  _updatedAt: string;
-  _rev: string;
-  navLeft?: Array<{
-    label: string;
-    linkType: "internal" | "external";
-    internalLink?: PageReference;
-    href?: string;
-    _type: "navLink";
-    _key: string;
-  }>;
-  navRight?: Array<{
-    label: string;
-    linkType: "internal" | "external";
-    internalLink?: PageReference;
-    href?: string;
-    _type: "navLink";
-    _key: string;
-  }>;
-};
-
 export type Faq = {
   _id: string;
   _type: "faq";
@@ -560,9 +690,42 @@ export type Faq = {
   _updatedAt: string;
   _rev: string;
   title: string;
-  answer: string;
-  link?: Cta;
-  afterLink?: string;
+  answer: RichText;
+};
+
+export type Review = {
+  _id: string;
+  _type: "review";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  quote: string;
+  author: string;
+  source?: string;
+  stars?: number;
+};
+
+export type Person = {
+  _id: string;
+  _type: "person";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  name: string;
+  role: string;
+  body: string;
+};
+
+export type Service = {
+  _id: string;
+  _type: "service";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  title: string;
+  icon: "clipboard" | "trend" | "coin" | "bolt" | "house" | "shield";
+  teaser: string;
+  page: PageReference;
 };
 
 export type Page = {
@@ -573,8 +736,9 @@ export type Page = {
   _rev: string;
   title: string;
   slug: Slug;
-  seo?: Seo;
+  parent?: PageReference;
   content?: PageBuilder;
+  seo?: Seo;
 };
 
 export type Slug = {
@@ -681,39 +845,57 @@ export type Geopoint = {
 };
 
 export type AllSanitySchemaTypes =
-  | Highlight
-  | Aside
   | SanityImageAssetReference
-  | ObjectImage
-  | ItemsObjectImage
-  | FormReference
-  | ContactForm
-  | CtaBand
-  | CrossLinks
-  | FaqReference
-  | Faqs
+  | Image1
+  | Topics
+  | TextWithList
+  | PersonReference
+  | Team
+  | Switching
   | Steps
-  | Benefits
+  | Statement
+  | Services
+  | ServiceLinks
+  | ReviewReference
+  | Reviews
   | PageHero
   | MediaText
-  | Services
-  | Intro
+  | KeyFacts
+  | InfoPanel
+  | Highlight
   | Hero
+  | Glossary
+  | FiscalCalendar
+  | FaqReference
+  | FaqTopics
+  | Faqs
+  | CtaBand
+  | ContactOptions
+  | FormReference
+  | ContactForm
+  | Confirmation
+  | Benefits
+  | Audience
   | PageBuilder
   | FormField
   | PageReference
+  | RichText
   | Cta
   | Link
   | Seo
-  | Redirect
   | FormGeneralSettings
   | SanityImageCrop
   | SanityImageHotspot
-  | Form
   | SiteInformation
   | Footer
+  | ServiceReference
   | Navigation
+  | Redirect
+  | Form
   | Faq
+  | Review
+  | Person
+  | Service
   | Page
   | Slug
   | SanityImagePaletteSwatch
@@ -727,58 +909,71 @@ export type AllSanitySchemaTypes =
 
 // Source: ../app/src/sanity/queries.ts
 // Variable: PAGE_QUERY
-// Query: *[_type == "page" && slug.current == $slug][0]{    _id,    title,    slug,    seo,    content[]{      ...,      primaryCta{  ...,  internalLink->{    "slug": slug.current  }},      secondaryCta{  ...,  internalLink->{    "slug": slug.current  }},      link{  ...,  internalLink->{    "slug": slug.current  }},      cta{  ...,  internalLink->{    "slug": slug.current  }},      highlight{        ...,        cta{  ...,  internalLink->{    "slug": slug.current  }}      },      items[]{        ...,        link{  ...,  internalLink->{    "slug": slug.current  }},        cta{  ...,  internalLink->{    "slug": slug.current  }}      },      // The form lives in its own document so several pages can share it, and      // the public half of the spam-check settings rides along — the secret      // stays server-side, in the submit route.      _type == "contactForm" => {        form->{  _id,  title,  showTitle,  mode,  fields[],  steps[]{    title,    fields[]  },  submitButtonText,  nextButtonText,  backButtonText,  successTitle,  successBody,  redirectAfterSubmit,  redirectLink{  ...,  internalLink->{    "slug": slug.current  }}},        // The panel's own CTA is nested, so the top-level link projections do        // not reach it — an internal link would arrive as a bare reference.        aside{          ...,          cta{  ...,  internalLink->{    "slug": slug.current  }}        },        "captcha": *[_type == "formGeneralSettings"][0]{          "captchaProvider": coalesce(captchaProvider, select(recaptchaEnabled => "recaptcha", "none")),          recaptchaSiteKey,          turnstileSiteKey        },        "formText": *[_type == "formGeneralSettings"][0].formText      },      _type == "faqs" => {        ...,        faqs[]->{          ...,          link{  ...,  internalLink->{    "slug": slug.current  }}        },        link{  ...,  internalLink->{    "slug": slug.current  }}      }    }  }
+// Query: *[_type == "page" && slug.current == $slug][0]{    _id,    title,    seo,    parent->{title, "slug": slug.current},    "isService": defined(*[_type == "service" && page._ref == ^._id][0]),    content[]{      _key,      _type,      _type == "hero" => {  eyebrow, title, titleHighlight, lead, note, badgeTitle, badgeText,  primaryCta{label,   linkType,  href,  section,  internalLink->{"slug": slug.current}},  secondaryCta{label,   linkType,  href,  section,  internalLink->{"slug": slug.current}},  image{asset, crop, hotspot, alt}},      _type == "pageHero" => {  title, visual,  lead[]{  ...,  markDefs[]{_key, _type,   linkType,  href,  section,  internalLink->{"slug": slug.current}}},  primaryCta{label,   linkType,  href,  section,  internalLink->{"slug": slug.current}},  secondaryCta{label,   linkType,  href,  section,  internalLink->{"slug": slug.current}},  image{asset, crop, hotspot, alt}},      _type == "confirmation" => {title, body, cta{label,   linkType,  href,  section,  internalLink->{"slug": slug.current}}},      _type == "keyFacts" => {items[]{_key, value, label}},      _type == "services" => {  eyebrow, title, lead,  "services": *[_type == "navigation" && _id == "navigation"][0].services[]->{_id, title, icon, teaser, "slug": page->slug.current}},      _type == "serviceLinks" => {  title,  "services": *[_type == "navigation" && _id == "navigation"][0].services[]->{_id, title, icon, teaser, "slug": page->slug.current}},      _type == "audience" => {eyebrow, title, items[]{_key, title, body}},      _type == "team" => {  eyebrow, title, body, quote,  people[]->{_id, name, role, body},  image{asset, crop, hotspot, alt}},      _type == "benefits" => {eyebrow, title, items[]{_key, title, body}, image{asset, crop, hotspot, alt}},      _type == "reviews" => {  eyebrow, title,  link{label,   linkType,  href,  section,  internalLink->{"slug": slug.current}},  reviews[]->{_id, quote, author, source, stars}},      _type == "mediaText" => {  title, closing,  body[]{  ...,  markDefs[]{_key, _type,   linkType,  href,  section,  internalLink->{"slug": slug.current}}},  cta{label,   linkType,  href,  section,  internalLink->{"slug": slug.current}},  image{asset, crop, hotspot, alt}},      _type == "textWithList" => {  title, listType, listTitle,  body[]{  ...,  markDefs[]{_key, _type,   linkType,  href,  section,  internalLink->{"slug": slug.current}}},  items[]{_key, text, description[]{  ...,  markDefs[]{_key, _type,   linkType,  href,  section,  internalLink->{"slug": slug.current}}}}},      _type == "topics" => {title, lead, items[]{_key, title, body}},      _type == "statement" => {title, body},      _type == "highlight" => {title, intro, checks, keywords, closing},      _type == "infoPanel" => {  title, checks,  body[]{  ...,  markDefs[]{_key, _type,   linkType,  href,  section,  internalLink->{"slug": slug.current}}},  link{label,   linkType,  href,  section,  internalLink->{"slug": slug.current}}},      _type == "steps" => {eyebrow, title, lead, items[]{_key, title, body}, image{asset, crop, hotspot, alt}},      _type == "switching" => {eyebrow, title, body, cta{label,   linkType,  href,  section,  internalLink->{"slug": slug.current}}, items[]{_key, title, body}},      _type == "faqs" => {eyebrow, title, intro, link{label,   linkType,  href,  section,  internalLink->{"slug": slug.current}}, faqs[]->{_id, title, answer[]{  ...,  markDefs[]{_key, _type,   linkType,  href,  section,  internalLink->{"slug": slug.current}}}}},      _type == "faqTopics" => {topics[]{_key, title, faqs[]->{_id, title, answer[]{  ...,  markDefs[]{_key, _type,   linkType,  href,  section,  internalLink->{"slug": slug.current}}}}}},      _type == "glossary" => {title, items[]{_key, term, meaning}},      _type == "fiscalCalendar" => {  title, intro,  deadlines[]{_key, date, topic, body}},      _type == "contactForm" => {  title, body, subject,  form->{  _id,  title,  showTitle,  intro,  mode,  fields[],  steps[]{title, fields[]},  submitButtonText,  nextButtonText,  backButtonText,  successTitle,  successBody,  redirectAfterSubmit,  redirectLink{  linkType,  href,  section,  internalLink->{"slug": slug.current}}},  "settings": *[_type == "formGeneralSettings" && _id == "formGeneralSettings"][0]{    "captchaProvider": coalesce(captchaProvider, select(recaptchaEnabled => "recaptcha", "none")),    recaptchaSiteKey,    turnstileSiteKey,    formText  }},      _type == "contactOptions" => {title, items[]{_key, channel, body}},      _type == "ctaBand" => {title, body, cta{label,   linkType,  href,  section,  internalLink->{"slug": slug.current}}, image{asset, crop, hotspot, alt}}    }  }
 export type PAGE_QUERY_RESULT = {
   _id: string;
   title: string;
-  slug: Slug;
   seo: Seo | null;
+  parent: {
+    title: string;
+    slug: string;
+  } | null;
+  isService: false | true;
   content: Array<
+    | {
+        _key: string;
+        _type: "audience";
+        eyebrow: string;
+        title: string;
+        items: Array<{
+          _key: string;
+          title: string;
+          body: string;
+        }>;
+      }
     | {
         _key: string;
         _type: "benefits";
         eyebrow: string;
         title: string;
-        lead: string;
-        image: {
-          asset: SanityImageAssetReference;
-          media?: unknown;
-          hotspot?: SanityImageHotspot;
-          crop?: SanityImageCrop;
-          alt: string;
-          _type: "image";
-        };
         items: Array<{
-          icon:
-            | "camera"
-            | "chart"
-            | "doc"
-            | "house"
-            | "person"
-            | "renovate"
-            | "scale";
+          _key: string;
           title: string;
           body: string;
-          _key: string;
-          link: null;
-          cta: null;
         }>;
-        primaryCta: null;
-        secondaryCta: null;
-        link: null;
-        cta: null;
-        highlight: null;
+        image: {
+          asset: SanityImageAssetReference;
+          crop: SanityImageCrop | null;
+          hotspot: SanityImageHotspot | null;
+          alt: string;
+        };
+      }
+    | {
+        _key: string;
+        _type: "confirmation";
+        title: string;
+        body: string;
+        cta: {
+          label: string;
+          linkType: "external" | "internal";
+          href: string | null;
+          section: "contact" | "diensten" | null;
+          internalLink: {
+            slug: string;
+          } | null;
+        } | null;
       }
     | {
         _key: string;
         _type: "contactForm";
-        eyebrow: string;
         title: string;
-        lead: string;
+        body: string;
+        subject: string | null;
         form: {
           _id: string;
           title: string;
           showTitle: boolean | null;
+          intro: string | null;
           mode: "simple" | "steps";
           fields: Array<
             {
@@ -800,119 +995,64 @@ export type PAGE_QUERY_RESULT = {
           successBody: string | null;
           redirectAfterSubmit: boolean | null;
           redirectLink: {
-            _type: "link";
             linkType: "external" | "internal";
+            href: string | null;
+            section: "contact" | "diensten" | null;
             internalLink: {
               slug: string;
             } | null;
-            href?: string;
           } | null;
         };
-        note?: string;
-        aside: {
-          title?: string;
-          body?: string;
-          items?: Array<{
-            icon: "mail" | "phone" | "pin" | "whatsapp";
-            title: string;
-            subtitle?: string;
-            _type: "contactItem";
-            _key: string;
-          }>;
-          cta: {
-            _type: "cta";
-            label: string;
-            linkType: "external" | "internal";
-            internalLink: {
-              slug: string;
-            } | null;
-            href?: string;
-          } | null;
-        } | null;
-        primaryCta: null;
-        secondaryCta: null;
-        link: null;
-        cta: null;
-        highlight: null;
-        items: null;
-        captcha: {
+        settings: {
           captchaProvider: "none" | "recaptcha" | "turnstile";
           recaptchaSiteKey: string | null;
           turnstileSiteKey: string | null;
-        } | null;
-        formText: {
-          submitButtonText?: string;
-          nextButtonText?: string;
-          backButtonText?: string;
-          sendingText?: string;
-          stepCounter?: string;
-          recaptchaPrompt?: string;
-          recaptchaFailed?: string;
-          sendFailed?: string;
-          requiredField?: string;
-          fileTooLarge?: string;
-          emptyForm?: string;
+          formText: {
+            submitButtonText?: string;
+            nextButtonText?: string;
+            backButtonText?: string;
+            sendingText?: string;
+            stepCounter?: string;
+            recaptchaPrompt?: string;
+            recaptchaFailed?: string;
+            sendFailed?: string;
+            requiredField?: string;
+            fileTooLarge?: string;
+            emptyForm?: string;
+            optionalField?: string;
+          } | null;
         } | null;
       }
     | {
         _key: string;
-        _type: "crossLinks";
+        _type: "contactOptions";
+        title: string;
         items: Array<{
-          title: string;
-          body: string;
-          link: {
-            _type: "link";
-            linkType: "external" | "internal";
-            internalLink: {
-              slug: string;
-            } | null;
-            href?: string;
-          };
           _key: string;
-          cta: null;
+          channel: "email" | "facebook" | "phone" | "route";
+          body: string;
         }>;
-        primaryCta: null;
-        secondaryCta: null;
-        link: null;
-        cta: null;
-        highlight: null;
       }
     | {
         _key: string;
         _type: "ctaBand";
-        image: {
-          asset: SanityImageAssetReference;
-          media?: unknown;
-          hotspot?: SanityImageHotspot;
-          crop?: SanityImageCrop;
-          alt: string;
-          _type: "image";
-        };
-        eyebrow: string;
         title: string;
         body: string;
-        primaryCta: {
-          _type: "cta";
+        cta: {
           label: string;
           linkType: "external" | "internal";
+          href: string | null;
+          section: "contact" | "diensten" | null;
           internalLink: {
             slug: string;
           } | null;
-          href?: string;
-        } | null;
-        secondaryCta: {
-          _type: "cta";
-          label: string;
-          linkType: "external" | "internal";
-          internalLink: {
-            slug: string;
-          } | null;
-          href?: string;
-        } | null;
-        link: null;
-        cta: null;
-        highlight: null;
-        items: null;
+        };
+        image: {
+          asset: SanityImageAssetReference;
+          crop: SanityImageCrop | null;
+          hotspot: SanityImageHotspot | null;
+          alt: string;
+        };
       }
     | {
         _key: string;
@@ -921,375 +1061,553 @@ export type PAGE_QUERY_RESULT = {
         title: string;
         intro: string;
         link: {
-          _type: "cta";
           label: string;
           linkType: "external" | "internal";
+          href: string | null;
+          section: "contact" | "diensten" | null;
           internalLink: {
             slug: string;
           } | null;
-          href?: string;
         } | null;
         faqs: Array<{
           _id: string;
-          _type: "faq";
-          _createdAt: string;
-          _updatedAt: string;
-          _rev: string;
           title: string;
-          answer: string;
-          link: {
-            _type: "cta";
-            label: string;
-            linkType: "external" | "internal";
-            internalLink: {
-              slug: string;
-            } | null;
-            href?: string;
-          } | null;
-          afterLink?: string;
+          answer: Array<{
+            children?: Array<{
+              marks?: Array<string>;
+              text?: string;
+              _type: "span";
+              _key: string;
+            }>;
+            style?: "normal";
+            listItem?: never;
+            markDefs: Array<{
+              _key: string;
+              _type: "link";
+              linkType: "external" | "internal";
+              href: string | null;
+              section: "contact" | "diensten" | null;
+              internalLink: {
+                slug: string;
+              } | null;
+            }> | null;
+            level?: number;
+            _type: "block";
+            _key: string;
+          }>;
         }>;
-        primaryCta: null;
-        secondaryCta: null;
-        cta: null;
-        highlight: null;
-        items: null;
+      }
+    | {
+        _key: string;
+        _type: "faqTopics";
+        topics: Array<{
+          _key: string;
+          title: string;
+          faqs: Array<{
+            _id: string;
+            title: string;
+            answer: Array<{
+              children?: Array<{
+                marks?: Array<string>;
+                text?: string;
+                _type: "span";
+                _key: string;
+              }>;
+              style?: "normal";
+              listItem?: never;
+              markDefs: Array<{
+                _key: string;
+                _type: "link";
+                linkType: "external" | "internal";
+                href: string | null;
+                section: "contact" | "diensten" | null;
+                internalLink: {
+                  slug: string;
+                } | null;
+              }> | null;
+              level?: number;
+              _type: "block";
+              _key: string;
+            }>;
+          }>;
+        }>;
+      }
+    | {
+        _key: string;
+        _type: "fiscalCalendar";
+        title: string;
+        intro: string;
+        deadlines: Array<{
+          _key: string;
+          date: string;
+          topic: string;
+          body: string;
+        }>;
+      }
+    | {
+        _key: string;
+        _type: "glossary";
+        title: string;
+        items: Array<{
+          _key: string;
+          term: string;
+          meaning: string;
+        }>;
       }
     | {
         _key: string;
         _type: "hero";
-        slides: Array<{
-          asset: SanityImageAssetReference;
-          media?: unknown;
-          hotspot?: SanityImageHotspot;
-          crop?: SanityImageCrop;
-          alt: string;
-          _type: "image";
-          _key: string;
-        }>;
         eyebrow: string;
         title: string;
-        titleHighlight?: string;
+        titleHighlight: string | null;
         lead: string;
+        note: string | null;
+        badgeTitle: string | null;
+        badgeText: string | null;
         primaryCta: {
-          _type: "cta";
           label: string;
           linkType: "external" | "internal";
+          href: string | null;
+          section: "contact" | "diensten" | null;
           internalLink: {
             slug: string;
           } | null;
-          href?: string;
         };
         secondaryCta: {
-          _type: "cta";
           label: string;
           linkType: "external" | "internal";
+          href: string | null;
+          section: "contact" | "diensten" | null;
           internalLink: {
             slug: string;
           } | null;
-          href?: string;
+        } | null;
+        image: {
+          asset: SanityImageAssetReference;
+          crop: SanityImageCrop | null;
+          hotspot: SanityImageHotspot | null;
+          alt: string;
         };
-        badgeLabel: string;
-        link: null;
-        cta: null;
-        highlight: null;
-        items: null;
       }
     | {
         _key: string;
-        _type: "intro";
-        image: {
-          asset: SanityImageAssetReference;
-          media?: unknown;
-          hotspot?: SanityImageHotspot;
-          crop?: SanityImageCrop;
-          alt: string;
-          _type: "image";
-        };
-        stampValue: string;
-        stampLabel: string;
-        eyebrow: string;
+        _type: "highlight";
         title: string;
-        titleHighlight?: string;
-        leads: Array<string>;
-        facts?: Array<{
-          value: string;
-          label: string;
+        intro: string | null;
+        checks: Array<string> | null;
+        keywords: Array<string> | null;
+        closing: string | null;
+      }
+    | {
+        _key: string;
+        _type: "infoPanel";
+        title: string;
+        checks: Array<string> | null;
+        body: Array<{
+          children?: Array<{
+            marks?: Array<string>;
+            text?: string;
+            _type: "span";
+            _key: string;
+          }>;
+          style?: "normal";
+          listItem?: never;
+          markDefs: Array<{
+            _key: string;
+            _type: "link";
+            linkType: "external" | "internal";
+            href: string | null;
+            section: "contact" | "diensten" | null;
+            internalLink: {
+              slug: string;
+            } | null;
+          }> | null;
+          level?: number;
+          _type: "block";
           _key: string;
         }>;
         link: {
-          _type: "cta";
           label: string;
           linkType: "external" | "internal";
+          href: string | null;
+          section: "contact" | "diensten" | null;
           internalLink: {
             slug: string;
           } | null;
-          href?: string;
         } | null;
-        primaryCta: null;
-        secondaryCta: null;
-        cta: null;
-        highlight: null;
-        items: null;
+      }
+    | {
+        _key: string;
+        _type: "keyFacts";
+        items: Array<{
+          _key: string;
+          value: string;
+          label: string;
+        }>;
       }
     | {
         _key: string;
         _type: "mediaText";
-        eyebrow: string;
         title: string;
-        paragraphs: Array<string>;
+        closing: string | null;
+        body: Array<{
+          children?: Array<{
+            marks?: Array<string>;
+            text?: string;
+            _type: "span";
+            _key: string;
+          }>;
+          style?: "normal";
+          listItem?: never;
+          markDefs: Array<{
+            _key: string;
+            _type: "link";
+            linkType: "external" | "internal";
+            href: string | null;
+            section: "contact" | "diensten" | null;
+            internalLink: {
+              slug: string;
+            } | null;
+          }> | null;
+          level?: number;
+          _type: "block";
+          _key: string;
+        }>;
         cta: {
-          _type: "cta";
           label: string;
           linkType: "external" | "internal";
+          href: string | null;
+          section: "contact" | "diensten" | null;
           internalLink: {
             slug: string;
           } | null;
-          href?: string;
         } | null;
         image: {
           asset: SanityImageAssetReference;
-          media?: unknown;
-          hotspot?: SanityImageHotspot;
-          crop?: SanityImageCrop;
+          crop: SanityImageCrop | null;
+          hotspot: SanityImageHotspot | null;
           alt: string;
-          _type: "image";
         };
-        primaryCta: null;
-        secondaryCta: null;
-        link: null;
-        highlight: null;
-        items: null;
       }
     | {
         _key: string;
         _type: "pageHero";
-        image: {
-          asset: SanityImageAssetReference;
-          media?: unknown;
-          hotspot?: SanityImageHotspot;
-          crop?: SanityImageCrop;
-          alt: string;
-          _type: "image";
-        };
-        breadcrumbLabel?: string;
-        eyebrow: string;
         title: string;
-        titleHighlight?: string;
-        lead: string;
+        visual: "drawing" | "none" | "photo";
+        lead: Array<{
+          children?: Array<{
+            marks?: Array<string>;
+            text?: string;
+            _type: "span";
+            _key: string;
+          }>;
+          style?: "normal";
+          listItem?: never;
+          markDefs: Array<{
+            _key: string;
+            _type: "link";
+            linkType: "external" | "internal";
+            href: string | null;
+            section: "contact" | "diensten" | null;
+            internalLink: {
+              slug: string;
+            } | null;
+          }> | null;
+          level?: number;
+          _type: "block";
+          _key: string;
+        }>;
         primaryCta: {
-          _type: "cta";
           label: string;
           linkType: "external" | "internal";
+          href: string | null;
+          section: "contact" | "diensten" | null;
           internalLink: {
             slug: string;
           } | null;
-          href?: string;
         } | null;
         secondaryCta: {
-          _type: "cta";
           label: string;
           linkType: "external" | "internal";
+          href: string | null;
+          section: "contact" | "diensten" | null;
           internalLink: {
             slug: string;
           } | null;
-          href?: string;
         } | null;
-        link: null;
-        cta: null;
-        highlight: null;
-        items: null;
+        image: {
+          asset: SanityImageAssetReference;
+          crop: SanityImageCrop | null;
+          hotspot: SanityImageHotspot | null;
+          alt: string;
+        } | null;
+      }
+    | {
+        _key: string;
+        _type: "reviews";
+        eyebrow: string;
+        title: string;
+        link: {
+          label: string;
+          linkType: "external" | "internal";
+          href: string | null;
+          section: "contact" | "diensten" | null;
+          internalLink: {
+            slug: string;
+          } | null;
+        } | null;
+        reviews: Array<{
+          _id: string;
+          quote: string;
+          author: string;
+          source: string | null;
+          stars: number | null;
+        }>;
+      }
+    | {
+        _key: string;
+        _type: "serviceLinks";
+        title: string;
+        services: Array<{
+          _id: string;
+          title: string;
+          icon: "bolt" | "clipboard" | "coin" | "house" | "shield" | "trend";
+          teaser: string;
+          slug: string;
+        }> | null;
       }
     | {
         _key: string;
         _type: "services";
+        eyebrow: string;
         title: string;
         lead: string;
-        items: Array<{
-          label: string;
+        services: Array<{
+          _id: string;
           title: string;
-          description: string;
-          image: ObjectImage;
-          link: {
-            _type: "link";
-            linkType: "external" | "internal";
-            internalLink: {
-              slug: string;
-            } | null;
-            href?: string;
-          };
-          _key: string;
-          cta: null;
-        }>;
-        cardLinkLabel?: string;
-        highlight: {
-          badge?: string;
-          title?: string;
-          body?: string;
-          cta: {
-            _type: "cta";
-            label: string;
-            linkType: "external" | "internal";
-            internalLink: {
-              slug: string;
-            } | null;
-            href?: string;
-          } | null;
-        } | null;
-        primaryCta: null;
-        secondaryCta: null;
-        link: null;
-        cta: null;
+          icon: "bolt" | "clipboard" | "coin" | "house" | "shield" | "trend";
+          teaser: string;
+          slug: string;
+        }> | null;
+      }
+    | {
+        _key: string;
+        _type: "statement";
+        title: string;
+        body: string;
       }
     | {
         _key: string;
         _type: "steps";
+        eyebrow: string | null;
+        title: string;
+        lead: string | null;
+        items: Array<{
+          _key: string;
+          title: string;
+          body: string;
+        }>;
+        image: {
+          asset: SanityImageAssetReference;
+          crop: SanityImageCrop | null;
+          hotspot: SanityImageHotspot | null;
+          alt: string;
+        } | null;
+      }
+    | {
+        _key: string;
+        _type: "switching";
         eyebrow: string;
         title: string;
-        lead: string;
+        body: string;
         cta: {
-          _type: "cta";
           label: string;
           linkType: "external" | "internal";
+          href: string | null;
+          section: "contact" | "diensten" | null;
           internalLink: {
             slug: string;
           } | null;
-          href?: string;
         } | null;
         items: Array<{
-          number: string;
+          _key: string;
           title: string;
           body: string;
-          image: ItemsObjectImage;
-          _key: string;
-          link: null;
-          cta: null;
         }>;
-        primaryCta: null;
-        secondaryCta: null;
-        link: null;
-        highlight: null;
+      }
+    | {
+        _key: string;
+        _type: "team";
+        eyebrow: string;
+        title: string;
+        body: string;
+        quote: string | null;
+        people: Array<{
+          _id: string;
+          name: string;
+          role: string;
+          body: string;
+        }>;
+        image: {
+          asset: SanityImageAssetReference;
+          crop: SanityImageCrop | null;
+          hotspot: SanityImageHotspot | null;
+          alt: string;
+        };
+      }
+    | {
+        _key: string;
+        _type: "textWithList";
+        title: string;
+        listType: "benefits" | "explained" | "topics";
+        listTitle: string | null;
+        body: Array<{
+          children?: Array<{
+            marks?: Array<string>;
+            text?: string;
+            _type: "span";
+            _key: string;
+          }>;
+          style?: "normal";
+          listItem?: never;
+          markDefs: Array<{
+            _key: string;
+            _type: "link";
+            linkType: "external" | "internal";
+            href: string | null;
+            section: "contact" | "diensten" | null;
+            internalLink: {
+              slug: string;
+            } | null;
+          }> | null;
+          level?: number;
+          _type: "block";
+          _key: string;
+        }>;
+        items: Array<{
+          _key: string;
+          text: string;
+          description: Array<{
+            children?: Array<{
+              marks?: Array<string>;
+              text?: string;
+              _type: "span";
+              _key: string;
+            }>;
+            style?: "normal";
+            listItem?: never;
+            markDefs: Array<{
+              _key: string;
+              _type: "link";
+              linkType: "external" | "internal";
+              href: string | null;
+              section: "contact" | "diensten" | null;
+              internalLink: {
+                slug: string;
+              } | null;
+            }> | null;
+            level?: number;
+            _type: "block";
+            _key: string;
+          }> | null;
+        }>;
+      }
+    | {
+        _key: string;
+        _type: "topics";
+        title: string;
+        lead: string | null;
+        items: Array<{
+          _key: string;
+          title: string;
+          body: string;
+        }>;
       }
   > | null;
 } | null;
 
 // Source: ../app/src/sanity/queries.ts
 // Variable: PAGE_SLUGS_QUERY
-// Query: *[_type == "page" && defined(slug.current)]{    "slug": slug.current,    _updatedAt  }
+// Query: *[_type == "page" && defined(slug.current)]{    "slug": slug.current,    "noIndex": seo.noIndex == true,    _updatedAt  }
 export type PAGE_SLUGS_QUERY_RESULT = Array<{
   slug: string;
+  noIndex: boolean | false;
   _updatedAt: string;
 }>;
 
 // Source: ../app/src/sanity/queries.ts
 // Variable: NAVIGATION_QUERY
-// Query: *[_id == "navigation"][0]{    navLeft[]{  ...,  internalLink->{    "slug": slug.current  }},    navRight[]{  ...,  internalLink->{    "slug": slug.current  }}  }
-export type NAVIGATION_QUERY_RESULT =
-  | {
-      navLeft: null;
-      navRight: null;
-    }
-  | {
-      navLeft: Array<{
-        label: string;
-        linkType: "external" | "internal";
-        internalLink: {
-          slug: string;
-        } | null;
-        href?: string;
-        _type: "navLink";
-        _key: string;
-      }> | null;
-      navRight: Array<{
-        label: string;
-        linkType: "external" | "internal";
-        internalLink: {
-          slug: string;
-        } | null;
-        href?: string;
-        _type: "navLink";
-        _key: string;
-      }> | null;
-    }
-  | null;
+// Query: *[_type == "navigation" && _id == "navigation"][0]{    services[]->{_id, title, icon, teaser, "slug": page->slug.current},    links[]{_key, label,   linkType,  href,  section,  internalLink->{"slug": slug.current}},    cta{label,   linkType,  href,  section,  internalLink->{"slug": slug.current}}  }
+export type NAVIGATION_QUERY_RESULT = {
+  services: Array<{
+    _id: string;
+    title: string;
+    icon: "bolt" | "clipboard" | "coin" | "house" | "shield" | "trend";
+    teaser: string;
+    slug: string;
+  }>;
+  links: Array<{
+    _key: string;
+    label: string;
+    linkType: "external" | "internal";
+    href: string | null;
+    section: "contact" | "diensten" | null;
+    internalLink: {
+      slug: string;
+    } | null;
+  }> | null;
+  cta: {
+    label: string;
+    linkType: "external" | "internal";
+    href: string | null;
+    section: "contact" | "diensten" | null;
+    internalLink: {
+      slug: string;
+    } | null;
+  } | null;
+} | null;
 
 // Source: ../app/src/sanity/queries.ts
 // Variable: SITE_INFORMATION_QUERY
-// Query: *[_id == "siteInformation"][0]{    name,    description,    language,    phone,    email,    address,    addressCountry,    badges,    // Only the URLs: they become sameAs in the structured data.    "socialLinks": socialLinks[].url,    "logoUrl": logo.asset->url,    interfaceText  }
-export type SITE_INFORMATION_QUERY_RESULT =
-  | {
-      name: null;
-      description: null;
-      language: null;
-      phone: null;
-      email: null;
-      address: null;
-      addressCountry: null;
-      badges: null;
-      socialLinks: null;
-      logoUrl: null;
-      interfaceText: null;
-    }
-  | {
-      name: null;
-      description: string | null;
-      language: null;
-      phone: null;
-      email: null;
-      address: null;
-      addressCountry: null;
-      badges: null;
-      socialLinks: null;
-      logoUrl: null;
-      interfaceText: null;
-    }
-  | {
-      name: string;
-      description: string | null;
-      language: string | null;
-      phone: string | null;
-      email: string | null;
-      address: Array<string> | null;
-      addressCountry: string | null;
-      badges: Array<string> | null;
-      socialLinks: Array<string> | null;
-      logoUrl: string | null;
-      interfaceText: {
-        menuLabel?: string;
-        footerContactTitle?: string;
-        notFoundMetaTitle?: string;
-        notFoundEyebrow?: string;
-        notFoundTitle?: string;
-        notFoundBody?: string;
-        notFoundButtonLabel?: string;
-      } | null;
-    }
-  | null;
+// Query: *[_type == "siteInformation" && _id == "siteInformation"][0]{    name,    description,    language,    phone,    email,    address,    addressCountry,    openingHours,    openingNote,    // Only the URLs: they become sameAs in the structured data.    "socialLinks": socialLinks[].url,    "logoUrl": logo.asset->url,    interfaceText  }
+export type SITE_INFORMATION_QUERY_RESULT = {
+  name: string;
+  description: string | null;
+  language: string | null;
+  phone: string | null;
+  email: string | null;
+  address: Array<string> | null;
+  addressCountry: string | null;
+  openingHours: string | null;
+  openingNote: string | null;
+  socialLinks: Array<string> | null;
+  logoUrl: string | null;
+  interfaceText: {
+    menuLabel?: string;
+    notFoundMetaTitle?: string;
+    notFoundEyebrow?: string;
+    notFoundTitle?: string;
+    notFoundBody?: string;
+    notFoundButtonLabel?: string;
+  } | null;
+} | null;
 
 // Source: ../app/src/sanity/queries.ts
 // Variable: FOOTER_QUERY
-// Query: *[_id == "footer"][0]{    linkGroups[]{      title,      links[]{  ...,  internalLink->{    "slug": slug.current  }}    },    copyright  }
-export type FOOTER_QUERY_RESULT =
-  | {
-      linkGroups: null;
-      copyright: null;
-    }
-  | {
-      linkGroups: Array<{
-        title: string;
-        links: Array<{
-          label: string;
-          linkType: "external" | "internal";
-          internalLink: {
-            slug: string;
-          } | null;
-          href?: string;
-          _type: "footerLink";
-          _key: string;
-        }> | null;
-      }> | null;
-      copyright: string | null;
-    }
-  | null;
+// Query: *[_type == "footer" && _id == "footer"][0]{    links[]{_key, label,   linkType,  href,  section,  internalLink->{"slug": slug.current}},    copyright  }
+export type FOOTER_QUERY_RESULT = {
+  links: Array<{
+    _key: string;
+    label: string;
+    linkType: "external" | "internal";
+    href: string | null;
+    section: "contact" | "diensten" | null;
+    internalLink: {
+      slug: string;
+    } | null;
+  }> | null;
+  copyright: string | null;
+} | null;
 
 // Source: ../app/src/sanity/queries.ts
 // Variable: FORM_QUERY
@@ -1323,7 +1641,7 @@ export type FORM_QUERY_RESULT = {
 
 // Source: ../app/src/sanity/queries.ts
 // Variable: FORM_SETTINGS_QUERY
-// Query: *[_type == "formGeneralSettings"][0]{    adminEmail,    fromEmail,    fromName,    mailLogo,    primaryColor,    textColor,    mailProvider,    mailjetApiKey,    mailjetApiSecret,    resendApiKey,    smtpHost,    smtpPort,    smtpSecurity,    smtpUser,    smtpPassword,    confirmationSubject,    confirmationMessage,    "captchaProvider": coalesce(captchaProvider, select(recaptchaEnabled => "recaptcha", "none")),    recaptchaSecretKey,    turnstileSecretKey,    formText  }
+// Query: *[_type == "formGeneralSettings" && _id == "formGeneralSettings"][0]{    adminEmail,    fromEmail,    fromName,    mailLogo,    primaryColor,    textColor,    mailProvider,    smtpHost,    smtpPort,    smtpSecurity,    confirmationSubject,    confirmationMessage,    "captchaProvider": coalesce(captchaProvider, select(recaptchaEnabled => "recaptcha", "none")),    formText  }
 export type FORM_SETTINGS_QUERY_RESULT = {
   adminEmail: string;
   fromEmail: string | null;
@@ -1338,19 +1656,12 @@ export type FORM_SETTINGS_QUERY_RESULT = {
   primaryColor: string | null;
   textColor: string | null;
   mailProvider: "mailjet" | "resend" | "smtp" | null;
-  mailjetApiKey: string | null;
-  mailjetApiSecret: string | null;
-  resendApiKey: string | null;
   smtpHost: string | null;
   smtpPort: number | null;
   smtpSecurity: "none" | "ssl" | "starttls" | null;
-  smtpUser: string | null;
-  smtpPassword: string | null;
   confirmationSubject: string;
   confirmationMessage: string | null;
   captchaProvider: "none" | "recaptcha" | "turnstile";
-  recaptchaSecretKey: string | null;
-  turnstileSecretKey: string | null;
   formText: {
     submitButtonText?: string;
     nextButtonText?: string;
@@ -1363,6 +1674,7 @@ export type FORM_SETTINGS_QUERY_RESULT = {
     requiredField?: string;
     fileTooLarge?: string;
     emptyForm?: string;
+    optionalField?: string;
   } | null;
 } | null;
 
@@ -1379,13 +1691,13 @@ export type REDIRECTS_QUERY_RESULT = Array<{
 import "@sanity/client";
 declare module "@sanity/client" {
   interface SanityQueries {
-    '\n  *[_type == "page" && slug.current == $slug][0]{\n    _id,\n    title,\n    slug,\n    seo,\n    content[]{\n      ...,\n      primaryCta{\n  ...,\n  internalLink->{\n    "slug": slug.current\n  }\n},\n      secondaryCta{\n  ...,\n  internalLink->{\n    "slug": slug.current\n  }\n},\n      link{\n  ...,\n  internalLink->{\n    "slug": slug.current\n  }\n},\n      cta{\n  ...,\n  internalLink->{\n    "slug": slug.current\n  }\n},\n      highlight{\n        ...,\n        cta{\n  ...,\n  internalLink->{\n    "slug": slug.current\n  }\n}\n      },\n      items[]{\n        ...,\n        link{\n  ...,\n  internalLink->{\n    "slug": slug.current\n  }\n},\n        cta{\n  ...,\n  internalLink->{\n    "slug": slug.current\n  }\n}\n      },\n      // The form lives in its own document so several pages can share it, and\n      // the public half of the spam-check settings rides along \u2014 the secret\n      // stays server-side, in the submit route.\n      _type == "contactForm" => {\n        form->{\n  _id,\n  title,\n  showTitle,\n  mode,\n  fields[],\n  steps[]{\n    title,\n    fields[]\n  },\n  submitButtonText,\n  nextButtonText,\n  backButtonText,\n  successTitle,\n  successBody,\n  redirectAfterSubmit,\n  redirectLink{\n  ...,\n  internalLink->{\n    "slug": slug.current\n  }\n}\n},\n        // The panel\'s own CTA is nested, so the top-level link projections do\n        // not reach it \u2014 an internal link would arrive as a bare reference.\n        aside{\n          ...,\n          cta{\n  ...,\n  internalLink->{\n    "slug": slug.current\n  }\n}\n        },\n        "captcha": *[_type == "formGeneralSettings"][0]{\n          "captchaProvider": coalesce(captchaProvider, select(recaptchaEnabled => "recaptcha", "none")),\n          recaptchaSiteKey,\n          turnstileSiteKey\n        },\n        "formText": *[_type == "formGeneralSettings"][0].formText\n      },\n      _type == "faqs" => {\n        ...,\n        faqs[]->{\n          ...,\n          link{\n  ...,\n  internalLink->{\n    "slug": slug.current\n  }\n}\n        },\n        link{\n  ...,\n  internalLink->{\n    "slug": slug.current\n  }\n}\n      }\n    }\n  }\n': PAGE_QUERY_RESULT;
-    '\n  *[_type == "page" && defined(slug.current)]{\n    "slug": slug.current,\n    _updatedAt\n  }\n': PAGE_SLUGS_QUERY_RESULT;
-    '\n  *[_id == "navigation"][0]{\n    navLeft[]{\n  ...,\n  internalLink->{\n    "slug": slug.current\n  }\n},\n    navRight[]{\n  ...,\n  internalLink->{\n    "slug": slug.current\n  }\n}\n  }\n': NAVIGATION_QUERY_RESULT;
-    '\n  *[_id == "siteInformation"][0]{\n    name,\n    description,\n    language,\n    phone,\n    email,\n    address,\n    addressCountry,\n    badges,\n    // Only the URLs: they become sameAs in the structured data.\n    "socialLinks": socialLinks[].url,\n    "logoUrl": logo.asset->url,\n    interfaceText\n  }\n': SITE_INFORMATION_QUERY_RESULT;
-    '\n  *[_id == "footer"][0]{\n    linkGroups[]{\n      title,\n      links[]{\n  ...,\n  internalLink->{\n    "slug": slug.current\n  }\n}\n    },\n    copyright\n  }\n': FOOTER_QUERY_RESULT;
+    '\n  *[_type == "page" && slug.current == $slug][0]{\n    _id,\n    title,\n    seo,\n    parent->{title, "slug": slug.current},\n    "isService": defined(*[_type == "service" && page._ref == ^._id][0]),\n    content[]{\n      _key,\n      _type,\n      _type == "hero" => {\n  eyebrow, title, titleHighlight, lead, note, badgeTitle, badgeText,\n  primaryCta{label, \n  linkType,\n  href,\n  section,\n  internalLink->{"slug": slug.current}\n},\n  secondaryCta{label, \n  linkType,\n  href,\n  section,\n  internalLink->{"slug": slug.current}\n},\n  image{asset, crop, hotspot, alt}\n},\n      _type == "pageHero" => {\n  title, visual,\n  lead[]{\n  ...,\n  markDefs[]{_key, _type, \n  linkType,\n  href,\n  section,\n  internalLink->{"slug": slug.current}\n}\n},\n  primaryCta{label, \n  linkType,\n  href,\n  section,\n  internalLink->{"slug": slug.current}\n},\n  secondaryCta{label, \n  linkType,\n  href,\n  section,\n  internalLink->{"slug": slug.current}\n},\n  image{asset, crop, hotspot, alt}\n},\n      _type == "confirmation" => {title, body, cta{label, \n  linkType,\n  href,\n  section,\n  internalLink->{"slug": slug.current}\n}},\n      _type == "keyFacts" => {items[]{_key, value, label}},\n      _type == "services" => {\n  eyebrow, title, lead,\n  "services": *[_type == "navigation" && _id == "navigation"][0].services[]->{_id, title, icon, teaser, "slug": page->slug.current}\n},\n      _type == "serviceLinks" => {\n  title,\n  "services": *[_type == "navigation" && _id == "navigation"][0].services[]->{_id, title, icon, teaser, "slug": page->slug.current}\n},\n      _type == "audience" => {eyebrow, title, items[]{_key, title, body}},\n      _type == "team" => {\n  eyebrow, title, body, quote,\n  people[]->{_id, name, role, body},\n  image{asset, crop, hotspot, alt}\n},\n      _type == "benefits" => {eyebrow, title, items[]{_key, title, body}, image{asset, crop, hotspot, alt}},\n      _type == "reviews" => {\n  eyebrow, title,\n  link{label, \n  linkType,\n  href,\n  section,\n  internalLink->{"slug": slug.current}\n},\n  reviews[]->{_id, quote, author, source, stars}\n},\n      _type == "mediaText" => {\n  title, closing,\n  body[]{\n  ...,\n  markDefs[]{_key, _type, \n  linkType,\n  href,\n  section,\n  internalLink->{"slug": slug.current}\n}\n},\n  cta{label, \n  linkType,\n  href,\n  section,\n  internalLink->{"slug": slug.current}\n},\n  image{asset, crop, hotspot, alt}\n},\n      _type == "textWithList" => {\n  title, listType, listTitle,\n  body[]{\n  ...,\n  markDefs[]{_key, _type, \n  linkType,\n  href,\n  section,\n  internalLink->{"slug": slug.current}\n}\n},\n  items[]{_key, text, description[]{\n  ...,\n  markDefs[]{_key, _type, \n  linkType,\n  href,\n  section,\n  internalLink->{"slug": slug.current}\n}\n}}\n},\n      _type == "topics" => {title, lead, items[]{_key, title, body}},\n      _type == "statement" => {title, body},\n      _type == "highlight" => {title, intro, checks, keywords, closing},\n      _type == "infoPanel" => {\n  title, checks,\n  body[]{\n  ...,\n  markDefs[]{_key, _type, \n  linkType,\n  href,\n  section,\n  internalLink->{"slug": slug.current}\n}\n},\n  link{label, \n  linkType,\n  href,\n  section,\n  internalLink->{"slug": slug.current}\n}\n},\n      _type == "steps" => {eyebrow, title, lead, items[]{_key, title, body}, image{asset, crop, hotspot, alt}},\n      _type == "switching" => {eyebrow, title, body, cta{label, \n  linkType,\n  href,\n  section,\n  internalLink->{"slug": slug.current}\n}, items[]{_key, title, body}},\n      _type == "faqs" => {eyebrow, title, intro, link{label, \n  linkType,\n  href,\n  section,\n  internalLink->{"slug": slug.current}\n}, faqs[]->{_id, title, answer[]{\n  ...,\n  markDefs[]{_key, _type, \n  linkType,\n  href,\n  section,\n  internalLink->{"slug": slug.current}\n}\n}}},\n      _type == "faqTopics" => {topics[]{_key, title, faqs[]->{_id, title, answer[]{\n  ...,\n  markDefs[]{_key, _type, \n  linkType,\n  href,\n  section,\n  internalLink->{"slug": slug.current}\n}\n}}}},\n      _type == "glossary" => {title, items[]{_key, term, meaning}},\n      _type == "fiscalCalendar" => {\n  title, intro,\n  deadlines[]{_key, date, topic, body}\n},\n      _type == "contactForm" => {\n  title, body, subject,\n  form->{\n  _id,\n  title,\n  showTitle,\n  intro,\n  mode,\n  fields[],\n  steps[]{title, fields[]},\n  submitButtonText,\n  nextButtonText,\n  backButtonText,\n  successTitle,\n  successBody,\n  redirectAfterSubmit,\n  redirectLink{\n  linkType,\n  href,\n  section,\n  internalLink->{"slug": slug.current}\n}\n},\n  "settings": *[_type == "formGeneralSettings" && _id == "formGeneralSettings"][0]{\n    "captchaProvider": coalesce(captchaProvider, select(recaptchaEnabled => "recaptcha", "none")),\n    recaptchaSiteKey,\n    turnstileSiteKey,\n    formText\n  }\n},\n      _type == "contactOptions" => {title, items[]{_key, channel, body}},\n      _type == "ctaBand" => {title, body, cta{label, \n  linkType,\n  href,\n  section,\n  internalLink->{"slug": slug.current}\n}, image{asset, crop, hotspot, alt}}\n    }\n  }\n': PAGE_QUERY_RESULT;
+    '\n  *[_type == "page" && defined(slug.current)]{\n    "slug": slug.current,\n    "noIndex": seo.noIndex == true,\n    _updatedAt\n  }\n': PAGE_SLUGS_QUERY_RESULT;
+    '\n  *[_type == "navigation" && _id == "navigation"][0]{\n    services[]->{_id, title, icon, teaser, "slug": page->slug.current},\n    links[]{_key, label, \n  linkType,\n  href,\n  section,\n  internalLink->{"slug": slug.current}\n},\n    cta{label, \n  linkType,\n  href,\n  section,\n  internalLink->{"slug": slug.current}\n}\n  }\n': NAVIGATION_QUERY_RESULT;
+    '\n  *[_type == "siteInformation" && _id == "siteInformation"][0]{\n    name,\n    description,\n    language,\n    phone,\n    email,\n    address,\n    addressCountry,\n    openingHours,\n    openingNote,\n    // Only the URLs: they become sameAs in the structured data.\n    "socialLinks": socialLinks[].url,\n    "logoUrl": logo.asset->url,\n    interfaceText\n  }\n': SITE_INFORMATION_QUERY_RESULT;
+    '\n  *[_type == "footer" && _id == "footer"][0]{\n    links[]{_key, label, \n  linkType,\n  href,\n  section,\n  internalLink->{"slug": slug.current}\n},\n    copyright\n  }\n': FOOTER_QUERY_RESULT;
     '\n  *[_id == $formId && _type == "form"][0]{\n    _id,\n    title,\n    mailRecipients,\n    mailSubject,\n    mailMessage,\n    sendCopyToSubmitter,\n    copySubject,\n    copyMessage,\n    "fields": select(\n      mode == "steps" => steps[].fields[]{label, name, type, isRequired},\n      fields[]{label, name, type, isRequired}\n    )\n  }\n': FORM_QUERY_RESULT;
-    '\n  *[_type == "formGeneralSettings"][0]{\n    adminEmail,\n    fromEmail,\n    fromName,\n    mailLogo,\n    primaryColor,\n    textColor,\n    mailProvider,\n    mailjetApiKey,\n    mailjetApiSecret,\n    resendApiKey,\n    smtpHost,\n    smtpPort,\n    smtpSecurity,\n    smtpUser,\n    smtpPassword,\n    confirmationSubject,\n    confirmationMessage,\n    "captchaProvider": coalesce(captchaProvider, select(recaptchaEnabled => "recaptcha", "none")),\n    recaptchaSecretKey,\n    turnstileSecretKey,\n    formText\n  }\n': FORM_SETTINGS_QUERY_RESULT;
+    '\n  *[_type == "formGeneralSettings" && _id == "formGeneralSettings"][0]{\n    adminEmail,\n    fromEmail,\n    fromName,\n    mailLogo,\n    primaryColor,\n    textColor,\n    mailProvider,\n    smtpHost,\n    smtpPort,\n    smtpSecurity,\n    confirmationSubject,\n    confirmationMessage,\n    "captchaProvider": coalesce(captchaProvider, select(recaptchaEnabled => "recaptcha", "none")),\n    formText\n  }\n': FORM_SETTINGS_QUERY_RESULT;
     '\n  *[_type == "redirect" && defined(source) && defined(destination)]{\n    source,\n    destination,\n    "statusCode": coalesce(statusCode, 301)\n  }\n': REDIRECTS_QUERY_RESULT;
   }
 }

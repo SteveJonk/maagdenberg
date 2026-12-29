@@ -1,80 +1,52 @@
 import {CommentIcon} from '@sanity/icons/Comment'
-import {defineArrayMember, defineField, defineType} from 'sanity'
+import {defineField, defineType} from 'sanity'
+import {blockPreview, requiredString, requiredText} from '../objects/fields'
+
+type FormOptions = {fields?: string[] | null; steps?: string[] | null} | null
 
 /**
- * A form from Forms, with a contact panel beside it.
- *
- * The block owns the surrounding copy; the form itself is a reference, so the
- * same form can appear on several pages and its fields are edited in one place.
+ * A form from Formulieren, with the contact details beside it. The form is a
+ * reference, so the same one can appear on several pages.
  */
 export const contactFormType = defineType({
   name: 'contactForm',
-  title: 'Contact form',
+  title: 'Contactformulier',
   type: 'object',
   icon: CommentIcon,
+  description: 'Adres, telefoon, e-mail en openingstijden komen uit Bedrijfsgegevens.',
   fields: [
-    defineField({name: 'eyebrow', type: 'string', validation: (rule) => rule.required()}),
-    defineField({name: 'title', type: 'string', validation: (rule) => rule.required()}),
-    defineField({name: 'lead', type: 'text', rows: 3, validation: (rule) => rule.required()}),
+    requiredString('title', 'Titel'),
+    requiredText('body', 'Tekst'),
     defineField({
       name: 'form',
-      title: 'Form',
+      title: 'Formulier',
       type: 'reference',
       to: [{type: 'form'}],
-      description: 'The form to show. Its fields are managed under Forms.',
+      description: 'De velden pas je aan onder Formulieren.',
       validation: (rule) => rule.required(),
     }),
     defineField({
-      name: 'note',
+      name: 'subject',
+      title: 'Vooraf gekozen onderwerp',
       type: 'string',
-      description: 'Small print under the submit button.',
-    }),
-    defineField({
-      name: 'aside',
-      title: 'Contact panel',
-      type: 'object',
-      description: 'The panel beside the form. Leave the title empty to hide it.',
-      fields: [
-        defineField({name: 'title', type: 'string'}),
-        defineField({name: 'body', type: 'text', rows: 3}),
-        defineField({
-          name: 'items',
-          type: 'array',
-          of: [
-            defineArrayMember({
-              type: 'object',
-              name: 'contactItem',
-              fields: [
-                defineField({
-                  name: 'icon',
-                  type: 'string',
-                  options: {
-                    list: [
-                      {title: 'Phone', value: 'phone'},
-                      {title: 'WhatsApp', value: 'whatsapp'},
-                      {title: 'Mail', value: 'mail'},
-                      {title: 'Map pin', value: 'pin'},
-                    ],
-                    layout: 'radio',
-                    direction: 'horizontal',
-                  },
-                  validation: (rule) => rule.required(),
-                }),
-                defineField({name: 'title', type: 'string', validation: (rule) => rule.required()}),
-                defineField({name: 'subtitle', type: 'string'}),
-              ],
-              preview: {select: {title: 'title', subtitle: 'subtitle'}},
-            }),
-          ],
+      description:
+        'Moet precies zo in een keuzelijst van het formulier staan. Leeg = de eerste keuze.',
+      validation: (rule) =>
+        rule.custom(async (subject, context) => {
+          const form = (context.parent as {form?: {_ref?: string}} | undefined)?.form?._ref
+          if (!subject || !form) return true
+          const options = await context
+            .getClient({apiVersion: '2025-02-19'})
+            .fetch<FormOptions>(
+              `*[_id == $form][0]{"fields": fields[].selectOptions[], "steps": steps[].fields[].selectOptions[]}`,
+              {form},
+            )
+          const known = [...(options?.fields ?? []), ...(options?.steps ?? [])].filter(Boolean)
+          return (
+            known.includes(subject) || `Geen keuze in dit formulier. Mogelijk: ${known.join(', ')}`
+          )
         }),
-        defineField({name: 'cta', type: 'cta'}),
-      ],
     }),
   ],
-  preview: {
-    select: {title: 'title', subtitle: 'form.title'},
-    prepare({title, subtitle}) {
-      return {title: title || 'Contact form', subtitle: subtitle || 'Contact form'}
-    },
-  },
+  preview: blockPreview('Contactformulier'),
 })

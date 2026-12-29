@@ -7,22 +7,23 @@ import { withDefaults } from '@/lib/site';
 
 /**
  * The fixed copy every form shares — buttons a form leaves blank, progress,
- * errors. Editable under Form settings → Interface text; these are the
- * fallbacks for an empty field, and what `npm run seed:forms` pushes.
+ * errors. Editable under Formulierinstellingen → Vaste teksten; these are the
+ * fallbacks for an empty field, and what `npm run seed` pushes.
  * `{{token}}`s are filled in by `fillTokens`.
  */
 export const FORM_TEXT_DEFAULTS = {
-  submitButtonText: 'Send',
-  nextButtonText: 'Next',
-  backButtonText: 'Back',
-  sendingText: 'Sending…',
-  stepCounter: 'Step {{step}} of {{total}}',
-  recaptchaPrompt: 'Please confirm you are not a robot.',
-  sendFailed: 'Sending failed. Please try again later.',
-  recaptchaFailed: 'The spam check failed. Please try again.',
-  requiredField: '"{{label}}" is required.',
-  fileTooLarge: 'File "{{file}}" is larger than 5 MB.',
-  emptyForm: 'The form was empty.',
+  submitButtonText: 'Verstuur',
+  nextButtonText: 'Volgende',
+  backButtonText: 'Terug',
+  sendingText: 'Versturen…',
+  stepCounter: 'Stap {{step}} van {{total}}',
+  recaptchaPrompt: 'Bevestig dat je geen robot bent.',
+  sendFailed: 'Versturen is niet gelukt. Probeer het later opnieuw of bel ons.',
+  recaptchaFailed: 'De spamcontrole is niet gelukt. Probeer het opnieuw.',
+  requiredField: '"{{label}}" is verplicht.',
+  fileTooLarge: 'Het bestand "{{file}}" is groter dan 5 MB.',
+  emptyForm: 'Het formulier is nog leeg.',
+  optionalField: 'mag ook leeg blijven',
 } as const;
 
 export type FormText = Record<keyof typeof FORM_TEXT_DEFAULTS, string>;
@@ -76,6 +77,7 @@ export type FormDefinition = {
   id: string;
   title?: string;
   showTitle?: boolean;
+  intro?: string;
   mode?: 'simple' | 'steps';
   fields?: FormFieldDefinition[];
   steps?: FormStep[];
@@ -168,6 +170,7 @@ export function toFormDefinition(value: unknown): FormDefinition | undefined {
         _id?: string;
         title?: string | null;
         showTitle?: boolean | null;
+        intro?: string | null;
         mode?: string | null;
         fields?: FormFieldDefinition[] | null;
         steps?: Array<{ title?: string | null; fields?: FormFieldDefinition[] | null }> | null;
@@ -188,6 +191,7 @@ export function toFormDefinition(value: unknown): FormDefinition | undefined {
     id: form._id,
     title: form.title ?? undefined,
     showTitle: form.showTitle ?? undefined,
+    intro: form.intro ?? undefined,
     mode: form.mode === 'steps' ? 'steps' : 'simple',
     fields: form.fields ?? undefined,
     steps: (form.steps ?? []).map((step) => ({

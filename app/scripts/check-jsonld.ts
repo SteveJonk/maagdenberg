@@ -21,7 +21,6 @@ import {
   faqQuestions,
   jsonLdGraph,
   organizationJsonLd,
-  pageBreadcrumbLabel,
   pageFaqs,
   pageJsonLd,
   postalAddress,
@@ -31,6 +30,7 @@ import {
   websiteJsonLd,
   type JsonLdNode,
 } from '@/lib/json-ld';
+import { breadcrumbTrail, resolveHref, topicId } from '@/lib/links';
 import { SITE_DEFAULTS, SITE_URL, resolveSiteInformation } from '@/lib/site';
 
 /** The node with this `@type` from a graph — `@type` may also be a list. */
@@ -115,7 +115,7 @@ assert.equal(merged.email, SITE_DEFAULTS.email, 'a missing field falls back');
 assert.deepEqual(merged.address, ['Chausseestrasse 1', '10115 Berlin']);
 assert.deepEqual(merged.socialLinks, ['https://example.com/profile']);
 assert.deepEqual(
-  resolveSiteInformation({ address: [], badges: [null, ''] }).address,
+  resolveSiteInformation({ address: [null, ''] }).address,
   [...SITE_DEFAULTS.address],
   'an emptied list falls back too',
 );
@@ -142,31 +142,53 @@ assert.equal(node(site, 'Organization')['@id'], ORGANIZATION_ID);
 assert.equal(node(site, 'WebSite')['@id'], WEBSITE_ID);
 
 // 3. A page with questions is also an FAQPage, with exactly those questions.
+const answer = (...paragraphs: string[]) =>
+  paragraphs.map((text) => ({ _type: 'block', children: [{ _type: 'span', text }] }));
+
 const content = [
-  { _type: 'pageHero', breadcrumbLabel: 'About' },
-  { _type: 'intro', title: 'Not a question' },
+  { _type: 'pageHero', title: 'About' },
+  { _type: 'topics', title: 'Not a question' },
   {
     _type: 'faqs',
     faqs: [
-      { title: 'What do you do?', answer: 'Design and engineering.' },
-      { title: 'Where are you?', answer: 'Amsterdam.' },
+      { title: 'What do you do?', answer: answer('Design and engineering.') },
       { title: 'Half filled', answer: null },
     ],
+  },
+  {
+    _type: 'faqTopics',
+    topics: [{ title: 'Place', faqs: [{ title: 'Where?', answer: answer('Amsterdam.', 'West.') }] }],
   },
 ];
 
 assert.deepEqual(pageFaqs(content), [
   { question: 'What do you do?', answer: 'Design and engineering.' },
-  { question: 'Where are you?', answer: 'Amsterdam.' },
-  { question: 'Half filled', answer: null },
+  { question: 'Half filled', answer: '' },
+  { question: 'Where?', answer: 'Amsterdam.\nWest.' },
 ]);
 assert.equal(faqQuestions(pageFaqs(content)).length, 2, 'an answerless question is dropped');
 assert.equal(pageFaqs([]).length, 0);
 assert.equal(pageFaqs(null).length, 0);
 
-assert.equal(pageBreadcrumbLabel(content), 'About');
-assert.equal(pageBreadcrumbLabel([{ _type: 'pageHero' }]), undefined);
-assert.equal(pageBreadcrumbLabel([{ _type: 'intro' }]), undefined);
+// The levels between Home and the page, shared with the visible breadcrumb.
+const parent = { title: 'Belastingadvies', slug: 'belastingadvies' };
+assert.deepEqual(breadcrumbTrail({ parent, isService: true }), [
+  { href: '/belastingadvies', label: 'Belastingadvies' },
+]);
+assert.deepEqual(breadcrumbTrail({ parent: null, isService: true }), [
+  { href: '/#diensten', label: 'Diensten' },
+]);
+assert.deepEqual(breadcrumbTrail({ parent: null, isService: false }), []);
+
+// Links: page, section on a page, section on this page, and nothing usable.
+const internal = (slug?: string, section?: string) =>
+  resolveHref({ linkType: 'internal', section, internalLink: slug ? { slug } : null });
+assert.equal(internal('home'), '/');
+assert.equal(internal('home', 'diensten'), '/#diensten');
+assert.equal(internal('contact', 'contact'), '/contact#contact');
+assert.equal(internal(undefined, 'contact'), '#contact');
+assert.equal(internal(), undefined);
+assert.equal(topicId('Financiële vragen & btw'), 'financiele-vragen-btw');
 
 const about = pageJsonLd({
   path: '/about',
@@ -174,7 +196,7 @@ const about = pageJsonLd({
   description: 'Who we are.',
   language: defaults.language,
   faqs: pageFaqs(content),
-  trail: [{ name: pageBreadcrumbLabel(content)!, path: '/about' }],
+  trail: [{ name: 'About', path: '/about' }],
 });
 const aboutPage = node(about, 'WebPage');
 assert.deepEqual(aboutPage['@type'], ['WebPage', 'FAQPage']);

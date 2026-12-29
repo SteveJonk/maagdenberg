@@ -14,41 +14,48 @@ const isSteps = (document?: Record<string, unknown>) => document?.mode === 'step
  */
 export const formType = defineType({
   name: 'form',
-  title: 'Form',
+  title: 'Formulier',
   type: 'document',
   icon: EnvelopeIcon,
   groups: [
-    {name: 'content', title: 'Fields', default: true},
-    {name: 'labels', title: 'Buttons & confirmation'},
-    {name: 'mail', title: 'Mail'},
+    {name: 'content', title: 'Velden', default: true},
+    {name: 'labels', title: 'Knoppen en bevestiging'},
+    {name: 'mail', title: 'E-mail'},
   ],
   fields: [
     defineField({
       name: 'title',
+      title: 'Titel',
       type: 'string',
-      description: 'Name of the form. Only shown on the site if "Show title" is on.',
+      description: 'Naam van het formulier. Alleen op de site te zien als "Titel tonen" aan staat.',
       group: 'content',
       validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'showTitle',
-      title: 'Show title',
+      title: 'Titel tonen',
       type: 'boolean',
-      initialValue: false,
+      initialValue: true,
+      group: 'content',
+    }),
+    defineField({
+      name: 'intro',
+      title: 'Regel onder de titel',
+      type: 'string',
       group: 'content',
     }),
     defineField({
       name: 'mode',
-      title: 'Type',
+      title: 'Soort',
       type: 'string',
       initialValue: 'simple',
       group: 'content',
       description:
-        'In steps shows a progress bar and a "Next" button, and checks each step before moving on.',
+        'In stappen toont een voortgangsbalk en een knop "Volgende", en controleert elke stap voor je verder gaat.',
       options: {
         list: [
-          {title: 'One page', value: 'simple'},
-          {title: 'In steps', value: 'steps'},
+          {title: 'Eén pagina', value: 'simple'},
+          {title: 'In stappen', value: 'steps'},
         ],
         layout: 'radio',
         direction: 'horizontal',
@@ -57,7 +64,7 @@ export const formType = defineType({
     }),
     defineField({
       name: 'fields',
-      title: 'Fields',
+      title: 'Velden',
       type: 'array',
       group: 'content',
       of: [defineArrayMember({type: 'formField'})],
@@ -68,11 +75,12 @@ export const formType = defineType({
         rule.custom((value, context) =>
           isSteps(context.document) || (Array.isArray(value) && value.length > 0)
             ? true
-            : 'Add at least one field.',
+            : 'Voeg minstens één veld toe.',
         ),
     }),
     defineField({
       name: 'steps',
+      title: 'Stappen',
       type: 'array',
       group: 'content',
       hidden: ({document}) => !isSteps(document),
@@ -83,11 +91,13 @@ export const formType = defineType({
           fields: [
             defineField({
               name: 'title',
+              title: 'Titel',
               type: 'string',
-              description: 'Optional heading above this step.',
+              description: 'Mag leeg blijven.',
             }),
             defineField({
               name: 'fields',
+              title: 'Velden',
               type: 'array',
               of: [defineArrayMember({type: 'formField'})],
               validation: (rule) => rule.min(1).required(),
@@ -98,8 +108,8 @@ export const formType = defineType({
             prepare({title, fields}) {
               const count = Array.isArray(fields) ? fields.length : 0
               return {
-                title: title || 'Step',
-                subtitle: `${count} ${count === 1 ? 'field' : 'fields'}`,
+                title: title || 'Stap',
+                subtitle: `${count} ${count === 1 ? 'veld' : 'velden'}`,
               }
             },
           },
@@ -109,51 +119,53 @@ export const formType = defineType({
         rule.custom((value, context) =>
           !isSteps(context.document) || (Array.isArray(value) && value.length > 0)
             ? true
-            : 'Add at least one step.',
+            : 'Voeg minstens één stap toe.',
         ),
     }),
     defineField({
       name: 'submitButtonText',
+      title: 'Knop Versturen',
       type: 'string',
-      initialValue: 'Send',
+      initialValue: 'Verstuur',
       group: 'labels',
       validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'nextButtonText',
+      title: 'Knop Volgende',
       type: 'string',
-      initialValue: 'Next',
+      initialValue: 'Volgende',
       group: 'labels',
       hidden: ({document}) => !isSteps(document),
     }),
     defineField({
       name: 'backButtonText',
+      title: 'Knop Terug',
       type: 'string',
-      initialValue: 'Back',
+      initialValue: 'Terug',
       group: 'labels',
       hidden: ({document}) => !isSteps(document),
     }),
     defineField({
       name: 'redirectAfterSubmit',
-      title: 'Redirect after sending',
+      title: 'Na versturen naar een andere pagina',
       type: 'boolean',
       initialValue: false,
       group: 'labels',
       description:
-        'On: after a successful submission the visitor goes to another page (a thank-you page, say) instead of seeing the confirmation below.',
+        'Aan: de bezoeker gaat na het versturen naar een andere pagina, zoals de bedankpagina. Uit: de bevestiging hieronder verschijnt.',
     }),
     defineField({
       name: 'redirectLink',
-      title: 'Redirect to',
+      title: 'Naar welke pagina',
       type: 'link',
       group: 'labels',
       hidden: ({document}) => !document?.redirectAfterSubmit,
-      description: 'A page on this site, or an external URL.',
       validation: (rule) =>
         rule.custom((value, context) => {
           if (!context.document?.redirectAfterSubmit) return true
           const link = value as {linkType?: string} | undefined
-          if (!link?.linkType) return 'Pick a page or fill in a URL.'
+          if (!link?.linkType) return 'Kies een pagina of vul een adres in.'
           // The link object validates its own halves; this only catches an
           // empty object, which those rules never see.
           return true
@@ -161,8 +173,9 @@ export const formType = defineType({
     }),
     defineField({
       name: 'successTitle',
+      title: 'Bevestiging: titel',
       type: 'string',
-      description: 'Shown instead of the form after a successful submission.',
+      description: 'Komt na het versturen op de plek van het formulier.',
       group: 'labels',
       hidden: ({document}) => Boolean(document?.redirectAfterSubmit),
       // Not required while redirecting: the confirmation is never rendered, and
@@ -171,11 +184,12 @@ export const formType = defineType({
         rule.custom((value, context) =>
           context.document?.redirectAfterSubmit || value
             ? true
-            : 'Fill in a confirmation title.',
+            : 'Vul een titel voor de bevestiging in.',
         ),
     }),
     defineField({
       name: 'successBody',
+      title: 'Bevestiging: tekst',
       type: 'text',
       rows: 3,
       group: 'labels',
@@ -184,16 +198,16 @@ export const formType = defineType({
         rule.custom((value, context) =>
           context.document?.redirectAfterSubmit || value
             ? true
-            : 'Fill in a confirmation message.',
+            : 'Vul een tekst voor de bevestiging in.',
         ),
     }),
     defineField({
       name: 'mailRecipients',
-      title: 'Recipients',
+      title: 'Ontvangers',
       type: 'string',
       group: 'mail',
       description:
-        'Where this submission goes. Several addresses are allowed, separated by commas. Empty = the admin address from Form settings.',
+        "Meerdere adressen mag, met komma's ertussen. Leeg = het adres uit Formulierinstellingen. Let op: dit adres is op te vragen door wie de techniek van de site kent.",
       validation: (rule) =>
         rule.custom((value) => {
           if (!value) return true
@@ -201,49 +215,49 @@ export const formType = defineType({
             .split(',')
             .map((address) => address.trim())
             .filter((address) => address && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(address))
-          return bad.length ? `Not a valid e-mail address: ${bad.join(', ')}` : true
+          return bad.length ? `Geen geldig e-mailadres: ${bad.join(', ')}` : true
         }),
     }),
     defineField({
       name: 'mailSubject',
-      title: 'Subject',
+      title: 'Onderwerp',
       type: 'string',
       group: 'mail',
-      description: 'Subject of the mail to the recipients. Empty = the text from Form settings.',
+      description: 'Van de mail aan de ontvangers. Leeg = de tekst uit Formulierinstellingen.',
     }),
     defineField({
       name: 'mailMessage',
-      title: 'Message',
+      title: 'Bericht',
       type: 'text',
       rows: 4,
       group: 'mail',
-      description: 'Intro above the table of answers. Empty = the text from Form settings.',
+      description: 'Inleiding boven de antwoorden. Leeg = de tekst uit Formulierinstellingen.',
     }),
     defineField({
       name: 'sendCopyToSubmitter',
-      title: 'Also mail the person who filled it in',
+      title: 'Ook een mail naar de invuller',
       type: 'boolean',
       initialValue: false,
       group: 'mail',
       description:
-        'Uses the first field of type E-mail in this form as the recipient. Without such a field nothing happens.',
+        "Gaat naar het eerste e-mailveld van dit formulier. Zonder zo'n veld gebeurt er niets.",
     }),
     defineField({
       name: 'copySubject',
-      title: 'Subject (mail to the sender)',
+      title: 'Onderwerp (mail aan de invuller)',
       type: 'string',
       group: 'mail',
       hidden: ({document}) => !document?.sendCopyToSubmitter,
       validation: (rule) =>
         rule.custom((value, context) =>
           context.document?.sendCopyToSubmitter && !value
-            ? 'Fill in a subject for the mail to the sender.'
+            ? 'Vul een onderwerp in voor de mail aan de invuller.'
             : true,
         ),
     }),
     defineField({
       name: 'copyMessage',
-      title: 'Message (mail to the sender)',
+      title: 'Bericht (mail aan de invuller)',
       type: 'text',
       rows: 4,
       group: 'mail',
@@ -251,7 +265,7 @@ export const formType = defineType({
       validation: (rule) =>
         rule.custom((value, context) =>
           context.document?.sendCopyToSubmitter && !value
-            ? 'Fill in a message for the mail to the sender.'
+            ? 'Vul een bericht in voor de mail aan de invuller.'
             : true,
         ),
     }),
@@ -262,11 +276,11 @@ export const formType = defineType({
       const list = mode === 'steps' ? steps : fields
       const count = Array.isArray(list) ? list.length : 0
       return {
-        title: title || 'Form',
+        title: title || 'Formulier',
         subtitle:
           mode === 'steps'
-            ? `In steps · ${count} ${count === 1 ? 'step' : 'steps'}`
-            : `One page · ${count} ${count === 1 ? 'field' : 'fields'}`,
+            ? `In stappen · ${count} ${count === 1 ? 'stap' : 'stappen'}`
+            : `Eén pagina · ${count} ${count === 1 ? 'veld' : 'velden'}`,
       }
     },
   },

@@ -3,18 +3,30 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { Icon } from '@/components/ui/Icon';
+import { Icon, type IconName } from '@/components/ui/Icon';
 import { LogoMark } from '@/components/ui/LogoMark';
 import { useMobileNav } from '@/hooks/useMobileNav';
 import { useStickyTopbar } from '@/hooks/useStickyTopbar';
 import { cn } from '@/lib/cn';
-import { SERVICES } from '@/lib/services';
+import { mailtoHref, telHref, type NavLink } from '@/lib/site';
+
+export type HeaderService = NavLink & { icon: IconName };
+
+type SiteHeaderProps = {
+  name: string;
+  phone: string;
+  email: string;
+  menuLabel: string;
+  services: HeaderService[];
+  links: NavLink[];
+  cta?: NavLink;
+};
 
 function currentPage(pathname: string, href: string) {
   return pathname === href ? ('page' as const) : undefined;
 }
 
-function ServicesMenu({ pathname }: { pathname: string }) {
+function ServicesMenu({ pathname, services }: { pathname: string; services: HeaderService[] }) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -73,7 +85,7 @@ function ServicesMenu({ pathname }: { pathname: string }) {
         )}
       >
         <ul className='grid grid-cols-2 gap-1.5 rounded-[1.75rem] bg-surface p-3 shadow-menu ring-1 ring-heading/5'>
-          {SERVICES.map((service) => (
+          {services.map((service) => (
             <li key={service.href}>
               <Link
                 href={service.href}
@@ -101,10 +113,16 @@ const mobileLinkClass =
   'nav-item block border-b border-surface-alt py-4 text-[1.35rem] font-bold text-heading aria-[current=page]:text-accent-strong';
 
 function MobileNav({
+  phone,
+  email,
+  menuLabel,
+  services,
+  links,
+  cta,
   pathname,
   open,
   onClose,
-}: {
+}: Omit<SiteHeaderProps, 'name'> & {
   pathname: string;
   open: boolean;
   onClose: () => void;
@@ -135,7 +153,7 @@ function MobileNav({
       <nav aria-label='Mobiel menu' className='flex min-h-full flex-col'>
         <div className='mb-8 flex items-center justify-between'>
           <span className='text-[13px] font-semibold tracking-[.14em] text-accent-strong uppercase'>
-            Menu
+            {menuLabel}
           </span>
           <button
             type='button'
@@ -146,61 +164,61 @@ function MobileNav({
             <Icon name='close' strokeWidth={2.4} />
           </button>
         </div>
-        <details
-          key={pathname}
-          open={SERVICES.some((service) => service.href === pathname)}
-          className='nav-item group border-b border-surface-alt'
-        >
-          <summary className='flex cursor-pointer list-none items-center justify-between py-4 text-[1.35rem] font-bold text-heading'>
-            Diensten{' '}
-            <Icon
-              name='chevron'
-              size={22}
-              strokeWidth={2.6}
-              className='transition-transform duration-200 ease-[ease] group-open:rotate-180'
-            />
-          </summary>
-          <ul className='-mt-1 pb-4'>
-            {SERVICES.map((service) => (
-              <li key={service.href}>
-                <Link
-                  href={service.href}
-                  aria-current={currentPage(pathname, service.href)}
-                  className='block py-2.5 text-[1.08rem] font-medium text-muted aria-[current=page]:font-semibold aria-[current=page]:text-accent-strong'
-                >
-                  {service.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </details>
-        <Link
-          href='/over-ons'
-          aria-current={currentPage(pathname, '/over-ons')}
-          className={mobileLinkClass}
-        >
-          Over ons
-        </Link>
-        <Link
-          href='/vragen'
-          aria-current={currentPage(pathname, '/vragen')}
-          className={mobileLinkClass}
-        >
-          Vragen
-        </Link>
-        <Link
-          href='/contact'
-          aria-current={currentPage(pathname, '/contact')}
-          className='nav-item mt-8 inline-flex items-center justify-center gap-2.5 rounded-full bg-brand px-7 py-4 text-btn font-semibold text-brand-fg shadow-btn'
-        >
-          Plan een kennismaking
-        </Link>
+        {services.length ? (
+          <details
+            key={pathname}
+            open={services.some((service) => service.href === pathname)}
+            className='nav-item group border-b border-surface-alt'
+          >
+            <summary className='flex cursor-pointer list-none items-center justify-between py-4 text-[1.35rem] font-bold text-heading'>
+              Diensten{' '}
+              <Icon
+                name='chevron'
+                size={22}
+                strokeWidth={2.6}
+                className='transition-transform duration-200 ease-[ease] group-open:rotate-180'
+              />
+            </summary>
+            <ul className='-mt-1 pb-4'>
+              {services.map((service) => (
+                <li key={service.href}>
+                  <Link
+                    href={service.href}
+                    aria-current={currentPage(pathname, service.href)}
+                    className='block py-2.5 text-[1.08rem] font-medium text-muted aria-[current=page]:font-semibold aria-[current=page]:text-accent-strong'
+                  >
+                    {service.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </details>
+        ) : null}
+        {links.map((link) => (
+          <Link
+            key={link.href}
+            href={link.href}
+            aria-current={currentPage(pathname, link.href)}
+            className={mobileLinkClass}
+          >
+            {link.label}
+          </Link>
+        ))}
+        {cta ? (
+          <Link
+            href={cta.href}
+            aria-current={currentPage(pathname, cta.href)}
+            className='nav-item mt-8 inline-flex items-center justify-center gap-2.5 rounded-full bg-brand px-7 py-4 text-btn font-semibold text-brand-fg shadow-btn'
+          >
+            {cta.label}
+          </Link>
+        ) : null}
         <div className='nav-item mt-auto pt-8 text-[15px] text-muted'>
-          <a href='tel:0165558002' className='block text-[1.05rem] font-semibold text-heading'>
-            0165 55 80 02
+          <a href={telHref(phone)} className='block text-[1.05rem] font-semibold text-heading'>
+            {phone}
           </a>
-          <a href='mailto:info@nvdma.nl' className='block'>
-            info@nvdma.nl
+          <a href={mailtoHref(email)} className='block'>
+            {email}
           </a>
         </div>
       </nav>
@@ -208,7 +226,8 @@ function MobileNav({
   );
 }
 
-export function SiteHeader() {
+export function SiteHeader({ name, ...menu }: SiteHeaderProps) {
+  const { services, links, cta } = menu;
   const pathname = usePathname();
   const stuck = useStickyTopbar();
   const { open, toggle, close } = useMobileNav();
@@ -225,7 +244,7 @@ export function SiteHeader() {
         <div className='mx-auto flex max-w-site items-center justify-between gap-6 px-wrap py-4'>
           <Link
             href={isHome ? '#top' : '/'}
-            aria-label={`Van den Maagdenberg Advies en Administratie, naar ${isHome ? 'boven' : 'de homepage'}`}
+            aria-label={`${name}, naar ${isHome ? 'boven' : 'de homepage'}`}
             className='shrink-0'
           >
             <LogoMark className='h-14 lg:h-16' />
@@ -235,28 +254,26 @@ export function SiteHeader() {
             aria-label='Hoofdmenu'
             className='hidden items-center gap-1 text-nav font-medium lg:flex'
           >
-            <ServicesMenu pathname={pathname} />
-            <Link
-              href='/over-ons'
-              aria-current={currentPage(pathname, '/over-ons')}
-              className={desktopLinkClass}
-            >
-              Over ons
-            </Link>
-            <Link
-              href='/vragen'
-              aria-current={currentPage(pathname, '/vragen')}
-              className={desktopLinkClass}
-            >
-              Vragen
-            </Link>
-            <Link
-              href='/contact'
-              aria-current={currentPage(pathname, '/contact')}
-              className='ml-3 inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 font-semibold text-brand-fg shadow-btn-sm transition-all hover:-translate-y-0.5 hover:bg-brand-hover'
-            >
-              Plan een kennismaking
-            </Link>
+            {services.length ? <ServicesMenu pathname={pathname} services={services} /> : null}
+            {links.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={currentPage(pathname, link.href)}
+                className={desktopLinkClass}
+              >
+                {link.label}
+              </Link>
+            ))}
+            {cta ? (
+              <Link
+                href={cta.href}
+                aria-current={currentPage(pathname, cta.href)}
+                className='ml-3 inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 font-semibold text-brand-fg shadow-btn-sm transition-all hover:-translate-y-0.5 hover:bg-brand-hover'
+              >
+                {cta.label}
+              </Link>
+            ) : null}
           </nav>
 
           <button
@@ -271,7 +288,7 @@ export function SiteHeader() {
           </button>
         </div>
       </header>
-      <MobileNav pathname={pathname} open={open} onClose={close} />
+      <MobileNav {...menu} pathname={pathname} open={open} onClose={close} />
     </>
   );
 }

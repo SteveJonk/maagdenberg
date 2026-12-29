@@ -22,66 +22,72 @@ const notFor =
  */
 export const formFieldType = defineType({
   name: 'formField',
-  title: 'Field',
+  title: 'Veld',
   type: 'object',
   fields: [
-    defineField({name: 'label', type: 'string', validation: (rule) => rule.required()}),
+    defineField({
+      name: 'label',
+      title: 'Label',
+      type: 'string',
+      validation: (rule) => rule.required(),
+    }),
     defineField({
       name: 'name',
+      title: 'Technische naam',
       type: 'string',
       description:
-        'Key this answer is submitted and mailed under. Letters, digits, - and _; no spaces.',
+        'Waaronder het antwoord wordt verstuurd. Letters, cijfers, - en _; geen spaties.',
       validation: (rule) =>
         rule
           .required()
-          .regex(/^[a-zA-Z][a-zA-Z0-9_-]*$/, {name: 'field name'})
-          .error('Start with a letter and use only letters, digits, - or _.'),
+          .regex(/^[a-zA-Z][a-zA-Z0-9_-]*$/, {name: 'veldnaam'})
+          .error('Begin met een letter en gebruik alleen letters, cijfers, - of _.'),
     }),
     defineField({
       name: 'type',
+      title: 'Soort',
       type: 'string',
       initialValue: 'text',
       options: {
         list: [
-          {title: 'Text', value: 'text'},
+          {title: 'Tekst', value: 'text'},
           {title: 'E-mail', value: 'email'},
-          {title: 'Phone', value: 'tel'},
-          {title: 'URL', value: 'url'},
-          {title: 'Text area', value: 'textarea'},
-          {title: 'Dropdown', value: 'select'},
-          {title: 'Radio buttons', value: 'radio'},
-          {title: 'Checkboxes', value: 'checkbox'},
-          {title: 'File upload', value: 'file'},
-          {title: 'Hidden field', value: 'hidden'},
+          {title: 'Telefoon', value: 'tel'},
+          {title: 'Webadres', value: 'url'},
+          {title: 'Tekstvak', value: 'textarea'},
+          {title: 'Keuzelijst', value: 'select'},
+          {title: 'Keuzerondjes', value: 'radio'},
+          {title: 'Selectievakjes', value: 'checkbox'},
+          {title: 'Bestand', value: 'file'},
+          {title: 'Verborgen veld', value: 'hidden'},
         ],
       },
       validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'defaultValue',
-      title: 'Value',
+      title: 'Waarde',
       type: 'string',
       description:
-        'The value submitted with the form. Double braces are filled in by the page: ' +
-        'a hidden field with {{path}} sends the page it was submitted from. ' +
-        'A token the page does not know is sent empty.',
+        'Wordt meegestuurd met het formulier. {{path}} wordt vanzelf de pagina waarop het formulier is ingevuld.',
       hidden: onlyFor('hidden'),
       validation: (rule) =>
         rule.custom((value, context) =>
           (context.parent as {type?: string} | undefined)?.type === 'hidden' && !value
-            ? 'A hidden field without a value sends nothing.'
+            ? 'Een verborgen veld zonder waarde verstuurt niets.'
             : true,
         ),
     }),
     defineField({
       name: 'width',
+      title: 'Breedte',
       type: 'string',
       initialValue: 'full',
-      description: 'Two consecutive half-width fields share one row on desktop.',
+      description: 'Twee halve velden achter elkaar staan op een breed scherm naast elkaar.',
       options: {
         list: [
-          {title: 'Full width', value: 'full'},
-          {title: 'Half width', value: 'half'},
+          {title: 'Hele breedte', value: 'full'},
+          {title: 'Halve breedte', value: 'half'},
         ],
         layout: 'radio',
         direction: 'horizontal',
@@ -90,42 +96,46 @@ export const formFieldType = defineType({
     }),
     defineField({
       name: 'isRequired',
-      title: 'Required',
+      title: 'Verplicht',
       type: 'boolean',
       initialValue: false,
       hidden: notFor('hidden'),
     }),
     defineField({
       name: 'placeholder',
+      title: 'Voorbeeldtekst',
       type: 'string',
       description:
-        'On a dropdown this becomes the empty first choice (e.g. "Choose one"). Leave it empty to preselect the first option instead.',
+        'Bij een keuzelijst wordt dit de lege eerste keuze (bijvoorbeeld "Maak een keuze"). Leeg = de eerste keuze staat vooraf aan.',
       hidden: onlyFor('text', 'email', 'tel', 'url', 'textarea', 'select'),
     }),
     defineField({
       name: 'helpText',
+      title: 'Hulptekst',
       type: 'string',
-      description: 'Small print under the field. Supports [label](https://link).',
+      description: 'Kleine tekst onder het veld. Een link maak je zo: [tekst](https://adres).',
       hidden: notFor('hidden'),
     }),
     defineField({
       name: 'selectOptions',
-      title: 'Dropdown options',
+      title: 'Keuzes in de lijst',
       type: 'array',
       of: [defineArrayMember({type: 'string'})],
       hidden: onlyFor('select'),
     }),
     defineField({
       name: 'radioOptions',
+      title: 'Keuzes',
       type: 'array',
       of: [defineArrayMember({type: 'string'})],
       hidden: onlyFor('radio'),
     }),
     defineField({
       name: 'checkboxOptions',
+      title: 'Vakjes',
       type: 'array',
       of: [defineArrayMember({type: 'text', rows: 2})],
-      description: 'One checkbox per option. Supports [label](https://link).',
+      description: 'Eén vakje per keuze. Een link maak je zo: [tekst](https://adres).',
       hidden: onlyFor('checkbox'),
     }),
   ],
@@ -133,8 +143,8 @@ export const formFieldType = defineType({
     select: {title: 'label', type: 'type', isRequired: 'isRequired'},
     prepare({title, type, isRequired}) {
       return {
-        title: title || 'Field',
-        subtitle: [type, isRequired ? 'required' : null].filter(Boolean).join(' · '),
+        title: title || 'Veld',
+        subtitle: [type, isRequired ? 'verplicht' : null].filter(Boolean).join(' · '),
       }
     },
   },

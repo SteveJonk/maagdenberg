@@ -11,16 +11,17 @@ const withoutTrailingSlash = (path: string) => path.replace(/(.)\/$/, '$1')
 /** A path the site sends on to another URL. Read by app/next.config.ts at build time. */
 export const redirectType = defineType({
   name: 'redirect',
-  title: 'Redirect',
+  title: 'Doorverwijzing',
   type: 'document',
   icon: ArrowRightIcon,
-  description: 'Read when the website is built: a change here goes live with the next deploy.',
+  description:
+    'Wordt gelezen bij het bouwen van de site: een wijziging gaat pas live bij de volgende publicatie van de site zelf.',
   fields: [
     defineField({
       name: 'source',
-      title: 'From (old URL)',
+      title: 'Van (oud adres)',
       type: 'string',
-      description: 'Only the path, e.g. /old-page',
+      description: 'Alleen het pad, bijvoorbeeld /oude-pagina',
       validation: (rule) =>
         rule
           .required()
@@ -28,40 +29,40 @@ export const redirectType = defineType({
             (value) =>
               !value ||
               PATH.test(value) ||
-              'Start with a /; only letters, digits and - _ . ~ % are allowed. E.g. /old-page',
+              'Begin met een /; alleen letters, cijfers en - _ . ~ % zijn toegestaan. Bijvoorbeeld /oude-pagina',
           ),
     }),
     defineField({
       name: 'destination',
-      title: 'To',
+      title: 'Naar',
       type: 'string',
-      description: 'A path on this site (/new-page) or a full URL (https://…).',
+      description: 'Een pad op deze site (/nieuwe-pagina) of een volledig adres (https://…).',
       validation: (rule) =>
         rule.required().custom((value, {document}) => {
           if (!value) return true
           if (!PATH.test(value) && !FULL_URL.test(value)) {
-            return 'Use a path like /new-page or a full URL (https://…) without : ( ) { } * + in it.'
+            return 'Gebruik een pad zoals /nieuwe-pagina of een volledig adres (https://…) zonder : ( ) { } * + erin.'
           }
           const source = document?.source
           return (
             typeof source !== 'string' ||
             withoutTrailingSlash(source) !== withoutTrailingSlash(value) ||
-            'A page cannot redirect to itself.'
+            'Een pagina kan niet naar zichzelf verwijzen.'
           )
         }),
     }),
     defineField({
       name: 'statusCode',
-      title: 'Type',
+      title: 'Soort',
       type: 'number',
       description:
-        'Browsers remember a permanent redirect, so pick a temporary one if the old URL may come back.',
+        'Browsers onthouden een permanente verwijzing. Kies tijdelijk als het oude adres kan terugkomen.',
       options: {
         list: [
-          {title: '301 – Permanent (default)', value: 301},
-          {title: '302 – Temporary', value: 302},
-          {title: '307 – Temporary, keeps the request method', value: 307},
-          {title: '308 – Permanent, keeps the request method', value: 308},
+          {title: '301 – Permanent (standaard)', value: 301},
+          {title: '302 – Tijdelijk', value: 302},
+          {title: '307 – Tijdelijk, behoudt de aanvraagmethode', value: 307},
+          {title: '308 – Permanent, behoudt de aanvraagmethode', value: 308},
         ],
         layout: 'radio',
       },

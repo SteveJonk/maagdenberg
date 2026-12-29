@@ -2,20 +2,16 @@ import Link from 'next/link';
 import { LogoMark } from '@/components/ui/LogoMark';
 import { Wave } from '@/components/ui/Wave';
 import { Wrap } from '@/components/ui/Wrap';
+import { fillTokens } from '@/lib/form-fields';
 import type { NavLink } from '@/lib/site';
 
-const LINKS: NavLink[] = [
-  { href: '/#diensten', label: 'Diensten' },
-  { href: '/over-ons', label: 'Over ons' },
-  { href: '/vragen', label: 'Vragen' },
-  { href: '/contact', label: 'Contact' },
-  {
-    href: 'https://www.facebook.com/VanDenMaagdenbergAdviesEnAdministratie/',
-    label: 'Facebook',
-  },
-];
+type SiteFooterProps = {
+  links: NavLink[];
+  /** `{{year}}` becomes the current year. */
+  copyright?: string | null;
+};
 
-export function SiteFooter() {
+export function SiteFooter({ links, copyright }: SiteFooterProps) {
   return (
     <footer className='relative isolate bg-inverse-deep pt-28 pb-12 text-white/70 lg:pt-36'>
       <Wave edge='top' shape='c' />
@@ -27,11 +23,11 @@ export function SiteFooter() {
             </span>
           </div>
           <p className='text-[14.5px]'>
-            © 2027 Van den Maagdenberg Administratie en Advies V.O.F., Roosendaal
+            {fillTokens(copyright ?? '', { year: String(new Date().getFullYear()) })}
           </p>
         </div>
         <nav aria-label='Voetmenu' className='flex flex-wrap gap-x-7 gap-y-2 text-[15px]'>
-          {LINKS.map((link) => (
+          {links.map((link) => (
             <Link
               key={link.label}
               href={link.href}

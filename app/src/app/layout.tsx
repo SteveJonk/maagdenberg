@@ -10,7 +10,13 @@ import { SiteHeader } from '@/components/layout/SiteHeader';
 import { TrackingScriptsBody, TrackingScriptsHead } from '@/components/TrackingScripts';
 import { ScrollEffects } from '@/components/ui/ScrollEffects';
 import { siteJsonLd } from '@/lib/json-ld';
-import { resolveSiteInformation, SITE_URL } from '@/lib/site';
+import { pathForSlug, toLabeledHref, toLabeledHrefs } from '@/lib/links';
+import { SITE_URL } from '@/lib/site';
+import { safeFetch } from '@/sanity/client';
+import { sanityCache } from '@/sanity/fetch';
+import { FOOTER_QUERY, NAVIGATION_QUERY } from '@/sanity/queries';
+import type { FOOTER_QUERY_RESULT, NAVIGATION_QUERY_RESULT } from '@/sanity/sanity.types';
+import { getSiteInformation } from '@/sanity/site-information';
 import './globals.css';
 
 const sans = Plus_Jakarta_Sans({
@@ -18,34 +24,39 @@ const sans = Plus_Jakarta_Sans({
   subsets: ['latin'],
 });
 
-// Static for now. To read it from the CMS: `await getSiteInformation()` from
-// `@/sanity/site-information`, which has the same shape.
-const site = resolveSiteInformation(null);
-
 /**
  * Site-wide metadata defaults; pages override what they set themselves.
  * `metadataBase` is what turns a relative og:image path into an absolute URL,
  * so set NEXT_PUBLIC_SITE_URL in production or social previews will break —
  * the sitemap and robots routes read the same value.
  */
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: {
-    default: site.name,
-    template: `%s | ${site.name}`,
-  },
-  description: site.description,
-  openGraph: {
-    type: 'website',
-    siteName: site.name,
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const site = await getSiteInformation();
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: {
+      default: site.name,
+      template: `%s | ${site.name}`,
+    },
+    description: site.description,
+    openGraph: {
+      type: 'website',
+      siteName: site.name,
+    },
+  };
+}
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const [site, navigation, footer] = await Promise.all([
+    getSiteInformation(),
+    safeFetch<NAVIGATION_QUERY_RESULT>(NAVIGATION_QUERY, {}, sanityCache),
+    safeFetch<FOOTER_QUERY_RESULT>(FOOTER_QUERY, {}, sanityCache),
+  ]);
+
   return (
     <html
       lang={site.language}
@@ -66,9 +77,21 @@ export default function RootLayout({
         >
           Naar de inhoud
         </a>
-        <SiteHeader />
+        <SiteHeader
+          name={site.name}
+          phone={site.phone}
+          email={site.email}
+          menuLabel={site.interfaceText.menuLabel}
+          services={(navigation?.services ?? []).map(({ title, icon, slug }) => ({
+            href: pathForSlug(slug),
+            label: title,
+            icon,
+          }))}
+          links={toLabeledHrefs(navigation?.links)}
+          cta={toLabeledHref(navigation?.cta)}
+        />
         {children}
-        <SiteFooter />
+        <SiteFooter links={toLabeledHrefs(footer?.links)} copyright={footer?.copyright} />
         <ScrollEffects />
       </body>
     </html>

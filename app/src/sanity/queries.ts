@@ -1,106 +1,175 @@
 import { defineQuery } from 'next-sanity';
 
 /**
- * Resolve internal page references on link/cta objects.
- *
- * A link in the studio is either an external URL or a reference to a `page`
- * document; this projection pulls the referenced slug up so `resolveHref` in
- * `src/lib/links.ts` can turn either shape into an href.
+ * A link, cta or menu item. The slug of the referenced page comes along, so
+ * `resolveHref` in `src/lib/links.ts` can turn any of them into an href.
  */
-const linkExpansion = /* groq */ `{
+const linkFields = /* groq */ `
+  linkType,
+  href,
+  section,
+  internalLink->{"slug": slug.current}
+`;
+const cta = /* groq */ `{label, ${linkFields}}`;
+
+/** Paragraphs, with the links in them resolved. */
+const richText = /* groq */ `[]{
   ...,
-  internalLink->{
-    "slug": slug.current
-  }
+  markDefs[]{_key, _type, ${linkFields}}
 }`;
 
+const image = /* groq */ `{asset, crop, hotspot, alt}`;
+const titleBodyItems = /* groq */ `items[]{_key, title, body}`;
+const faq = /* groq */ `{_id, title, answer${richText}}`;
+
 /**
- * Which spam check Form settings picked. Older documents only have the
+ * Which spam check Formulierinstellingen picked. Older documents only have the
  * `recaptchaEnabled` switch; they keep reCAPTCHA until a provider is chosen.
  */
 const captchaProvider = /* groq */ `"captchaProvider": coalesce(captchaProvider, select(recaptchaEnabled => "recaptcha", "none"))`;
 
+/** The services from Navigatie: the one place that decides which and in what order. */
+const services = /* groq */ `services[]->{_id, title, icon, teaser, "slug": page->slug.current}`;
+
 /**
- * Everything the renderer needs to draw a form.
- *
- * `fields[]` and `steps[]` are spread wholesale — a form field is a flat object
- * with no references in it, so there is nothing to resolve. Only the redirect
- * link needs expanding.
+ * Everything the renderer needs to draw a form. `fields[]` and `steps[]` hold
+ * flat objects without references, so only the redirect link needs expanding.
  */
 const formProjection = /* groq */ `{
   _id,
   title,
   showTitle,
+  intro,
   mode,
   fields[],
-  steps[]{
-    title,
-    fields[]
-  },
+  steps[]{title, fields[]},
   submitButtonText,
   nextButtonText,
   backButtonText,
   successTitle,
   successBody,
   redirectAfterSubmit,
-  redirectLink${linkExpansion}
+  redirectLink{${linkFields}}
 }`;
 
-/**
- * One page and its blocks.
- *
- * The `content[]` projection spreads every block wholesale (`...`) and then
- * re-projects the fields that need resolving — links, referenced documents.
- * When you add a block with a link field, add its field name here or the href
- * will arrive as an unresolved reference.
- */
+// ---------------------------------------------------------------------------
+// Page builder: one fragment per block. A new block needs one here and one line
+// in `blocks` below.
+// ---------------------------------------------------------------------------
+
+const heroBlock = /* groq */ `_type == "hero" => {
+  eyebrow, title, titleHighlight, lead, note, badgeTitle, badgeText,
+  primaryCta${cta},
+  secondaryCta${cta},
+  image${image}
+}`;
+const pageHeroBlock = /* groq */ `_type == "pageHero" => {
+  title, visual,
+  lead${richText},
+  primaryCta${cta},
+  secondaryCta${cta},
+  image${image}
+}`;
+const confirmationBlock = /* groq */ `_type == "confirmation" => {title, body, cta${cta}}`;
+const keyFactsBlock = /* groq */ `_type == "keyFacts" => {items[]{_key, value, label}}`;
+const servicesBlock = /* groq */ `_type == "services" => {
+  eyebrow, title, lead,
+  "services": *[_type == "navigation" && _id == "navigation"][0].${services}
+}`;
+const serviceLinksBlock = /* groq */ `_type == "serviceLinks" => {
+  title,
+  "services": *[_type == "navigation" && _id == "navigation"][0].${services}
+}`;
+const audienceBlock = /* groq */ `_type == "audience" => {eyebrow, title, ${titleBodyItems}}`;
+const teamBlock = /* groq */ `_type == "team" => {
+  eyebrow, title, body, quote,
+  people[]->{_id, name, role, body},
+  image${image}
+}`;
+const benefitsBlock = /* groq */ `_type == "benefits" => {eyebrow, title, ${titleBodyItems}, image${image}}`;
+const reviewsBlock = /* groq */ `_type == "reviews" => {
+  eyebrow, title,
+  link${cta},
+  reviews[]->{_id, quote, author, source, stars}
+}`;
+const mediaTextBlock = /* groq */ `_type == "mediaText" => {
+  title, closing,
+  body${richText},
+  cta${cta},
+  image${image}
+}`;
+const textWithListBlock = /* groq */ `_type == "textWithList" => {
+  title, listType, listTitle,
+  body${richText},
+  items[]{_key, text, description${richText}}
+}`;
+const topicsBlock = /* groq */ `_type == "topics" => {title, lead, ${titleBodyItems}}`;
+const statementBlock = /* groq */ `_type == "statement" => {title, body}`;
+const highlightBlock = /* groq */ `_type == "highlight" => {title, intro, checks, keywords, closing}`;
+const infoPanelBlock = /* groq */ `_type == "infoPanel" => {
+  title, checks,
+  body${richText},
+  link${cta}
+}`;
+const stepsBlock = /* groq */ `_type == "steps" => {eyebrow, title, lead, ${titleBodyItems}, image${image}}`;
+const switchingBlock = /* groq */ `_type == "switching" => {eyebrow, title, body, cta${cta}, ${titleBodyItems}}`;
+const faqsBlock = /* groq */ `_type == "faqs" => {eyebrow, title, intro, link${cta}, faqs[]->${faq}}`;
+const faqTopicsBlock = /* groq */ `_type == "faqTopics" => {topics[]{_key, title, faqs[]->${faq}}}`;
+const glossaryBlock = /* groq */ `_type == "glossary" => {title, items[]{_key, term, meaning}}`;
+const fiscalCalendarBlock = /* groq */ `_type == "fiscalCalendar" => {
+  title, intro,
+  deadlines[]{_key, date, topic, body}
+}`;
+/** The public half of the spam check rides along; its secret is an env variable. */
+const contactFormBlock = /* groq */ `_type == "contactForm" => {
+  title, body, subject,
+  form->${formProjection},
+  "settings": *[_type == "formGeneralSettings" && _id == "formGeneralSettings"][0]{
+    ${captchaProvider},
+    recaptchaSiteKey,
+    turnstileSiteKey,
+    formText
+  }
+}`;
+const contactOptionsBlock = /* groq */ `_type == "contactOptions" => {title, items[]{_key, channel, body}}`;
+const ctaBandBlock = /* groq */ `_type == "ctaBand" => {title, body, cta${cta}, image${image}}`;
+
+/** One page and its blocks. Each block component gets exactly its own fragment. */
 export const PAGE_QUERY = defineQuery(`
   *[_type == "page" && slug.current == $slug][0]{
     _id,
     title,
-    slug,
     seo,
+    parent->{title, "slug": slug.current},
+    "isService": defined(*[_type == "service" && page._ref == ^._id][0]),
     content[]{
-      ...,
-      primaryCta${linkExpansion},
-      secondaryCta${linkExpansion},
-      link${linkExpansion},
-      cta${linkExpansion},
-      highlight{
-        ...,
-        cta${linkExpansion}
-      },
-      items[]{
-        ...,
-        link${linkExpansion},
-        cta${linkExpansion}
-      },
-      // The form lives in its own document so several pages can share it, and
-      // the public half of the spam-check settings rides along — the secret
-      // stays server-side, in the submit route.
-      _type == "contactForm" => {
-        form->${formProjection},
-        // The panel's own CTA is nested, so the top-level link projections do
-        // not reach it — an internal link would arrive as a bare reference.
-        aside{
-          ...,
-          cta${linkExpansion}
-        },
-        "captcha": *[_type == "formGeneralSettings"][0]{
-          ${captchaProvider},
-          recaptchaSiteKey,
-          turnstileSiteKey
-        },
-        "formText": *[_type == "formGeneralSettings"][0].formText
-      },
-      _type == "faqs" => {
-        ...,
-        faqs[]->{
-          ...,
-          link${linkExpansion}
-        },
-        link${linkExpansion}
-      }
+      _key,
+      _type,
+      ${heroBlock},
+      ${pageHeroBlock},
+      ${confirmationBlock},
+      ${keyFactsBlock},
+      ${servicesBlock},
+      ${serviceLinksBlock},
+      ${audienceBlock},
+      ${teamBlock},
+      ${benefitsBlock},
+      ${reviewsBlock},
+      ${mediaTextBlock},
+      ${textWithListBlock},
+      ${topicsBlock},
+      ${statementBlock},
+      ${highlightBlock},
+      ${infoPanelBlock},
+      ${stepsBlock},
+      ${switchingBlock},
+      ${faqsBlock},
+      ${faqTopicsBlock},
+      ${glossaryBlock},
+      ${fiscalCalendarBlock},
+      ${contactFormBlock},
+      ${contactOptionsBlock},
+      ${ctaBandBlock}
     }
   }
 `);
@@ -109,14 +178,16 @@ export const PAGE_QUERY = defineQuery(`
 export const PAGE_SLUGS_QUERY = defineQuery(`
   *[_type == "page" && defined(slug.current)]{
     "slug": slug.current,
+    "noIndex": seo.noIndex == true,
     _updatedAt
   }
 `);
 
 export const NAVIGATION_QUERY = defineQuery(`
-  *[_id == "navigation"][0]{
-    navLeft[]${linkExpansion},
-    navRight[]${linkExpansion}
+  *[_type == "navigation" && _id == "navigation"][0]{
+    ${services},
+    links[]{_key, label, ${linkFields}},
+    cta${cta}
   }
 `);
 
@@ -129,7 +200,7 @@ export const NAVIGATION_QUERY = defineQuery(`
  * falls back rather than rendering blank.
  */
 export const SITE_INFORMATION_QUERY = defineQuery(`
-  *[_id == "siteInformation"][0]{
+  *[_type == "siteInformation" && _id == "siteInformation"][0]{
     name,
     description,
     language,
@@ -137,7 +208,8 @@ export const SITE_INFORMATION_QUERY = defineQuery(`
     email,
     address,
     addressCountry,
-    badges,
+    openingHours,
+    openingNote,
     // Only the URLs: they become sameAs in the structured data.
     "socialLinks": socialLinks[].url,
     "logoUrl": logo.asset->url,
@@ -146,11 +218,8 @@ export const SITE_INFORMATION_QUERY = defineQuery(`
 `);
 
 export const FOOTER_QUERY = defineQuery(`
-  *[_id == "footer"][0]{
-    linkGroups[]{
-      title,
-      links[]${linkExpansion}
-    },
+  *[_type == "footer" && _id == "footer"][0]{
+    links[]{_key, label, ${linkFields}},
     copyright
   }
 `);
@@ -180,9 +249,9 @@ export const FORM_QUERY = defineQuery(`
   }
 `);
 
-/** Shared mail and spam settings. Server-side only — it carries secrets. */
+/** Shared mail and spam settings. No secrets: those are environment variables. */
 export const FORM_SETTINGS_QUERY = defineQuery(`
-  *[_type == "formGeneralSettings"][0]{
+  *[_type == "formGeneralSettings" && _id == "formGeneralSettings"][0]{
     adminEmail,
     fromEmail,
     fromName,
@@ -190,19 +259,12 @@ export const FORM_SETTINGS_QUERY = defineQuery(`
     primaryColor,
     textColor,
     mailProvider,
-    mailjetApiKey,
-    mailjetApiSecret,
-    resendApiKey,
     smtpHost,
     smtpPort,
     smtpSecurity,
-    smtpUser,
-    smtpPassword,
     confirmationSubject,
     confirmationMessage,
     ${captchaProvider},
-    recaptchaSecretKey,
-    turnstileSecretKey,
     formText
   }
 `);

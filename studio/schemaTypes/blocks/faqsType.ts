@@ -1,28 +1,25 @@
 import {HelpCircleIcon} from '@sanity/icons/HelpCircle'
 import {defineArrayMember, defineField, defineType} from 'sanity'
+import {blockPreview, requiredString, requiredText} from '../objects/fields'
 
 export const faqsType = defineType({
   name: 'faqs',
-  title: 'FAQs',
+  title: 'Veelgestelde vragen',
   type: 'object',
   icon: HelpCircleIcon,
+  description: 'Het telefoonnummer op de knop komt uit Bedrijfsgegevens.',
   fields: [
-    defineField({name: 'eyebrow', type: 'string', validation: (rule) => rule.required()}),
-    defineField({name: 'title', type: 'string', validation: (rule) => rule.required()}),
-    defineField({name: 'intro', type: 'text', rows: 3, validation: (rule) => rule.required()}),
-    defineField({name: 'link', type: 'cta'}),
+    requiredString('eyebrow', 'Label boven de titel'),
+    requiredString('title', 'Titel'),
+    requiredText('intro', 'Inleiding', 2),
+    defineField({name: 'link', title: 'Link', type: 'cta'}),
     defineField({
       name: 'faqs',
-      title: 'FAQs',
+      title: 'Vragen',
       type: 'array',
       of: [defineArrayMember({type: 'reference', to: [{type: 'faq'}]})],
-      validation: (rule) => rule.min(1).required(),
+      validation: (rule) => rule.min(1).unique().required(),
     }),
   ],
-  preview: {
-    select: {title: 'title'},
-    prepare({title}) {
-      return {title: title || 'FAQs', subtitle: 'FAQs'}
-    },
-  },
+  preview: blockPreview('Veelgestelde vragen'),
 })

@@ -6,76 +6,92 @@ import {defineArrayMember, defineField, defineType} from 'sanity'
  * and the structured data.
  *
  * A singleton — one document with a fixed `_id`, edited from the studio's top
- * menu. `npm run seed:site` fills it from the defaults in the app's
- * `src/lib/site.ts`, which are also what the front end falls back to when a
- * field here is empty.
+ * menu. The defaults in the app's `src/lib/site.ts` are what the front end
+ * falls back to when a field here is empty.
  */
 export const siteInformationType = defineType({
   name: 'siteInformation',
-  title: 'Site information',
+  title: 'Bedrijfsgegevens',
   type: 'document',
   icon: CogIcon,
   groups: [
-    {name: 'identity', title: 'Identity', default: true},
+    {name: 'identity', title: 'Bedrijf', default: true},
     {name: 'contact', title: 'Contact'},
-    {name: 'elsewhere', title: 'Elsewhere'},
-    {name: 'interface', title: 'Interface text'},
+    {name: 'elsewhere', title: 'Sociale media'},
+    {name: 'interface', title: 'Vaste teksten'},
   ],
   fields: [
     defineField({
       name: 'name',
-      title: 'Site name',
+      title: 'Naam',
       type: 'string',
       group: 'identity',
-      description: 'Used in the logo, the page title template and the structured data.',
+      description: 'Staat achter elke paginatitel en in de gegevens voor zoekmachines.',
       validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'description',
+      title: 'Omschrijving',
       type: 'text',
       rows: 3,
       group: 'identity',
-      description: 'The footer strapline, and the meta description a page does not set itself.',
+      description: "Voor zoekmachines, bij pagina's zonder eigen omschrijving.",
     }),
     defineField({
       name: 'logo',
+      title: 'Logo voor zoekmachines',
       type: 'image',
       group: 'identity',
-      description:
-        'Only used in the structured data — search engines show it beside the site name. The visible logo is a component.',
+      description: 'Alleen voor zoekmachines. Het logo op de site zelf staat in de code.',
       validation: (rule) => rule.assetRequired(),
     }),
     defineField({
       name: 'language',
+      title: 'Taalcode',
       type: 'string',
       group: 'identity',
-      initialValue: 'en',
-      description: 'BCP 47 language tag, e.g. en, en-GB, nl. Sets the page language.',
+      initialValue: 'nl',
+      description: 'Bijvoorbeeld nl of nl-NL.',
     }),
-    defineField({name: 'phone', type: 'string', group: 'contact'}),
-    defineField({name: 'email', type: 'string', group: 'contact'}),
+    defineField({name: 'phone', title: 'Telefoonnummer', type: 'string', group: 'contact'}),
+    defineField({name: 'email', title: 'E-mailadres', type: 'string', group: 'contact'}),
+    defineField({
+      name: 'openingHours',
+      title: 'Openingstijden',
+      type: 'string',
+      group: 'contact',
+      description: 'Bijvoorbeeld: Ma t/m vr, 08.00 tot 16.30',
+    }),
+    defineField({
+      name: 'openingNote',
+      title: 'Toelichting bij de openingstijden',
+      type: 'string',
+      group: 'contact',
+      description: "Bijvoorbeeld: 's Avonds op afspraak",
+    }),
     defineField({
       name: 'address',
+      title: 'Adres',
       type: 'array',
       group: 'contact',
       of: [defineArrayMember({type: 'string'})],
-      description:
-        'One line per row, as it should be printed. The last line is read as postcode + city.',
+      description: 'Eén regel per rij. De laatste regel is postcode en plaats.',
     }),
     defineField({
       name: 'addressCountry',
-      title: 'Country code',
+      title: 'Landcode',
       type: 'string',
       group: 'contact',
       initialValue: 'NL',
-      description: 'ISO 3166-1 alpha-2, e.g. NL, DE, GB. Structured data only.',
+      description: 'Bijvoorbeeld NL. Alleen voor zoekmachines.',
     }),
     defineField({
       name: 'socialLinks',
-      title: 'Social links',
+      title: 'Profielen',
       type: 'array',
       group: 'elsewhere',
-      description: 'Profiles elsewhere. Tells search engines these accounts are the same company.',
+      description:
+        'Vertelt zoekmachines dat deze profielen van hetzelfde bedrijf zijn. Het Facebook-adres staat ook bij de contactmogelijkheden.',
       of: [
         defineArrayMember({
           type: 'object',
@@ -83,11 +99,13 @@ export const siteInformationType = defineType({
           fields: [
             defineField({
               name: 'platform',
+              title: 'Naam',
               type: 'string',
               validation: (rule) => rule.required(),
             }),
             defineField({
               name: 'url',
+              title: 'Adres',
               type: 'url',
               validation: (rule) => rule.required().uri({scheme: ['http', 'https']}),
             }),
@@ -99,34 +117,42 @@ export const siteInformationType = defineType({
       ],
     }),
     defineField({
-      name: 'badges',
-      title: 'Footer badges',
-      type: 'array',
-      group: 'elsewhere',
-      of: [defineArrayMember({type: 'string'})],
-      description: 'Memberships, certifications, awards. Leave empty to hide the row.',
-    }),
-    defineField({
       name: 'interfaceText',
-      title: 'Interface text',
+      title: 'Vaste teksten',
       type: 'object',
       group: 'interface',
-      description: 'Fixed copy around the pages. An empty field falls back to the built-in text.',
+      description: 'Leeg = de standaardtekst.',
       fields: [
-        defineField({name: 'menuLabel', title: 'Mobile menu button (screen readers)', type: 'string'}),
-        defineField({name: 'footerContactTitle', title: 'Footer contact heading', type: 'string'}),
-        defineField({name: 'notFoundMetaTitle', title: '404 browser tab title', type: 'string'}),
-        defineField({name: 'notFoundEyebrow', title: '404 eyebrow', type: 'string'}),
-        defineField({name: 'notFoundTitle', title: '404 title', type: 'string'}),
-        defineField({name: 'notFoundBody', title: '404 text', type: 'text', rows: 3}),
-        defineField({name: 'notFoundButtonLabel', title: '404 button', type: 'string'}),
+        defineField({name: 'menuLabel', title: 'Kop van het mobiele menu', type: 'string'}),
+        defineField({
+          name: 'notFoundMetaTitle',
+          title: 'Pagina niet gevonden: titel in het tabblad',
+          type: 'string',
+        }),
+        defineField({
+          name: 'notFoundEyebrow',
+          title: 'Pagina niet gevonden: label',
+          type: 'string',
+        }),
+        defineField({name: 'notFoundTitle', title: 'Pagina niet gevonden: titel', type: 'string'}),
+        defineField({
+          name: 'notFoundBody',
+          title: 'Pagina niet gevonden: tekst',
+          type: 'text',
+          rows: 3,
+        }),
+        defineField({
+          name: 'notFoundButtonLabel',
+          title: 'Pagina niet gevonden: knop',
+          type: 'string',
+        }),
       ],
     }),
   ],
   preview: {
     select: {title: 'name'},
     prepare({title}) {
-      return {title: 'Site information', subtitle: title}
+      return {title: 'Bedrijfsgegevens', subtitle: title}
     },
   },
 })

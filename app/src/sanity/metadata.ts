@@ -39,8 +39,8 @@ type Options = {
 };
 
 export async function pageMetadata(page: SanityPage, options?: Options): Promise<Metadata> {
+  const { interfaceText, name } = await getSiteInformation();
   if (!page) {
-    const { interfaceText } = await getSiteInformation();
     return { title: interfaceText.notFoundMetaTitle, robots: { index: false } };
   }
 
@@ -58,6 +58,8 @@ export async function pageMetadata(page: SanityPage, options?: Options): Promise
       ? {
           openGraph: {
             type: 'website',
+            // This object replaces the layout's, so the site name has to come along.
+            siteName: name,
             ...(title ? { title } : {}),
             ...(description ? { description } : {}),
             ...(image ? { images: [{ url: image, width: 1200, height: 630 }] } : {}),

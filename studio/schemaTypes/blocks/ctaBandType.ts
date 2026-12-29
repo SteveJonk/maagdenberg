@@ -1,36 +1,23 @@
 import {BellIcon} from '@sanity/icons/Bell'
 import {defineField, defineType} from 'sanity'
+import {blockPreview, requiredImage, requiredString, requiredText} from '../objects/fields'
 
 export const ctaBandType = defineType({
   name: 'ctaBand',
-  title: 'CTA band',
+  title: 'Oproep met foto',
   type: 'object',
   icon: BellIcon,
+  description: 'De tweede knop is het telefoonnummer uit Bedrijfsgegevens.',
   fields: [
+    requiredString('title', 'Titel'),
+    requiredText('body', 'Tekst'),
     defineField({
-      name: 'image',
-      type: 'image',
-      options: {hotspot: true},
-      fields: [
-        defineField({
-          name: 'alt',
-          type: 'string',
-          title: 'Alternative text',
-          validation: (rule) => rule.required(),
-        }),
-      ],
-      validation: (rule) => rule.required().assetRequired(),
+      name: 'cta',
+      title: 'Knop',
+      type: 'cta',
+      validation: (rule) => rule.required(),
     }),
-    defineField({name: 'eyebrow', type: 'string', validation: (rule) => rule.required()}),
-    defineField({name: 'title', type: 'string', validation: (rule) => rule.required()}),
-    defineField({name: 'body', type: 'text', rows: 3, validation: (rule) => rule.required()}),
-    defineField({name: 'primaryCta', title: 'Primary CTA', type: 'cta'}),
-    defineField({name: 'secondaryCta', title: 'Secondary CTA', type: 'cta'}),
+    requiredImage,
   ],
-  preview: {
-    select: {title: 'title', media: 'image'},
-    prepare({title, media}) {
-      return {title: title || 'CTA band', subtitle: 'CTA band', media}
-    },
-  },
+  preview: blockPreview('Oproep met foto', 'image'),
 })

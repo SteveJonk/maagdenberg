@@ -1,28 +1,32 @@
 import {defineArrayMember, defineType} from 'sanity'
 
-/**
- * The block list editors can insert on a page.
- *
- * Order here is the order of the "Add item" menu, so keep the blocks an editor
- * reaches for most near the top.
- */
+/** The blocks an editor can add, as grouped in the "Add item" menu. */
+const GROUPS = [
+  {name: 'openers', title: 'Opening', of: ['hero', 'pageHero', 'confirmation']},
+  {
+    name: 'company',
+    title: 'Diensten en bedrijf',
+    of: ['keyFacts', 'services', 'serviceLinks', 'audience', 'team', 'benefits', 'reviews'],
+  },
+  {
+    name: 'text',
+    title: 'Tekst',
+    of: ['mediaText', 'textWithList', 'topics', 'statement', 'highlight', 'infoPanel'],
+  },
+  {
+    name: 'answers',
+    title: 'Stappen en antwoorden',
+    of: ['steps', 'switching', 'faqs', 'faqTopics', 'glossary', 'fiscalCalendar'],
+  },
+  {name: 'contact', title: 'Contact', of: ['contactForm', 'contactOptions', 'ctaBand']},
+]
+
 export const pageBuilderType = defineType({
   name: 'pageBuilder',
+  title: 'Inhoud',
   type: 'array',
-  of: [
-    // Openers
-    defineArrayMember({type: 'hero'}),
-    defineArrayMember({type: 'pageHero'}),
-    // Body
-    defineArrayMember({type: 'intro'}),
-    defineArrayMember({type: 'services'}),
-    defineArrayMember({type: 'mediaText'}),
-    defineArrayMember({type: 'benefits'}),
-    defineArrayMember({type: 'steps'}),
-    defineArrayMember({type: 'faqs'}),
-    defineArrayMember({type: 'contactForm'}),
-    // Closers
-    defineArrayMember({type: 'crossLinks'}),
-    defineArrayMember({type: 'ctaBand'}),
-  ],
+  of: GROUPS.flatMap((group) => group.of).map((type) => defineArrayMember({type})),
+  options: {
+    insertMenu: {filter: true, groups: GROUPS},
+  },
 })

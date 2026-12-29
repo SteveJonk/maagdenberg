@@ -118,13 +118,16 @@ export type MediaUsage = {
  * add a line when the raw name would confuse an editor.
  */
 const TYPE_LABELS: Record<string, string> = {
-  page: 'Page',
-  faq: 'FAQ',
-  form: 'Form',
-  navigation: 'Navigation',
-  footer: 'Footer',
-  siteInformation: 'Site information',
-  formGeneralSettings: 'Form settings',
+  page: 'Pagina',
+  service: 'Dienst',
+  person: 'Medewerker',
+  review: 'Review',
+  faq: 'Vraag',
+  form: 'Formulier',
+  navigation: 'Navigatie',
+  footer: 'Voettekst',
+  siteInformation: 'Bedrijfsgegevens',
+  formGeneralSettings: 'Formulierinstellingen',
 }
 
 export function typeLabel(type: string): string {
@@ -148,12 +151,11 @@ export function formatBytes(bytes?: number | null): string {
   return `${(kb / 1024).toFixed(1)} MB`
 }
 
-/** `undefined` as the locale: the editor's own browser setting decides. */
 export function formatDate(value?: string | null): string {
   if (!value) return '—'
   const date = new Date(value)
   if (Number.isNaN(date.getTime())) return '—'
-  return date.toLocaleDateString(undefined, {day: 'numeric', month: 'long', year: 'numeric'})
+  return date.toLocaleDateString('nl-NL', {day: 'numeric', month: 'long', year: 'numeric'})
 }
 
 export function formatDimensions(asset: {width?: number | null; height?: number | null}): string {

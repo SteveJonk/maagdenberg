@@ -29,11 +29,11 @@ export async function POST(request: Request) {
   try {
     body = await request.formData();
   } catch {
-    return fail('Could not read the request.', 400);
+    return fail('Het formulier kon niet worden gelezen. Probeer het opnieuw.', 400);
   }
 
   const formId = String(body.get('formId') ?? '');
-  if (!formId) return fail('No form specified.', 400);
+  if (!formId) return fail('Dit formulier is niet bekend.', 400);
 
   // The form definition is the allow-list: a key the document does not declare
   // never reaches the mail, whatever the browser posted.
@@ -41,19 +41,19 @@ export async function POST(request: Request) {
     client.fetch(FORM_QUERY, { formId }, { cache: 'no-store' }),
     client.fetch(FORM_SETTINGS_QUERY, {}, { cache: 'no-store' }),
   ]);
-  if (!form) return fail('Unknown form.', 404);
+  if (!form) return fail('Dit formulier is niet bekend.', 404);
   // Visitor-facing messages; the config and request errors stay in code.
   const copy = resolveFormText(settings?.formText);
 
-  // Spam gate before any real work. The secret belongs in the environment: a
-  // Sanity dataset is world-readable, so the studio value is only a fallback.
+  // Spam gate before any real work. The secret only exists in the environment:
+  // the Sanity dataset is world-readable.
   const captcha = settings?.captchaProvider;
   let unverified = false;
   if (captcha === 'recaptcha' || captcha === 'turnstile') {
     const secret =
       captcha === 'turnstile'
-        ? process.env.TURNSTILE_SECRET_KEY || settings?.turnstileSecretKey
-        : process.env.RECAPTCHA_SECRET_KEY || settings?.recaptchaSecretKey;
+        ? process.env.TURNSTILE_SECRET_KEY
+        : process.env.RECAPTCHA_SECRET_KEY;
     if (!secret) {
       console.error(`submit-form: ${captcha} is the spam check but no secret key is set`);
       return fail('This form is not fully configured yet.', 500);
@@ -109,8 +109,6 @@ export async function POST(request: Request) {
 
   if (answers.length === 0) return fail(copy.emptyForm, 400);
 
-  // Env wins over the studio settings: a dataset is readable by anyone with the
-  // project id, so credentials belong in the environment.
   const { provider, transport, adminEmail, fromEmail, fromName, missing } = resolveMailSettings(settings);
 
   // Per-form recipients win over the shared admin address; both are valid.
@@ -124,29 +122,29 @@ export async function POST(request: Request) {
     return fail(message, 500);
   }
 
-  // Logo and colours come from Form settings, so the template itself stays
+  // Logo and colours come from Formulierinstellingen, so the template itself stays
   // generic — there is no brand name or fixed colour in form-mail.ts.
   const branding = {
     logoUrl: imageSrc(settings?.mailLogo, 300),
     logoAlt: fromName,
     primaryColor: settings?.primaryColor,
     textColor: settings?.textColor,
-    footer: `Sent through the "${form.title ?? 'website'}" form on ${fromName}.`,
+    footer: `Verstuurd via het formulier "${form.title}" op de website van ${fromName}.`,
   };
 
   const subject =
     form.mailSubject ||
     settings?.confirmationSubject ||
-    `New message from ${form.title ?? 'the website'}`;
+    `Nieuw bericht via ${form.title}`;
   // The provider was down: the mail still goes out, tagged so it can be
   // filtered. The sender's copy below keeps the plain subject.
-  const adminSubject = unverified ? `[Unverified] ${subject}` : subject;
+  const adminSubject = unverified ? `[Niet gecontroleerd] ${subject}` : subject;
   const mail = renderFormMail({
     title: adminSubject,
     intro:
       form.mailMessage ||
       settings?.confirmationMessage ||
-      'A new message came in through the website.',
+      'Er is een nieuw bericht binnengekomen via de website.',
     answers,
     branding,
   });

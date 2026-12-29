@@ -9,7 +9,7 @@ import { FORM_SETTINGS_QUERY } from '@/sanity/queries';
 export const runtime = 'nodejs';
 
 /**
- * Sends one test mail with the published Form settings — the "Send test mail"
+ * Sends one test mail with the published Formulierinstellingen — the "Testmail versturen"
  * button in the studio.
  *
  *   POST /api/test-mail             { "to": "optional@address" }
@@ -38,11 +38,11 @@ export function OPTIONS() {
 
 export async function POST(request: Request) {
   const secret = process.env.MAIL_TEST_SECRET;
-  if (!secret) return reply({ ok: false, message: 'MAIL_TEST_SECRET is not set on the website.' }, 500);
+  if (!secret) return reply({ ok: false, message: 'MAIL_TEST_SECRET is niet ingesteld op de website.' }, 500);
 
   const given = request.headers.get('x-mail-test-secret') ?? '';
   if (!given || !matchesSecret(given, secret)) {
-    return reply({ ok: false, message: 'Wrong test-mail secret.' }, 401);
+    return reply({ ok: false, message: 'Het geheim voor de testmail klopt niet.' }, 401);
   }
 
   const body = (await request.json().catch(() => ({}))) as { to?: unknown };
@@ -51,23 +51,23 @@ export async function POST(request: Request) {
 
   const to = typeof body.to === 'string' && body.to.trim() ? body.to.trim() : adminEmail;
   if (!to || !/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(to)) {
-    return reply({ ok: false, message: 'No valid recipient address.' }, 400);
+    return reply({ ok: false, message: 'Geen geldig e-mailadres om naar te versturen.' }, 400);
   }
   if (missing.length || !fromEmail || !transport) {
     return reply({ ok: false, message: missingMailMessage(provider, missing) }, 400);
   }
 
-  const subject = `Test mail (${provider})`;
+  const subject = `Testmail (${provider})`;
   const mail = renderFormMail({
     title: subject,
-    intro: 'If you can read this, the website can send mail with these settings.',
+    intro: 'Kun je dit lezen, dan kan de website met deze instellingen mail versturen.',
     answers: [
       { label: 'Provider', value: provider },
       ...(transport.provider === 'smtp'
         ? [{ label: 'Server', value: `${transport.host} (${transport.security})` }]
         : []),
-      { label: 'Sender', value: fromName ? `${fromName} <${fromEmail}>` : fromEmail },
-      { label: 'Sent at', value: new Date().toISOString() },
+      { label: 'Afzender', value: fromName ? `${fromName} <${fromEmail}>` : fromEmail },
+      { label: 'Verstuurd op', value: new Date().toISOString() },
     ],
     branding: {
       logoUrl: imageSrc(settings?.mailLogo, 300),
@@ -83,8 +83,8 @@ export async function POST(request: Request) {
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     console.error(`test-mail: sending via ${provider} failed: ${message}`);
-    return reply({ ok: false, message: `Sending via ${provider} failed: ${message}` }, 502);
+    return reply({ ok: false, message: `Versturen via ${provider} is mislukt: ${message}` }, 502);
   }
 
-  return reply({ ok: true, message: `Test mail sent to ${to} via ${provider}.` });
+  return reply({ ok: true, message: `Testmail verstuurd naar ${to} via ${provider}.` });
 }

@@ -1,88 +1,33 @@
-import {ImagesIcon} from '@sanity/icons/Images'
-import {defineArrayMember, defineField, defineType} from 'sanity'
+import {HomeIcon} from '@sanity/icons/Home'
+import {defineField, defineType} from 'sanity'
+import {blockPreview, requiredImage, requiredString, requiredText} from '../objects/fields'
 
 export const heroType = defineType({
   name: 'hero',
-  title: 'Hero',
+  title: 'Opening homepage',
   type: 'object',
-  icon: ImagesIcon,
+  icon: HomeIcon,
   fields: [
-    defineField({
-      name: 'slides',
-      title: 'Background slides',
-      type: 'array',
-      of: [
-        defineArrayMember({
-          type: 'image',
-          options: {hotspot: true},
-          fields: [
-            defineField({
-              name: 'alt',
-              type: 'string',
-              title: 'Alternative text',
-              validation: (rule) => rule.required(),
-            }),
-          ],
-          validation: (rule) => rule.assetRequired(),
-        }),
-      ],
-      validation: (rule) => rule.min(1).max(3).required(),
-    }),
-    defineField({
-      name: 'eyebrow',
-      type: 'string',
-      validation: (rule) => rule.required(),
-    }),
-    defineField({
-      name: 'title',
-      type: 'string',
-      description: 'Main headline text before the highlighted phrase',
-      validation: (rule) => rule.required(),
-    }),
+    requiredString('eyebrow', 'Label boven de titel'),
+    requiredText('title', 'Titel', 2, 'Een nieuwe regel hier is ook een nieuwe regel op de site.'),
     defineField({
       name: 'titleHighlight',
-      title: 'Title highlight',
+      title: 'Gemarkeerd einde van de titel',
       type: 'string',
-      description: 'Italic phrase rendered after the title (e.g. brand name)',
+      description: 'Komt achter de titel, met een groene streep eronder.',
     }),
-    defineField({
-      name: 'lead',
-      type: 'text',
-      rows: 3,
-      validation: (rule) => rule.required(),
-    }),
+    requiredText('lead', 'Inleiding'),
     defineField({
       name: 'primaryCta',
-      title: 'Primary CTA',
+      title: 'Hoofdknop',
       type: 'cta',
       validation: (rule) => rule.required(),
     }),
-    defineField({
-      name: 'secondaryCta',
-      title: 'Secondary CTA',
-      type: 'cta',
-      validation: (rule) => rule.required(),
-    }),
-    defineField({
-      name: 'badgeLabel',
-      title: 'Badge label',
-      type: 'string',
-      description: 'Small label under the badge value (e.g. YEARS)',
-      validation: (rule) => rule.required(),
-    }),
+    defineField({name: 'secondaryCta', title: 'Tweede knop', type: 'cta'}),
+    defineField({name: 'note', title: 'Regel onder de knoppen', type: 'string'}),
+    requiredImage,
+    defineField({name: 'badgeTitle', title: 'Kaartje op de foto: titel', type: 'string'}),
+    defineField({name: 'badgeText', title: 'Kaartje op de foto: tekst', type: 'string'}),
   ],
-  preview: {
-    select: {
-      title: 'title',
-      titleHighlight: 'titleHighlight',
-      media: 'slides.0',
-    },
-    prepare({title, titleHighlight, media}) {
-      return {
-        title: [title, titleHighlight].filter(Boolean).join(' '),
-        subtitle: 'Hero',
-        media,
-      }
-    },
-  },
+  preview: blockPreview('Opening homepage', 'image'),
 })

@@ -1,46 +1,24 @@
 import {StackCompactIcon} from '@sanity/icons/StackCompact'
-import {defineArrayMember, defineField, defineType} from 'sanity'
+import {defineField, defineType} from 'sanity'
+import {blockPreview, optionalImage, requiredString, titleBodyItems} from '../objects/fields'
 
 export const stepsType = defineType({
   name: 'steps',
-  title: 'Steps',
+  title: 'Stappen',
   type: 'object',
   icon: StackCompactIcon,
   fields: [
-    defineField({name: 'eyebrow', type: 'string', validation: (rule) => rule.required()}),
-    defineField({name: 'title', type: 'string', validation: (rule) => rule.required()}),
-    defineField({name: 'lead', type: 'text', rows: 3, validation: (rule) => rule.required()}),
-    defineField({name: 'cta', type: 'cta'}),
+    defineField({name: 'eyebrow', title: 'Label boven de titel', type: 'string'}),
+    requiredString('title', 'Titel'),
     defineField({
-      name: 'items',
-      title: 'Steps',
-      type: 'array',
-      of: [
-        defineArrayMember({
-          type: 'object',
-          fields: [
-            defineField({name: 'number', type: 'string', validation: (rule) => rule.required()}),
-            defineField({name: 'title', type: 'string', validation: (rule) => rule.required()}),
-            defineField({name: 'body', type: 'text', rows: 4, validation: (rule) => rule.required()}),
-            defineField({
-              name: 'image',
-              type: 'image',
-              options: {hotspot: true},
-              validation: (rule) => rule.required().assetRequired(),
-            }),
-          ],
-          preview: {
-            select: {title: 'title', subtitle: 'number', media: 'image'},
-          },
-        }),
-      ],
-      validation: (rule) => rule.min(1).required(),
+      name: 'lead',
+      title: 'Inleiding',
+      type: 'text',
+      rows: 3,
+      description: 'Met inleiding: tekst links, stappen rechts. Zonder inleiding en foto: kaarten.',
     }),
+    optionalImage('Met foto: de foto links, de stappen rechts.'),
+    titleBodyItems('Stappen (nummers komen vanzelf)'),
   ],
-  preview: {
-    select: {title: 'title'},
-    prepare({title}) {
-      return {title: title || 'Steps', subtitle: 'Steps'}
-    },
-  },
+  preview: blockPreview('Stappen', 'image'),
 })

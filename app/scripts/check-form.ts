@@ -18,7 +18,6 @@
  */
 import assert from 'node:assert/strict';
 import { evaluate, parse } from 'groq-js';
-import { CONTACT_FORM_FIELDS } from '@/lib/demo-content';
 import {
   fillTokens,
   toFieldRows,
@@ -40,6 +39,17 @@ const field = (
   width?: 'full' | 'half',
   type: FormFieldDefinition['type'] = 'text',
 ): FormFieldDefinition => ({ label: name, name, type, width });
+
+/** The contact page's form, plus the field types it does not use. */
+const CONTACT_FORM_FIELDS: FormFieldDefinition[] = [
+  { label: 'Naam', name: 'naam', type: 'text', width: 'half', isRequired: true },
+  { label: 'E-mailadres', name: 'email', type: 'email', width: 'half', isRequired: true },
+  { label: 'Telefoonnummer', name: 'tel', type: 'tel', isRequired: true },
+  { label: 'Onderwerp', name: 'onderwerp', type: 'select', selectOptions: ['Vastgoed'] },
+  { label: 'Je vraag', name: 'bericht', type: 'textarea' },
+  { label: 'Akkoord', name: 'akkoord', type: 'checkbox', checkboxOptions: ['Ik ga akkoord.'] },
+  { label: 'Pagina', name: 'pagina', type: 'hidden', defaultValue: '{{path}}' },
+];
 
 // 1. Both modes collapse to the same shape.
 assert.deepEqual(

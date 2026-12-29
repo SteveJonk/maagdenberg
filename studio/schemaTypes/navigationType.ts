@@ -1,59 +1,29 @@
 import {MenuIcon} from '@sanity/icons/Menu'
 import {defineArrayMember, defineField, defineType} from 'sanity'
-import {linkFields} from './objects/linkFields'
-
-const navLinkMember = defineArrayMember({
-  type: 'object',
-  name: 'navLink',
-  fields: [
-    defineField({
-      name: 'label',
-      type: 'string',
-      validation: (rule) => rule.required(),
-    }),
-    ...linkFields,
-  ],
-  preview: {
-    select: {
-      title: 'label',
-      linkType: 'linkType',
-      href: 'href',
-      internalTitle: 'internalLink.title',
-    },
-    prepare({title, linkType, href, internalTitle}) {
-      return {
-        title: title || 'Link',
-        subtitle:
-          linkType === 'internal'
-            ? internalTitle || 'Internal page'
-            : href || 'External URL',
-      }
-    },
-  },
-})
 
 export const navigationType = defineType({
   name: 'navigation',
-  title: 'Navigation',
+  title: 'Navigatie',
   type: 'document',
   icon: MenuIcon,
   fields: [
     defineField({
-      name: 'navLeft',
-      title: 'Left links',
+      name: 'services',
+      title: 'Diensten',
       type: 'array',
-      of: [navLinkMember],
+      of: [defineArrayMember({type: 'reference', to: [{type: 'service'}]})],
+      description:
+        'De volgorde hier geldt overal: in het menu, op de homepage en bij de links naar diensten.',
+      validation: (rule) => rule.min(1).unique().required(),
     }),
     defineField({
-      name: 'navRight',
-      title: 'Right links',
+      name: 'links',
+      title: 'Menu-items',
       type: 'array',
-      of: [navLinkMember],
+      of: [defineArrayMember({type: 'cta', title: 'Menu-item'})],
+      description: 'Komen naast Diensten te staan.',
     }),
+    defineField({name: 'cta', title: 'Knop', type: 'cta'}),
   ],
-  preview: {
-    prepare() {
-      return {title: 'Navigation'}
-    },
-  },
+  preview: {prepare: () => ({title: 'Navigatie'})},
 })

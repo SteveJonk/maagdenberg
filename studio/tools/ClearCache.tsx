@@ -2,7 +2,7 @@ import {useEffect, useState} from 'react'
 import {styles} from './panelStyles'
 
 /**
- * "Refresh website": expires the website's cached Sanity content right now,
+ * "Website verversen": expires the website's cached Sanity content right now,
  * for when a publish does not show up (the webhook missed it, or it was a
  * change outside the studio). Calls the app's `/api/revalidate` with
  * SANITY_REVALIDATE_SECRET — the same secret the webhook signs with.
@@ -55,16 +55,19 @@ export function ClearCache() {
         method: 'POST',
         headers: {'x-revalidate-secret': secret},
       })
-      const body = (await response.json().catch(() => null)) as {ok?: boolean; message?: string} | null
+      const body = (await response.json().catch(() => null)) as {
+        ok?: boolean
+        message?: string
+      } | null
       setResult(
         body?.ok
-          ? {ok: true, message: 'The website shows the published content on the next visit.'}
-          : {ok: false, message: body?.message ?? `Unexpected response (HTTP ${response.status}).`},
+          ? {ok: true, message: 'De website toont de gepubliceerde inhoud bij het volgende bezoek.'}
+          : {ok: false, message: body?.message ?? `Onverwacht antwoord (HTTP ${response.status}).`},
       )
     } catch (error) {
       setResult({
         ok: false,
-        message: `Could not reach ${SITE_URL}: ${error instanceof Error ? error.message : error}`,
+        message: `${SITE_URL} is niet bereikbaar: ${error instanceof Error ? error.message : error}`,
       })
     } finally {
       setBusy(false)
@@ -73,41 +76,46 @@ export function ClearCache() {
 
   return (
     <div style={{display: 'grid', gap: 12, padding: 24, maxWidth: 640}}>
-      <div style={{fontWeight: 600, fontSize: 16}}>Refresh website</div>
+      <div style={{fontWeight: 600, fontSize: 16}}>Website verversen</div>
       <div style={styles.intro}>
-        A publish normally shows on the website within a few seconds. Not seeing a change? Clear the
-        cache here: the website fetches all published content again.
+        Een publicatie staat normaal binnen een paar seconden op de website. Zie je een wijziging
+        niet? Ververs dan hier: de website haalt alle gepubliceerde inhoud opnieuw op.
       </div>
 
       <label style={{display: 'grid', gap: 6, fontSize: 13}}>
-        Cache secret (SANITY_REVALIDATE_SECRET, only kept in this browser)
+        Geheim voor het verversen (SANITY_REVALIDATE_SECRET, blijft alleen in deze browser)
         <input
-          type='password'
+          type="password"
           value={secret}
           onChange={(event) => saveSecret(event.currentTarget.value)}
-          autoComplete='off'
+          autoComplete="off"
           style={input}
         />
       </label>
 
       {!SITE_URL ? (
-        <div style={styles.notice}>SANITY_STUDIO_SITE_URL is not set in studio/.env.</div>
+        <div style={styles.notice}>SANITY_STUDIO_SITE_URL is niet ingesteld in studio/.env.</div>
       ) : null}
 
       <div style={{...styles.row, margin: 0}}>
         <button
-          type='button'
+          type="button"
           style={styles.button}
           disabled={!SITE_URL || !secret || busy}
           onClick={clear}
         >
-          {busy ? 'Working…' : 'Clear cache'}
+          {busy ? 'Bezig…' : 'Verversen'}
         </button>
       </div>
 
       {result ? (
-        <div style={{...styles.notice, borderColor: result.ok ? 'var(--card-border-color)' : '#e5484d'}}>
-          <b>{result.ok ? 'Done' : 'Failed'}</b> — {result.message}
+        <div
+          style={{
+            ...styles.notice,
+            borderColor: result.ok ? 'var(--card-border-color)' : '#e5484d',
+          }}
+        >
+          <b>{result.ok ? 'Gelukt' : 'Mislukt'}</b>: {result.message}
         </div>
       ) : null}
     </div>

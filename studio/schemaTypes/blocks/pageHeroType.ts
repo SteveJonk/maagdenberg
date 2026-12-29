@@ -1,56 +1,46 @@
-import {ImagesIcon} from '@sanity/icons/Images'
+import {ImageIcon} from '@sanity/icons/Image'
 import {defineField, defineType} from 'sanity'
+import {blockPreview, optionalImage, requiredRichText, requiredString} from '../objects/fields'
 
 export const pageHeroType = defineType({
   name: 'pageHero',
-  title: 'Page hero',
+  title: 'Opening pagina',
   type: 'object',
-  icon: ImagesIcon,
+  icon: ImageIcon,
+  description:
+    'Het kruimelpad komt vanzelf uit de paginatitel. Staan er vragen per onderwerp op de pagina, dan verschijnen die onderwerpen hier als snelkoppelingen.',
   fields: [
+    requiredString('title', 'Titel'),
+    requiredRichText('lead', 'Inleiding'),
+    defineField({name: 'primaryCta', title: 'Hoofdknop', type: 'cta'}),
+    defineField({name: 'secondaryCta', title: 'Tweede knop', type: 'cta'}),
     defineField({
-      name: 'image',
-      type: 'image',
-      options: {hotspot: true},
-      fields: [
-        defineField({
-          name: 'alt',
-          type: 'string',
-          title: 'Alternative text',
-          validation: (rule) => rule.required(),
-        }),
-      ],
-      validation: (rule) => rule.required().assetRequired(),
-    }),
-    defineField({
-      name: 'breadcrumbLabel',
-      title: 'Breadcrumb label',
+      name: 'visual',
+      title: 'Beeld',
       type: 'string',
-      description: 'Current page label in the breadcrumb (e.g. About)',
-    }),
-    defineField({name: 'eyebrow', type: 'string', validation: (rule) => rule.required()}),
-    defineField({
-      name: 'title',
-      type: 'string',
-      description: 'Headline text before the highlighted phrase',
+      options: {
+        list: [
+          {title: 'Foto', value: 'photo'},
+          {title: 'Tekening van panden', value: 'drawing'},
+          {title: 'Geen', value: 'none'},
+        ],
+        layout: 'radio',
+        direction: 'horizontal',
+      },
+      initialValue: 'photo',
       validation: (rule) => rule.required(),
     }),
-    defineField({
-      name: 'titleHighlight',
-      title: 'Title highlight',
-      type: 'string',
-    }),
-    defineField({name: 'lead', type: 'text', rows: 3, validation: (rule) => rule.required()}),
-    defineField({name: 'primaryCta', title: 'Primary CTA', type: 'cta'}),
-    defineField({name: 'secondaryCta', title: 'Secondary CTA', type: 'cta'}),
-  ],
-  preview: {
-    select: {title: 'title', titleHighlight: 'titleHighlight', media: 'image'},
-    prepare({title, titleHighlight, media}) {
-      return {
-        title: [title, titleHighlight].filter(Boolean).join(' '),
-        subtitle: 'Page hero',
-        media,
-      }
+    {
+      ...optionalImage('Verplicht als je bij Beeld voor een foto kiest.'),
+      hidden: ({parent}: {parent?: {visual?: string}}) => parent?.visual !== 'photo',
     },
-  },
+  ],
+  validation: (rule) =>
+    rule.custom((value) => {
+      const block = value as {visual?: string; image?: {asset?: unknown}} | undefined
+      return block?.visual === 'photo' && !block.image?.asset
+        ? {message: 'Kies een foto, of een ander beeld.', path: ['image']}
+        : true
+    }),
+  preview: blockPreview('Opening pagina', 'image'),
 })

@@ -14,14 +14,14 @@ npm run dev            # http://localhost:3333
 ## Layout
 
 - `schemaTypes/blocks/` — one file per page-builder block
-- `schemaTypes/objects/` — shared field groups (`seo`, `link`, `cta`)
+- `schemaTypes/objects/` — shared field groups (`seo`, `link`, `cta`,
+  `richText`) and `fields.ts`, the field shapes most blocks reuse
 - `schemaTypes/pageBuilderType.ts` — which blocks editors can insert
 - `schemaTypes/formType.ts` + `objects/formFieldType.ts` — forms and their
   fields; `formGeneralSettingsType.ts` holds the shared mail and spam settings
 - `structure.ts` — the studio's left-hand menu, including the singletons
 - `schemaTypes/siteInformationType.ts` — the site's own details (name, contact,
   language, social links); the app falls back to `app/src/lib/site.ts` per field
-  and `npm run seed:site` fills it from there
 - `sanity.cli.ts` — CLI config, including the `typegen` paths that point at the
   app
 

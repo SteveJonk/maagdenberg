@@ -1,80 +1,51 @@
-import Image from '@/components/ui/Image';
-import { Button } from '@/components/ui/Button';
-import { Eyebrow } from '@/components/ui/Eyebrow';
-import { Reveal } from '@/components/ui/Reveal';
+import { SplitSection } from '@/components/sections/SplitSection';
+import { CtaButton } from '@/components/ui/CtaButton';
+import { Photo } from '@/components/ui/Photo';
+import { RichText } from '@/components/ui/RichText';
 import { Wrap } from '@/components/ui/Wrap';
-import { MEDIA_TEXT } from '@/lib/demo-content';
+import { toImage } from '@/sanity/image';
+import type { BlockProps } from '@/sanity/types';
 
-export type MediaTextImage = {
-  src: string;
-  alt: string;
-};
-
-export type MediaTextCta = {
-  label: string;
-  href: string;
-};
-
-export type MediaTextProps = {
-  eyebrow?: string;
-  title?: string;
-  paragraphs?: string[];
-  cta?: MediaTextCta;
-  image?: MediaTextImage;
-};
-
-const DEFAULTS: Required<MediaTextProps> = {
-  ...MEDIA_TEXT,
-  paragraphs: [...MEDIA_TEXT.paragraphs],
-};
-
-/** Text column with a supporting photo on the right. */
-export function MediaText({
-  eyebrow = DEFAULTS.eyebrow,
-  title = DEFAULTS.title,
-  paragraphs = DEFAULTS.paragraphs,
-  cta = DEFAULTS.cta,
-  image = DEFAULTS.image,
-}: MediaTextProps = {}) {
-  return (
-    <section className='pb-[122px] max-sm:pb-[82px]'>
-      <Wrap
-        className={[
-          'grid grid-cols-[1.12fr_0.88fr] items-center gap-[74px]',
-          'max-lg:gap-11 max-md:grid-cols-1',
-        ].join(' ')}
+/** With a button the photo is tall; without one it is wide. */
+export function MediaText({ title, body, closing, cta, image }: BlockProps<'mediaText'>) {
+  if (!cta) {
+    const wide = toImage(image, 1200, 900);
+    return (
+      <SplitSection
+        title={title}
+        aside={
+          wide ? (
+            <Photo {...wide} className='aspect-[4/3] rounded-tl-[7rem] shadow-photo' />
+          ) : null
+        }
       >
-        <Reveal>
-          <Eyebrow>{eyebrow}</Eyebrow>
-          <h2 className='mb-5 max-w-[16ch] text-[clamp(1.9rem,3.4vw,2.7rem)] max-sm:max-w-none'>
-            {title}
-          </h2>
-          {paragraphs.map((paragraph) => (
-            <p
-              key={paragraph}
-              className='mb-[18px] max-w-[46ch] leading-[1.75] text-muted max-sm:max-w-none'
-            >
-              {paragraph}
-            </p>
-          ))}
-          {cta ? (
-            <Button href={cta.href} className='mt-3.5'>
-              {cta.label}
-            </Button>
-          ) : null}
-        </Reveal>
+        <RichText value={body} />
+        {closing ? <p className='text-[1.35rem] font-bold text-heading'>{closing}</p> : null}
+      </SplitSection>
+    );
+  }
 
-        <Reveal delay={1}>
-          <div className='relative aspect-[5/4] overflow-hidden rounded-arch max-md:aspect-4/3'>
-            <Image
-              src={image.src}
-              alt={image.alt}
-              fill
-              sizes='(max-width: 960px) 100vw, 40vw'
-              className='object-cover'
-            />
+  const tall = toImage(image, 1200, 1500);
+  return (
+    <section className='py-16 lg:py-24'>
+      <Wrap className='grid items-center gap-12 lg:grid-cols-[1.25fr_.75fr] lg:gap-20'>
+        <div className='reveal'>
+          <h2 className='mb-6 text-h2 text-heading'>{title}</h2>
+          <div className='space-y-[1.15em] text-[1.12rem] text-muted'>
+            <RichText value={body} />
           </div>
-        </Reveal>
+          {closing ? (
+            <p className='mt-7 text-[1.35rem] font-bold text-heading'>{closing}</p>
+          ) : null}
+          <div className='mt-9'>
+            <CtaButton cta={cta} arrow />
+          </div>
+        </div>
+        <div className='reveal [--d:.1s]'>
+          {tall ? (
+            <Photo {...tall} className='aspect-[4/5] rounded-br-[7rem] shadow-photo' />
+          ) : null}
+        </div>
       </Wrap>
     </section>
   );

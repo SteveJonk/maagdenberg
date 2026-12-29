@@ -2,17 +2,15 @@
  * Site-wide details, and the defaults they fall back to.
  *
  * These live in the CMS as the `siteInformation` singleton. The constants here
- * do two jobs at once, the same way `demo-content.ts` does for blocks: they are
- * what the front end falls back to when a field is empty (or the CMS is
- * unreachable), **and** they are what `npm run seed:site` pushes into Sanity.
- * Replace them once per project and both sides move together.
+ * are what the front end falls back to when a field is empty or the CMS is
+ * unreachable, and what `npm run seed` pushes into Sanity.
  *
  * Read the resolved values with `getSiteInformation()` from
  * `src/sanity/site-information.ts` — never reach for `SITE_DEFAULTS` in a
  * component, or an editor's change will not show up there.
  */
 export const SITE_DEFAULTS = {
-  name: 'Van den Maagdenberg Advies en Administratie',
+  name: 'Van den Maagdenberg Administratie en Advies',
   description:
     'Administratie, belastingadvies en financieel advies voor ondernemers in Roosendaal en omgeving. Jij onderneemt, wij regelen de rest.',
   /** BCP 47 language tag. Sets `<html lang>` and `inLanguage` in the graph. */
@@ -22,12 +20,11 @@ export const SITE_DEFAULTS = {
   address: ['Vijfhuizenberg 157', '4708 AJ Roosendaal'],
   /** ISO 3166-1 alpha-2 code for the address above. Structured data only. */
   addressCountry: 'NL',
-  /** Memberships, certifications, awards. Empty hides the footer row. */
-  badges: [],
+  openingHours: 'Ma t/m vr, 08.00 tot 16.30',
+  openingNote: '\'s Avonds op afspraak',
   /** Fixed bits of copy in the header, footer and 404 page. */
   interfaceText: {
     menuLabel: 'Menu',
-    footerContactTitle: 'Contact',
     notFoundMetaTitle: 'Pagina niet gevonden',
     notFoundEyebrow: '404',
     notFoundTitle: 'Deze pagina bestaat niet',
@@ -62,7 +59,8 @@ export type SiteInformation = {
   email: string;
   address: string[];
   addressCountry: string;
-  badges: string[];
+  openingHours: string;
+  openingNote: string;
   /** Profile URLs elsewhere. Empty unless an editor adds some. */
   socialLinks: string[];
   logoUrl: string | null;
@@ -78,7 +76,8 @@ export type SiteInformationDocument = {
   email?: string | null;
   address?: Array<string | null> | null;
   addressCountry?: string | null;
-  badges?: Array<string | null> | null;
+  openingHours?: string | null;
+  openingNote?: string | null;
   socialLinks?: Array<string | null> | null;
   logoUrl?: string | null;
   interfaceText?: Partial<Record<keyof InterfaceText, string | null>> | null;
@@ -112,7 +111,8 @@ export function resolveSiteInformation(doc: SiteInformationDocument): SiteInform
     email: text(doc?.email, SITE_DEFAULTS.email),
     address: list(doc?.address, SITE_DEFAULTS.address),
     addressCountry: text(doc?.addressCountry, SITE_DEFAULTS.addressCountry),
-    badges: list(doc?.badges, SITE_DEFAULTS.badges),
+    openingHours: text(doc?.openingHours, SITE_DEFAULTS.openingHours),
+    openingNote: text(doc?.openingNote, SITE_DEFAULTS.openingNote),
     socialLinks: list(doc?.socialLinks),
     logoUrl: doc?.logoUrl?.trim() || null,
     interfaceText: withDefaults(SITE_DEFAULTS.interfaceText, doc?.interfaceText),
@@ -142,8 +142,3 @@ export function mailtoHref(email: string): string {
 }
 
 export type NavLink = { href: string; label: string };
-
-export type FooterLinkGroup = {
-  title: string;
-  links: NavLink[];
-};

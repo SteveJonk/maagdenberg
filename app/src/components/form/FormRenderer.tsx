@@ -1,9 +1,10 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { useRef, useState, type FormEvent, type MouseEvent, type ReactNode } from 'react';
+import { useRef, useState, type FormEvent, type MouseEvent } from 'react';
 import { flushSync } from 'react-dom';
-import { cn } from '@/lib/cn';
+import { buttonClass } from '@/components/ui/Button';
+import { Icon } from '@/components/ui/Icon';
 import {
   FORM_TEXT_DEFAULTS,
   fillTokens,
@@ -13,22 +14,18 @@ import {
   type FormText,
 } from '@/lib/form-fields';
 import { Captcha, type CaptchaHandle, type FormCaptcha } from './Captcha';
-import { FormField, type FormFieldVariant } from './fields';
+import { FormField } from './fields';
 
-export type FormRendererProps = {
+type FormRendererProps = {
   form: FormDefinition;
-  /** Shared copy from Form settings — button fallbacks, progress, errors. */
+  /** Shared copy from Formulierinstellingen: button fallbacks, progress, errors. */
   text?: FormText;
-  /** Heading above the form. Hidden once the form has been sent. */
-  title?: string;
-  lead?: string;
-  /** Small print under the form, shown in every state. */
-  footer?: ReactNode;
+  /** Option to preselect in the dropdown that has it. */
+  subject?: string;
   captcha?: FormCaptcha;
-  variant?: FormFieldVariant;
   /**
-   * Values the surrounding page knows and the visitor does not type — which
-   * page the form was submitted from, say. A hidden field picks them up by
+   * Values the surrounding page knows and the visitor does not type, such as
+   * the page the form was submitted from. A hidden field picks them up by
    * `{{token}}`.
    */
   context?: Record<string, string>;
@@ -36,71 +33,20 @@ export type FormRendererProps = {
 
 type Control = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 
-const BUTTON_BASE = cn(
-  'inline-flex items-center justify-center gap-2.5 rounded-pill border border-transparent',
-  'bg-brand text-btn font-semibold text-brand-fg',
-  'transition-[background,transform] duration-300 ease-brand hover:-translate-y-0.5 hover:bg-brand-hover',
-  'focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-strong',
-  'cursor-pointer disabled:pointer-events-none disabled:opacity-60',
+const submitClass = buttonClass(
+  'primary',
+  'md',
+  'w-full justify-center disabled:pointer-events-none disabled:opacity-60',
 );
 
-/**
- * Per-variant chrome. `stacked` is the page-width form (inline button, panel
- * confirmation), `compact` a narrow card (full-width button, centred
- * confirmation with a check mark).
- */
-const VARIANTS = {
-  stacked: {
-    button: cn(BUTTON_BASE, 'px-[34px] py-[17px] whitespace-nowrap max-sm:w-full'),
-    title: 'mb-6 text-[1.4rem]',
-    lead: 'mb-6 leading-[1.7] text-muted',
-    rowGap: 'gap-5',
-  },
-  compact: {
-    button: cn(BUTTON_BASE, 'w-full px-[28px] py-[17px]'),
-    title: 'mb-2 text-[1.55rem]',
-    lead: 'text-[0.92rem] leading-[1.6] text-muted',
-    rowGap: 'gap-3.5',
-  },
-} as const satisfies Record<FormFieldVariant, Record<string, string>>;
-
-function IconArrowRight() {
+function SuccessPanel({ title, body }: { title?: string; body?: string }) {
   return (
-    <svg width='15' height='15' viewBox='0 0 14 14' fill='none' aria-hidden='true'>
-      <path d='M2 7h10M8.2 3.2 12 7l-3.8 3.8' stroke='currentColor' strokeWidth='1.4' />
-    </svg>
-  );
-}
-
-function SuccessPanel({
-  variant,
-  title,
-  body,
-}: {
-  variant: FormFieldVariant;
-  title?: string;
-  body?: string;
-}) {
-  if (variant === 'stacked') {
-    return (
-      <div className='rounded border-l-[3px] border-accent-strong bg-surface px-10 py-11 max-sm:px-6 max-sm:py-8'>
-        {title ? <h3 className='mb-2.5 text-[1.6rem]'>{title}</h3> : null}
-        {body ? <p className='leading-[1.7] text-muted'>{body}</p> : null}
-      </div>
-    );
-  }
-
-  return (
-    <div className='py-3 text-center'>
-      <div className='mx-auto mb-4 grid size-[58px] place-items-center rounded-full bg-accent text-accent-strong'>
-        <svg width='30' height='30' viewBox='0 0 24 24' fill='none' aria-hidden='true'>
-          <path d='M4 12.5 9.5 18 20 7' stroke='currentColor' strokeWidth='2' />
-        </svg>
-      </div>
-      {title ? <h3 className='mb-2.5 text-[1.6rem]'>{title}</h3> : null}
-      {body ? (
-        <p className='mx-auto max-w-[34ch] text-[0.95rem] leading-[1.7] text-muted'>{body}</p>
-      ) : null}
+    <div role='status'>
+      <span className='mb-5 grid size-14 place-items-center rounded-full bg-brand text-brand-fg'>
+        <Icon name='check' size={28} strokeWidth={2.8} />
+      </span>
+      {title ? <h3 className='mb-1.5 text-[1.4rem] font-bold text-heading'>{title}</h3> : null}
+      {body ? <p className='text-muted'>{body}</p> : null}
     </div>
   );
 }
@@ -119,11 +65,8 @@ function SuccessPanel({
 export function FormRenderer({
   form,
   text = FORM_TEXT_DEFAULTS,
-  title,
-  lead,
-  footer,
+  subject,
   captcha,
-  variant = 'compact',
   context,
 }: FormRendererProps) {
   const router = useRouter();
@@ -133,7 +76,6 @@ export function FormRenderer({
   const stepRefs = useRef<(HTMLDivElement | null)[]>([]);
   const captchaRef = useRef<CaptchaHandle>(null);
 
-  const styles = VARIANTS[variant];
   const steps = toSteps(form);
   const total = steps.length;
   const isLastStep = step >= total - 1;
@@ -226,35 +168,32 @@ export function FormRenderer({
   }
 
   if (status === 'done') {
-    return <SuccessPanel variant={variant} title={form.successTitle} body={form.successBody} />;
+    return <SuccessPanel title={form.successTitle} body={form.successBody} />;
   }
 
   return (
     <>
-      {title || lead ? (
-        <div className={variant === 'compact' ? 'mb-6' : undefined}>
-          {title ? <h2 className={styles.title}>{title}</h2> : null}
-          {lead ? <p className={styles.lead}>{lead}</p> : null}
-        </div>
+      {form.showTitle && form.title ? (
+        <h3 className='mb-1.5 text-[1.4rem] font-bold text-heading'>{form.title}</h3>
       ) : null}
+      {form.intro ? <p className='mb-7 text-[15px] text-muted'>{form.intro}</p> : null}
 
       {total > 1 ? (
         <div className='mb-[26px] flex items-center gap-3.5'>
-          <div className='h-1 flex-1 overflow-hidden rounded-pill bg-fg/13'>
+          <div className='h-1 flex-1 overflow-hidden rounded-pill bg-surface-alt'>
             <span
-              className='block h-full rounded-pill bg-accent-strong transition-[width] duration-[450ms] ease-brand'
+              className='block h-full rounded-pill bg-accent-strong transition-[width] duration-300'
               style={{ width: `${((step + 1) / total) * 100}%` }}
             />
           </div>
-          <span className='text-[0.74rem] font-semibold tracking-[0.11em] whitespace-nowrap text-subtle uppercase'>
+          <span className='text-[15px] whitespace-nowrap text-muted'>
             {fillTokens(text.stepCounter, { step: String(step + 1), total: String(total) })}
           </span>
         </div>
       ) : null}
 
-      <form onSubmit={onSubmit} noValidate>
-        {form.showTitle && form.title ? <h3 className={styles.title}>{form.title}</h3> : null}
-
+      {/* `post` only matters before hydration: it keeps the answers out of the URL. */}
+      <form method='post' onSubmit={onSubmit} noValidate>
         {steps.map((formStep, index) => (
           <div
             key={index}
@@ -263,7 +202,7 @@ export function FormRenderer({
             }}
             hidden={index !== step}
           >
-            {formStep.title ? <h3 className='mb-4 text-[1.15rem]'>{formStep.title}</h3> : null}
+            {formStep.title ? <h3 className='mb-4 text-[1.15rem] font-bold text-heading'>{formStep.title}</h3> : null}
 
             {formStep.fields
               .filter((field) => field.type === 'hidden')
@@ -281,22 +220,26 @@ export function FormRenderer({
               return row.length === 2 ? (
                 <div
                   key={key}
-                  className={cn(
-                    'grid grid-cols-2 max-sm:grid-cols-1 max-sm:gap-0',
-                    styles.rowGap,
-                  )}
+                  className='grid sm:grid-cols-2 sm:gap-x-5'
                 >
                   {row.map((field) => (
                     <FormField
                       key={field.name}
                       field={field}
-                      variant={variant}
                       idPrefix={form.id}
+                      preselect={subject}
+                      optionalText={text.optionalField}
                     />
                   ))}
                 </div>
               ) : (
-                <FormField key={key} field={row[0]} variant={variant} idPrefix={form.id} />
+                <FormField
+                  key={key}
+                  field={row[0]}
+                  idPrefix={form.id}
+                  preselect={subject}
+                  optionalText={text.optionalField}
+                />
               );
             })}
           </div>
@@ -306,19 +249,22 @@ export function FormRenderer({
         {captcha ? <Captcha ref={captchaRef} {...captcha} hidden={!isLastStep} /> : null}
 
         {error ? (
-          <p role='alert' className='mb-4 text-[0.9rem] text-danger'>
+          <p role='alert' className='mb-4 text-[15px] text-danger'>
             {error}
           </p>
         ) : null}
 
         {isLastStep ? (
-          <button type='submit' disabled={status === 'sending'} className={styles.button}>
-            {status === 'sending' ? text.sendingText : (form.submitButtonText ?? text.submitButtonText)}
+          <button type='submit' disabled={status === 'sending'} className={submitClass}>
+            {status === 'sending'
+              ? text.sendingText
+              : (form.submitButtonText ?? text.submitButtonText)}
+            <Icon name='arrow' strokeWidth={2.4} />
           </button>
         ) : (
-          <button type='button' onClick={goNext} className={styles.button}>
+          <button type='button' onClick={goNext} className={submitClass}>
             {form.nextButtonText ?? text.nextButtonText}
-            <IconArrowRight />
+            <Icon name='arrow' strokeWidth={2.4} />
           </button>
         )}
 
@@ -326,13 +272,12 @@ export function FormRenderer({
           <button
             type='button'
             onClick={() => setStep((current) => Math.max(current - 1, 0))}
-            className='mt-3.5 flex w-full items-center justify-center gap-1.5 text-[0.85rem] font-medium text-subtle transition-colors duration-250 ease-brand hover:text-fg'
+            className='mt-3.5 w-full py-2 text-[15px] font-semibold text-muted transition-colors hover:text-heading'
           >
             ← {form.backButtonText ?? text.backButtonText}
           </button>
         ) : null}
 
-        {footer}
       </form>
     </>
   );

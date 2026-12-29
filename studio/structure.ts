@@ -15,36 +15,40 @@ import {MediaLibrary} from './tools/MediaTool'
  */
 const SINGLETONS = ['siteInformation', 'navigation', 'footer', 'formGeneralSettings']
 
+/** Document types with their own menu entry above. */
+const LISTED = ['page', 'service', 'person', 'review', 'faq', 'redirect', 'form']
+
 export const structure: StructureResolver = (S) =>
   S.list()
-    .title('Content')
+    .title('Inhoud')
     .items([
       S.listItem()
-        .title('Site information')
+        .title('Bedrijfsgegevens')
         .id('siteInformation')
         .icon(CogIcon)
         .child(
           S.document()
             .schemaType('siteInformation')
             .documentId('siteInformation')
-            .title('Site information'),
+            .title('Bedrijfsgegevens'),
         ),
       S.listItem()
-        .title('Navigation')
+        .title('Navigatie')
         .id('navigation')
         .icon(MenuIcon)
-        .child(
-          S.document().schemaType('navigation').documentId('navigation').title('Navigation'),
-        ),
+        .child(S.document().schemaType('navigation').documentId('navigation').title('Navigatie')),
       S.listItem()
-        .title('Footer')
+        .title('Voettekst')
         .id('footer')
         .icon(BlockElementIcon)
-        .child(S.document().schemaType('footer').documentId('footer').title('Footer')),
+        .child(S.document().schemaType('footer').documentId('footer').title('Voettekst')),
       S.divider(),
-      S.documentTypeListItem('page').title('Pages'),
-      S.documentTypeListItem('faq').title('FAQs'),
-      S.documentTypeListItem('redirect').title('Redirects'),
+      S.documentTypeListItem('page').title("Pagina's"),
+      S.documentTypeListItem('service').title('Diensten'),
+      S.documentTypeListItem('person').title('Medewerkers'),
+      S.documentTypeListItem('review').title('Reviews'),
+      S.documentTypeListItem('faq').title('Vragen'),
+      S.documentTypeListItem('redirect').title('Doorverwijzingen'),
       S.divider(),
       // Not a document type but a panel of its own: Sanity's asset browser only
       // opens from a field on a document, so without this the media library as
@@ -55,25 +59,24 @@ export const structure: StructureResolver = (S) =>
         .icon(ImagesIcon)
         .child(S.component(MediaLibrary).title('Media').id('media')),
       S.divider(),
-      S.documentTypeListItem('form').title('Forms').icon(EnvelopeIcon),
+      S.documentTypeListItem('form').title('Formulieren').icon(EnvelopeIcon),
       S.listItem()
-        .title('Form settings')
+        .title('Formulierinstellingen')
         .id('formGeneralSettings')
         .icon(EnvelopeIcon)
         .child(
           S.document()
             .schemaType('formGeneralSettings')
             .documentId('formGeneralSettings')
-            .title('Form settings'),
+            .title('Formulierinstellingen'),
         ),
       S.listItem()
-        .title('Refresh website')
+        .title('Website verversen')
         .id('clearCache')
         .icon(RefreshIcon)
-        .child(S.component(ClearCache).title('Refresh website').id('clearCache')),
+        .child(S.component(ClearCache).title('Website verversen').id('clearCache')),
       S.divider(),
       ...S.documentTypeListItems().filter(
-        (item) =>
-          item.getId() && !['page', 'faq', 'redirect', 'form', ...SINGLETONS].includes(item.getId()!),
+        (item) => item.getId() && ![...LISTED, ...SINGLETONS].includes(item.getId()!),
       ),
     ])

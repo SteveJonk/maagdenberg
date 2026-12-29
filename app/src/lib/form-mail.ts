@@ -5,11 +5,11 @@
  * so `check:form` can check the HTML without Mailjet or Sanity.
  *
  * Mail clients do not do `<style>`, flexbox or grid — hence tables with inline
- * styles. Colours and the logo come from Form settings, so this template stays
+ * styles. Colours and the logo come from Formulierinstellingen, so this template stays
  * generic: there is no brand name or fixed colour anywhere in it.
  */
 
-/** Fallbacks when Form settings has no colours yet. */
+/** Fallbacks when Formulierinstellingen has no colours yet. */
 const DEFAULT_PRIMARY = '#0f172a';
 const DEFAULT_TEXT = '#0f172a';
 

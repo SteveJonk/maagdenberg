@@ -1,16 +1,11 @@
-import {defineField, defineType} from 'sanity'
-import {linkFields} from './linkFields'
+import {defineType} from 'sanity'
+import {requiredString} from './fields'
+import {linkFields, linkPreview} from './linkFields'
 
 export const ctaType = defineType({
   name: 'cta',
-  title: 'CTA',
+  title: 'Knop',
   type: 'object',
-  fields: [
-    defineField({
-      name: 'label',
-      type: 'string',
-      validation: (rule) => rule.required(),
-    }),
-    ...linkFields,
-  ],
+  fields: [requiredString('label', 'Tekst'), ...linkFields],
+  preview: linkPreview,
 })

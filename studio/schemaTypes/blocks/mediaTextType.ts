@@ -1,40 +1,23 @@
 import {ImageIcon} from '@sanity/icons/Image'
-import {defineArrayMember, defineField, defineType} from 'sanity'
+import {defineField, defineType} from 'sanity'
+import {blockPreview, requiredImage, requiredRichText, requiredString} from '../objects/fields'
 
 export const mediaTextType = defineType({
   name: 'mediaText',
-  title: 'Text with photo',
+  title: 'Tekst met foto',
   type: 'object',
   icon: ImageIcon,
   fields: [
-    defineField({name: 'eyebrow', type: 'string', validation: (rule) => rule.required()}),
-    defineField({name: 'title', type: 'string', validation: (rule) => rule.required()}),
+    requiredString('title', 'Titel'),
+    requiredRichText('body', 'Tekst'),
+    defineField({name: 'closing', title: 'Slotzin', type: 'string'}),
     defineField({
-      name: 'paragraphs',
-      type: 'array',
-      of: [defineArrayMember({type: 'text', rows: 4})],
-      validation: (rule) => rule.min(1).required(),
+      name: 'cta',
+      title: 'Knop',
+      type: 'cta',
+      description: 'Met een knop wordt de foto staand, zonder knop liggend.',
     }),
-    defineField({name: 'cta', type: 'cta'}),
-    defineField({
-      name: 'image',
-      type: 'image',
-      options: {hotspot: true},
-      fields: [
-        defineField({
-          name: 'alt',
-          type: 'string',
-          title: 'Alternative text',
-          validation: (rule) => rule.required(),
-        }),
-      ],
-      validation: (rule) => rule.required().assetRequired(),
-    }),
+    requiredImage,
   ],
-  preview: {
-    select: {title: 'title', media: 'image'},
-    prepare({title, media}) {
-      return {title: title || 'Text with photo', subtitle: 'Text with photo', media}
-    },
-  },
+  preview: blockPreview('Tekst met foto', 'image'),
 })

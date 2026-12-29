@@ -70,10 +70,7 @@ const PAGE_SIZE = 60
 
 type Status = {tone: 'ok' | 'error'; text: string}
 
-type Cleanup =
-  | {step: 'idle'}
-  | {step: 'confirm'}
-  | {step: 'busy'; done: number; total: number}
+type Cleanup = {step: 'idle'} | {step: 'confirm'} | {step: 'busy'; done: number; total: number}
 
 export function MediaLibrary() {
   const client = useClient({apiVersion: API_VERSION})
@@ -172,9 +169,12 @@ export function MediaLibrary() {
         failed.length
           ? {
               tone: 'error',
-              text: `Uploaded ${succeeded} of ${files.length}.\n${failed.join('\n')}`,
+              text: `${succeeded} van ${files.length} toegevoegd.\n${failed.join('\n')}`,
             }
-          : {tone: 'ok', text: `${succeeded} file${succeeded === 1 ? '' : 's'} added.`},
+          : {
+              tone: 'ok',
+              text: `${succeeded} ${succeeded === 1 ? 'bestand' : 'bestanden'} toegevoegd.`,
+            },
       )
       // A single upload we open straight away, so the editor sees it worked.
       if (last && files.length === 1) setOpened(last)
@@ -187,7 +187,7 @@ export function MediaLibrary() {
   const onDeleted = useCallback(
     (name: string) => {
       setOpened(null)
-      setStatus({tone: 'ok', text: `“${name}” has been deleted.`})
+      setStatus({tone: 'ok', text: `“${name}” is verwijderd.`})
       reload()
     },
     [reload],
@@ -227,18 +227,21 @@ export function MediaLibrary() {
 
       setStatus(
         ids.length === 0
-          ? {tone: 'ok', text: 'There were no unused images left.'}
+          ? {tone: 'ok', text: 'Er waren geen ongebruikte afbeeldingen meer.'}
           : failed.length
             ? {
                 tone: 'error',
-                text: `Deleted ${done} of ${ids.length} unused images.\n${failed.join('\n')}`,
+                text: `${done} van ${ids.length} ongebruikte afbeeldingen verwijderd.\n${failed.join('\n')}`,
               }
-            : {tone: 'ok', text: `${done} unused image${done === 1 ? '' : 's'} deleted.`},
+            : {
+                tone: 'ok',
+                text: `${done} ongebruikte ${done === 1 ? 'afbeelding' : 'afbeeldingen'} verwijderd.`,
+              },
       )
     } catch (error) {
       setStatus({
         tone: 'error',
-        text: `Cleanup failed: ${error instanceof Error ? error.message : String(error)}`,
+        text: `Opruimen mislukt: ${error instanceof Error ? error.message : String(error)}`,
       })
     }
 
@@ -255,8 +258,8 @@ export function MediaLibrary() {
   return (
     <div style={m.wrapper}>
       <p style={styles.intro}>
-        Every file ever uploaded to Sanity — including the ones nothing uses any more. Click a file
-        for its details and the documents that use it.
+        Alle bestanden die ooit zijn toegevoegd, ook als ze nergens meer worden gebruikt. Klik op
+        een bestand voor de details en waar het wordt gebruikt.
       </p>
 
       <div
@@ -288,9 +291,9 @@ export function MediaLibrary() {
           onClick={() => fileInput.current?.click()}
           disabled={uploading}
         >
-          {uploading ? 'Uploading…' : 'Add files'}
+          {uploading ? 'Bezig met toevoegen…' : 'Bestanden toevoegen'}
         </button>{' '}
-        or drag them here. Images and documents (pdf) both work.
+        of sleep ze hierheen. Afbeeldingen en documenten (pdf).
       </div>
 
       {status && (
@@ -309,7 +312,7 @@ export function MediaLibrary() {
           type="search"
           value={search}
           onChange={(event) => setSearch(event.target.value)}
-          placeholder="Search by filename, title, alt text or type…"
+          placeholder="Zoek op bestandsnaam, titel, alternatieve tekst of soort…"
           style={m.search}
         />
         <select
@@ -317,18 +320,18 @@ export function MediaLibrary() {
           onChange={(event) => setFilter(event.target.value as MediaFilter)}
           style={m.select}
         >
-          <option value="all">Everything</option>
-          <option value="images">Images only</option>
-          <option value="files">Files only</option>
+          <option value="all">Alles</option>
+          <option value="images">Alleen afbeeldingen</option>
+          <option value="files">Alleen bestanden</option>
           <option value="unused" disabled={used === null}>
-            Unused only
+            Alleen ongebruikt
           </option>
         </select>
         <span style={styles.intro}>
           {assets === null
-            ? 'Loading…'
-            : `${visible.length} of ${total}` +
-              (unused === null ? ' — counting usage…' : ` — ${unused} unused`)}
+            ? 'Laden…'
+            : `${visible.length} van ${total}` +
+              (unused === null ? ' · gebruik wordt geteld…' : ` · ${unused} ongebruikt`)}
         </span>
       </div>
 
@@ -336,47 +339,47 @@ export function MediaLibrary() {
         <div style={{...styles.row, alignItems: 'center'}}>
           {cleanup.step === 'idle' && (
             <button type="button" style={m.danger} onClick={() => setCleanup({step: 'confirm'})}>
-              Delete unused images ({unusedImages})
+              Ongebruikte afbeeldingen verwijderen ({unusedImages})
             </button>
           )}
           {cleanup.step === 'confirm' && (
             <>
               <span style={{...styles.intro, margin: 0}}>
-                {unusedImages} image{unusedImages === 1 ? '' : 's'} that no document (not even a
-                draft) references will be permanently deleted. This cannot be undone. PDFs and other
-                files are kept.
+                {unusedImages} {unusedImages === 1 ? 'afbeelding' : 'afbeeldingen'} die nergens in
+                staan, ook niet in een concept, worden definitief verwijderd. Dit kan niet ongedaan
+                worden gemaakt. Pdf&apos;s en andere bestanden blijven staan.
               </span>
               <button type="button" style={m.danger} onClick={() => void cleanUp()}>
-                Yes, delete them all
+                Ja, alles verwijderen
               </button>
               <button
                 type="button"
                 style={styles.secondary}
                 onClick={() => setCleanup({step: 'idle'})}
               >
-                Cancel
+                Annuleren
               </button>
             </>
           )}
           {cleanup.step === 'busy' && (
             <span style={{...styles.intro, margin: 0}}>
               {cleanup.total === 0
-                ? 'Looking up unused images…'
-                : `Deleting… ${cleanup.done} of ${cleanup.total}`}
+                ? 'Ongebruikte afbeeldingen zoeken…'
+                : `Verwijderen… ${cleanup.done} van ${cleanup.total}`}
             </span>
           )}
         </div>
       )}
 
-      {loadError && <div style={styles.notice}>Could not load: {loadError}</div>}
+      {loadError && <div style={styles.notice}>Laden is niet gelukt: {loadError}</div>}
 
       <div style={m.columns}>
         <div style={m.gridColumn}>
           {assets !== null && visible.length === 0 && !loadError && (
             <p style={styles.intro}>
               {total === 0
-                ? 'There is nothing in the media library yet.'
-                : 'No files found. Adjust the search or the filter.'}
+                ? 'Er staat nog niets in de mediabibliotheek.'
+                : 'Geen bestanden gevonden. Pas de zoekterm of het filter aan.'}
             </p>
           )}
 
@@ -399,7 +402,7 @@ export function MediaLibrary() {
                 style={styles.secondary}
                 onClick={() => setLimit((current) => current + PAGE_SIZE)}
               >
-                Show more ({visible.length - limit} to go)
+                Toon meer (nog {visible.length - limit})
               </button>
             </div>
           )}
@@ -441,7 +444,7 @@ function MediaCard({
       {isImage(asset) ? (
         <img src={thumbnailUrl(asset.url)} alt="" style={m.thumb} loading="lazy" />
       ) : (
-        <span style={m.thumbFallback}>{asset.extension ?? 'file'}</span>
+        <span style={m.thumbFallback}>{asset.extension ?? 'bestand'}</span>
       )}
       <span style={m.cardBody}>
         <span style={{...m.cardName, display: 'block'}}>{displayName(asset)}</span>
@@ -449,7 +452,7 @@ function MediaCard({
           {formatBytes(asset.size)}
           {isImage(asset) && asset.width ? ` · ${asset.width}×${asset.height}` : ''}
         </span>
-        {inUse === false && <span style={m.badge}>unused</span>}
+        {inUse === false && <span style={m.badge}>ongebruikt</span>}
       </span>
     </button>
   )
@@ -515,7 +518,7 @@ function MediaDetail({
   if (error && !asset) {
     return (
       <aside style={m.detail}>
-        <div style={styles.notice}>Could not load: {error}</div>
+        <div style={styles.notice}>Laden is niet gelukt: {error}</div>
       </aside>
     )
   }
@@ -523,23 +526,23 @@ function MediaDetail({
   if (!asset) {
     return (
       <aside style={m.detail}>
-        <p style={styles.intro}>Loading…</p>
+        <p style={styles.intro}>Laden…</p>
       </aside>
     )
   }
 
   const rows: [string, string][] = [
-    ['Filename', asset.originalFilename ?? '—'],
-    ['Title', asset.title || '—'],
-    ['Alt text', asset.altText || '—'],
-    ['Description', asset.description || '—'],
-    ['Kind', isImage(asset) ? 'Image' : 'File'],
-    ['File type', asset.mimeType ?? '—'],
-    ...(isImage(asset) ? ([['Dimensions', formatDimensions(asset)]] as [string, string][]) : []),
-    ['Size', formatBytes(asset.size)],
-    ['Uploaded', formatDate(asset._createdAt)],
-    ['Updated', formatDate(asset._updatedAt)],
-    ['Document id', asset._id],
+    ['Bestandsnaam', asset.originalFilename ?? '—'],
+    ['Titel', asset.title || '—'],
+    ['Alternatieve tekst', asset.altText || '—'],
+    ['Omschrijving', asset.description || '—'],
+    ['Soort', isImage(asset) ? 'Afbeelding' : 'Bestand'],
+    ['Bestandstype', asset.mimeType ?? '—'],
+    ...(isImage(asset) ? ([['Afmetingen', formatDimensions(asset)]] as [string, string][]) : []),
+    ['Grootte', formatBytes(asset.size)],
+    ['Toegevoegd', formatDate(asset._createdAt)],
+    ['Gewijzigd', formatDate(asset._updatedAt)],
+    ['Document-id', asset._id],
   ]
 
   return (
@@ -548,7 +551,7 @@ function MediaDetail({
         <img src={thumbnailUrl(asset.url, 640)} alt="" style={m.detailPreview} />
       ) : (
         <div style={{...m.thumbFallback, aspectRatio: '3 / 1', borderRadius: 4}}>
-          {asset.extension ?? 'file'}
+          {asset.extension ?? 'bestand'}
         </div>
       )}
 
@@ -569,14 +572,14 @@ function MediaDetail({
 
       <p style={{...m.cardMeta, marginTop: 12}}>
         <a href={asset.url} target="_blank" rel="noreferrer">
-          Open the original
+          Origineel openen
         </a>
       </p>
 
       <h3 style={m.sectionTitle}>
         {documents.length === 0
-          ? 'Used nowhere'
-          : `Used in ${documents.length} document${documents.length === 1 ? '' : 's'}`}
+          ? 'Nergens gebruikt'
+          : `Gebruikt in ${documents.length} ${documents.length === 1 ? 'document' : 'documenten'}`}
       </h3>
 
       {documents.length > 0 && (
@@ -588,7 +591,7 @@ function MediaDetail({
               </IntentLink>{' '}
               <span style={{color: 'var(--card-muted-fg-color, #6b7280)'}}>
                 ({typeLabel(doc._type)}
-                {doc.draft ? ', draft' : ''})
+                {doc.draft ? ', concept' : ''})
               </span>
             </li>
           ))}
@@ -600,29 +603,28 @@ function MediaDetail({
           confirming ? (
             <>
               <button type="button" style={m.danger} onClick={() => void remove()} disabled={busy}>
-                {busy ? 'Deleting…' : 'Yes, delete permanently'}
+                {busy ? 'Verwijderen…' : 'Ja, definitief verwijderen'}
               </button>
               <button type="button" style={styles.secondary} onClick={() => setConfirming(false)}>
-                Cancel
+                Annuleren
               </button>
             </>
           ) : (
             <button type="button" style={m.danger} onClick={() => setConfirming(true)}>
-              Delete
+              Verwijderen
             </button>
           )
         ) : (
           <p style={{...styles.intro, margin: 0}}>
-            This file cannot be deleted while something uses it. Remove it from the documents above
-            first.
+            Dit bestand is nog in gebruik. Haal het eerst weg uit de documenten hierboven.
           </p>
         )}
         <button type="button" style={styles.secondary} onClick={onClose}>
-          Close
+          Sluiten
         </button>
       </div>
 
-      {error && <div style={m.message}>Could not delete: {error}</div>}
+      {error && <div style={m.message}>Verwijderen is niet gelukt: {error}</div>}
     </aside>
   )
 }
