@@ -64,9 +64,22 @@ const BLOCKS: { [T in PageBlock['_type']]: ComponentType<BlockProps<T>> } = {
   topics: Topics,
 };
 
-/** Draws a page's blocks in order. An unknown type warns in development and renders nothing. */
-export function PageBuilder({ page, path, site }: Omit<BlockContext, 'index'>) {
-  return page.content?.map((block, index) => {
+/** Blocks that open a page: they bring their own space on top and can hold the <h1>. */
+const OPENERS: PageBlock['_type'][] = ['hero', 'pageHero', 'confirmation'];
+
+/** Blocks with little space underneath; as the last one they would touch the footer's wave. */
+const TIGHT: PageBlock['_type'][] = ['faqTopics', 'highlight', 'infoPanel', 'keyFacts'];
+
+/**
+ * Draws a page's blocks in order, whatever that order is. An unknown type warns
+ * in development and renders nothing.
+ */
+export function PageBuilder({ page, path, site }: Pick<BlockContext, 'page' | 'path' | 'site'>) {
+  const content = page.content ?? [];
+  const main = content.findIndex(({ _type }) => OPENERS.includes(_type));
+  const last = content.at(-1);
+
+  const blocks = content.map((block, index) => {
     const Block = BLOCKS[block._type] as
       | ComponentType<PageBlock & { context: BlockContext }>
       | undefined;
@@ -77,6 +90,15 @@ export function PageBuilder({ page, path, site }: Omit<BlockContext, 'index'>) {
       }
       return null;
     }
-    return <Block key={block._key} {...block} context={{ index, page, path, site }} />;
+    return <Block key={block._key} {...block} context={{ index, isMain: index === main, page, path, site }} />;
   });
+
+  return (
+    <>
+      {main === -1 ? <h1 className='sr-only'>{page.title}</h1> : null}
+      {main === 0 ? null : <div className='h-10 lg:h-14' />}
+      {blocks}
+      {last && TIGHT.includes(last._type) ? <div className='h-12 lg:h-16' /> : null}
+    </>
+  );
 }

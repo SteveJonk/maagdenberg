@@ -11,7 +11,7 @@ export function Highlight({ title, intro, checks, keywords, closing }: BlockProp
     <Panel tone='dark'>
       <div className={hasList ? 'grid items-center gap-10 lg:grid-cols-2 lg:gap-16' : 'max-w-2xl'}>
         <div>
-          <h2 className={cn('text-h2', intro ? 'mb-5' : hasMore && 'mb-6')}>{title}</h2>
+          <h2 className={cn('text-h2 max-sm:-mr-6', intro ? 'mb-5' : hasMore && 'mb-6')}>{title}</h2>
           {intro ? <p className='text-lead text-white/80'>{intro}</p> : null}
         </div>
         {checks?.length ? (

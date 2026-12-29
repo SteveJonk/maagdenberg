@@ -1,4 +1,4 @@
-import {defineArrayMember, defineField, defineType} from 'sanity'
+import {defineArrayMember, defineField, defineType, type ArrayRule} from 'sanity'
 
 /** Hide a setting unless the field's input type is one of these. */
 const onlyFor =
@@ -11,6 +11,14 @@ const notFor =
   (...types: string[]) =>
   ({parent}: {parent?: {type?: string}}) =>
     types.includes(parent?.type ?? '')
+
+/** Without choices a required field can never be filled in, so the form cannot be sent. */
+const needsOptions = (type: string) => (rule: ArrayRule<unknown[]>) =>
+  rule.custom((options, context) =>
+    (context.parent as {type?: string} | undefined)?.type === type && !options?.length
+      ? 'Voeg minstens één keuze toe.'
+      : true,
+  )
 
 /**
  * One input in a form.
@@ -122,6 +130,7 @@ export const formFieldType = defineType({
       type: 'array',
       of: [defineArrayMember({type: 'string'})],
       hidden: onlyFor('select'),
+      validation: needsOptions('select'),
     }),
     defineField({
       name: 'radioOptions',
@@ -129,6 +138,7 @@ export const formFieldType = defineType({
       type: 'array',
       of: [defineArrayMember({type: 'string'})],
       hidden: onlyFor('radio'),
+      validation: needsOptions('radio'),
     }),
     defineField({
       name: 'checkboxOptions',
@@ -137,6 +147,7 @@ export const formFieldType = defineType({
       of: [defineArrayMember({type: 'text', rows: 2})],
       description: 'Eén vakje per keuze. Een link maak je zo: [tekst](https://adres).',
       hidden: onlyFor('checkbox'),
+      validation: needsOptions('checkbox'),
     }),
   ],
   preview: {

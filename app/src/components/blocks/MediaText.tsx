@@ -3,6 +3,7 @@ import { CtaButton } from '@/components/ui/CtaButton';
 import { Photo } from '@/components/ui/Photo';
 import { RichText } from '@/components/ui/RichText';
 import { Wrap } from '@/components/ui/Wrap';
+import { cn } from '@/lib/cn';
 import { toImage } from '@/sanity/image';
 import type { BlockProps } from '@/sanity/types';
 
@@ -28,8 +29,13 @@ export function MediaText({ title, body, closing, cta, image }: BlockProps<'medi
   const tall = toImage(image, 1200, 1500);
   return (
     <section className='py-16 lg:py-24'>
-      <Wrap className='grid items-center gap-12 lg:grid-cols-[1.25fr_.75fr] lg:gap-20'>
-        <div className='reveal'>
+      <Wrap
+        className={cn(
+          'grid items-center gap-12 lg:gap-20',
+          tall && 'lg:grid-cols-[1.25fr_.75fr]',
+        )}
+      >
+        <div className='reveal max-w-3xl'>
           <h2 className='mb-6 text-h2 text-heading'>{title}</h2>
           <div className='space-y-[1.15em] text-[1.12rem] text-muted'>
             <RichText value={body} />
@@ -41,11 +47,11 @@ export function MediaText({ title, body, closing, cta, image }: BlockProps<'medi
             <CtaButton cta={cta} arrow />
           </div>
         </div>
-        <div className='reveal [--d:.1s]'>
-          {tall ? (
+        {tall ? (
+          <div className='reveal [--d:.1s]'>
             <Photo {...tall} className='aspect-[4/5] rounded-br-[7rem] shadow-photo' />
-          ) : null}
-        </div>
+          </div>
+        ) : null}
       </Wrap>
     </section>
   );

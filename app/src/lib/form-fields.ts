@@ -21,6 +21,7 @@ export const FORM_TEXT_DEFAULTS = {
   sendFailed: 'Versturen is niet gelukt. Probeer het later opnieuw of bel ons.',
   recaptchaFailed: 'De spamcontrole is niet gelukt. Probeer het opnieuw.',
   requiredField: '"{{label}}" is verplicht.',
+  invalidEmail: 'Controleer het e-mailadres bij "{{label}}".',
   fileTooLarge: 'Het bestand "{{file}}" is groter dan 5 MB.',
   emptyForm: 'Het formulier is nog leeg.',
   optionalField: 'mag ook leeg blijven',
@@ -46,6 +47,9 @@ export type FormFieldType =
   | 'file'
   /** Not drawn: submitted as-is, so the mail carries context the visitor never typed. */
   | 'hidden';
+
+/** Stricter than the browser, which accepts `naam@bedrijf`; a mail provider does not. */
+export const isEmail = (value: string) => /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@.,;<>]{2,}$/.test(value);
 
 /** One input, as authored in the `form` document. */
 export type FormFieldDefinition = {

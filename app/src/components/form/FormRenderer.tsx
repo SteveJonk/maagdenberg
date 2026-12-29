@@ -1,7 +1,7 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { useRef, useState, type FormEvent, type MouseEvent } from 'react';
+import { useId, useRef, useState, type FormEvent, type MouseEvent } from 'react';
 import { flushSync } from 'react-dom';
 import { buttonClass } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
@@ -33,6 +33,9 @@ type FormRendererProps = {
 
 type Control = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 
+/** Longer than the mail providers get (`lib/mail.ts`), with room for a slow upload. */
+const SEND_TIMEOUT = 45_000;
+
 const submitClass = buttonClass(
   'primary',
   'md',
@@ -41,7 +44,8 @@ const submitClass = buttonClass(
 
 function SuccessPanel({ title, body }: { title?: string; body?: string }) {
   return (
-    <div role='status'>
+    // Takes over the focus from the button that is gone, so it is read out and in view.
+    <div role='status' tabIndex={-1} ref={(el) => el?.focus()} className='outline-none'>
       <span className='mb-5 grid size-14 place-items-center rounded-full bg-brand text-brand-fg'>
         <Icon name='check' size={28} strokeWidth={2.8} />
       </span>
@@ -75,6 +79,10 @@ export function FormRenderer({
   const [error, setError] = useState<string | null>(null);
   const stepRefs = useRef<(HTMLDivElement | null)[]>([]);
   const captchaRef = useRef<CaptchaHandle>(null);
+  /** State only disables the button on the next render; this stops a second click before that. */
+  const sending = useRef(false);
+  // Not the form's own id: the same form can be on a page twice.
+  const idPrefix = useId();
 
   const steps = toSteps(form);
   const total = steps.length;
@@ -110,6 +118,7 @@ export function FormRenderer({
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (sending.current) return;
 
     // Should only ever be the current step, since you cannot walk past an
     // invalid one — but an earlier step is still recoverable: show it first,
@@ -135,11 +144,22 @@ export function FormRenderer({
       if (token) body.set('captchaToken', token);
     }
 
+    sending.current = true;
     setStatus('sending');
     setError(null);
     try {
-      const response = await fetch('/api/submit-form', { method: 'POST', body });
-      const result = (await response.json()) as { success?: boolean; message?: string };
+      // Offline, no answer in time, or an answer that is not ours (a host's
+      // own error page): the visitor gets the same message, not the browser's.
+      const response = await fetch('/api/submit-form', {
+        method: 'POST',
+        body,
+        signal: AbortSignal.timeout(SEND_TIMEOUT),
+      }).catch(() => undefined);
+      const result = ((await response?.json().catch(() => undefined)) ?? {}) as {
+        success?: boolean;
+        message?: string;
+      };
+      if (!response) throw new Error(text.sendFailed);
       // 4xx messages are for the visitor ("Name is required"); 5xx ones name
       // server config and stay in the response and logs for whoever debugs it.
       if (response.status >= 500) {
@@ -160,6 +180,7 @@ export function FormRenderer({
     } catch (submitError) {
       // A token is single-use: clear it so a retry gets a fresh one.
       captchaRef.current?.reset();
+      sending.current = false;
       setStatus('idle');
       setError(
         submitError instanceof Error ? submitError.message : text.sendFailed,
@@ -226,7 +247,7 @@ export function FormRenderer({
                     <FormField
                       key={field.name}
                       field={field}
-                      idPrefix={form.id}
+                      idPrefix={idPrefix}
                       preselect={subject}
                       optionalText={text.optionalField}
                     />
@@ -236,7 +257,7 @@ export function FormRenderer({
                 <FormField
                   key={key}
                   field={row[0]}
-                  idPrefix={form.id}
+                  idPrefix={idPrefix}
                   preselect={subject}
                   optionalText={text.optionalField}
                 />

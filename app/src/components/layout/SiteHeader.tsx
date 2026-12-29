@@ -237,7 +237,8 @@ export function SiteHeader({ name, ...menu }: SiteHeaderProps) {
     <>
       <header
         className={cn(
-          'sticky top-0 z-50 bg-surface/80 backdrop-blur-lg transition-shadow duration-300',
+          // Menu items share one row: let them wrap between words, never inside one.
+          'sticky top-0 z-50 wrap-break-word bg-surface/80 backdrop-blur-lg transition-shadow duration-300',
           stuck && 'shadow-topbar',
         )}
       >

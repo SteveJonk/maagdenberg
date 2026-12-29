@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { verifyCaptcha } from '@/lib/captcha';
-import { fillTokens, resolveFormText } from '@/lib/form-fields';
+import { fillTokens, isEmail, resolveFormText } from '@/lib/form-fields';
 import { renderFormMail } from '@/lib/form-mail';
 import { missingMailMessage, resolveMailSettings, sendMail } from '@/lib/mail';
 import { client } from '@/sanity/client';
@@ -103,6 +103,9 @@ export async function POST(request: Request) {
       if (field.isRequired) return fail(fillTokens(copy.requiredField, { label }), 400);
       continue;
     }
+    if (field.type === 'email' && !isEmail(text)) {
+      return fail(fillTokens(copy.invalidEmail, { label }), 400);
+    }
     if (field.type === 'email' && !submitterEmail) submitterEmail = text;
     answers.push({ label, value: text });
   }
@@ -148,7 +151,9 @@ export async function POST(request: Request) {
     answers,
     branding,
   });
-  const replyTo = submitterEmail || answers.find(({ label }) => /mail/i.test(label))?.value;
+  const replyTo =
+    submitterEmail ||
+    answers.find(({ label, value }) => /mail/i.test(label) && isEmail(value))?.value;
 
   try {
     await sendMail(transport, {

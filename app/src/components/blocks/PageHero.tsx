@@ -17,14 +17,15 @@ export function PageHero({
   secondaryCta,
   visual,
   image,
-  context: { index, page },
+  context: { index, isMain, page },
 }: BlockProps<'pageHero'>) {
-  const Heading = index === 0 ? 'h1' : 'h2';
+  const Heading = isMain ? 'h1' : 'h2';
   const breadcrumb = <Breadcrumb trail={breadcrumbTrail(page)} current={page.title} />;
   // The questions further down the page, as jump links.
   const topics = page.content?.flatMap((block) => (block._type === 'faqTopics' ? block.topics : []));
+  const hasButtons = Boolean(primaryCta || secondaryCta);
   const jumpLinks = topics?.length ? (
-    <ul className='reveal flex flex-wrap gap-2.5 [--d:.12s]'>
+    <ul className={cn('reveal flex flex-wrap gap-2.5 [--d:.12s]', hasButtons && 'mt-6')}>
       {topics.map((topic) => (
         <li key={topic._key}>
           <a
@@ -38,7 +39,7 @@ export function PageHero({
     </ul>
   ) : null;
   const buttons =
-    primaryCta || secondaryCta ? (
+    hasButtons ? (
       <div className='reveal flex flex-wrap gap-3.5 [--d:.18s]'>
         <CtaButton cta={primaryCta} arrow />
         <CtaButton cta={secondaryCta} variant='outline' />
@@ -80,6 +81,7 @@ export function PageHero({
   }
 
   const photo = toImage(image, 1200, 900);
+  const hasVisual = visual === 'drawing' || Boolean(photo);
 
   return (
     <section className='relative overflow-hidden bg-linear-to-b/srgb from-surface-alt to-surface pt-10 pb-20 lg:pt-14 lg:pb-24'>
@@ -91,7 +93,12 @@ export function PageHero({
         width={480}
         className='top-[40px] right-[-90px] z-0 hidden text-accent opacity-30 lg:block'
       />
-      <Wrap className='relative grid items-center gap-12 lg:grid-cols-[1.1fr_.9fr] lg:gap-16'>
+      <Wrap
+        className={cn(
+          'relative grid items-center gap-12 lg:gap-16',
+          hasVisual && 'lg:grid-cols-[1.1fr_.9fr]',
+        )}
+      >
         <div>
           {breadcrumb}
           <Heading className='reveal mb-6 text-h1 text-balance text-heading [--d:.06s]'>
@@ -103,13 +110,15 @@ export function PageHero({
           {buttons}
           {jumpLinks}
         </div>
-        <div className='reveal relative [--d:.12s]'>
-          {visual === 'drawing' ? (
-            <FacadeDrawing />
-          ) : photo ? (
-            <Photo {...photo} preload className='aspect-[4/3] rounded-br-[7rem] shadow-photo' />
-          ) : null}
-        </div>
+        {hasVisual ? (
+          <div className='reveal relative [--d:.12s]'>
+            {photo && visual !== 'drawing' ? (
+              <Photo {...photo} preload className='aspect-[4/3] rounded-br-[7rem] shadow-photo' />
+            ) : (
+              <FacadeDrawing />
+            )}
+          </div>
+        ) : null}
       </Wrap>
     </section>
   );

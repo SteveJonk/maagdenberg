@@ -5,6 +5,7 @@ import { Icon, type IconName } from '@/components/ui/Icon';
 import { Swirl } from '@/components/ui/Swirl';
 import { Wrap } from '@/components/ui/Wrap';
 import { resolveFormText, toFormDefinition } from '@/lib/form-fields';
+import { cn } from '@/lib/cn';
 import { mailtoHref } from '@/lib/site';
 import type { BlockProps } from '@/sanity/types';
 
@@ -49,7 +50,12 @@ export function ContactForm({
       className={afterHero ? 'relative -mt-10 pb-16 lg:pb-20' : 'pb-24 lg:pb-28'}
     >
       <Wrap>
-        <div className='reveal-scale relative isolate grid overflow-hidden rounded-[2.5rem] bg-inverse lg:grid-cols-[1fr_.9fr]'>
+        <div
+          className={cn(
+            'reveal-scale relative isolate grid overflow-hidden rounded-[2.5rem] bg-inverse',
+            definition && 'lg:grid-cols-[1fr_.9fr]',
+          )}
+        >
           <Swirl
             width={320}
             className='bottom-[-70px] left-[-70px] z-0 rotate-[25deg] text-accent opacity-16'
@@ -77,8 +83,8 @@ export function ContactForm({
             </ul>
           </div>
 
-          <div className='relative z-2 m-3 rounded-4xl bg-surface p-8 lg:my-3 lg:mr-3 lg:ml-0 lg:p-10'>
-            {definition ? (
+          {definition ? (
+            <div className='relative z-2 m-3 rounded-4xl bg-surface p-8 lg:my-3 lg:mr-3 lg:ml-0 lg:p-10'>
               <FormRenderer
                 form={definition}
                 text={resolveFormText(settings?.formText)}
@@ -88,8 +94,8 @@ export function ContactForm({
                 // says which page the form was sent from.
                 context={{ path }}
               />
-            ) : null}
-          </div>
+            </div>
+          ) : null}
         </div>
       </Wrap>
     </section>

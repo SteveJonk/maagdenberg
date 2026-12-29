@@ -9,9 +9,13 @@ import { sanityCache } from '@/sanity/fetch';
 import { pageMetadata, seoImageUrl } from '@/sanity/metadata';
 import { PAGE_QUERY } from '@/sanity/queries';
 import { getSiteInformation } from '@/sanity/site-information';
+import { tidyPage } from '@/sanity/tidy';
 
 /** Not `safeFetch`: with the CMS down a page should fail, not look like a 404. */
-const getPage = (slug: string) => client.fetch(PAGE_QUERY, { slug }, sanityCache);
+async function getPage(slug: string) {
+  const page = await client.fetch(PAGE_QUERY, { slug }, sanityCache);
+  return page && tidyPage(page);
+}
 
 export async function cmsPageMetadata(slug: string): Promise<Metadata> {
   return pageMetadata(await getPage(slug), { isHome: slug === HOME_SLUG });

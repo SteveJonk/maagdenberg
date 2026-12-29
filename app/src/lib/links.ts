@@ -68,7 +68,7 @@ export function toLabeledHref(
   link: SanityLabeledLink | undefined | null,
 ): { label: string; href: string } | undefined {
   const href = resolveHref(link);
-  if (!link?.label || !href) return undefined;
+  if (!link?.label?.trim() || !href) return undefined;
   return { label: link.label, href };
 }
 

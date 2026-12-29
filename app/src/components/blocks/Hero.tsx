@@ -4,6 +4,7 @@ import { Icon } from '@/components/ui/Icon';
 import { Photo } from '@/components/ui/Photo';
 import { Swirl } from '@/components/ui/Swirl';
 import { Wrap } from '@/components/ui/Wrap';
+import { cn } from '@/lib/cn';
 import { toImage } from '@/sanity/image';
 import type { BlockProps } from '@/sanity/types';
 
@@ -20,7 +21,7 @@ export function Hero({
   badgeText,
   context,
 }: BlockProps<'hero'>) {
-  const Heading = context.index === 0 ? 'h1' : 'h2';
+  const Heading = context.isMain ? 'h1' : 'h2';
   const photo = toImage(image, 1200, 1080);
 
   return (
@@ -46,13 +47,20 @@ export function Hero({
         className='bottom-[-40px] left-[-150px] rotate-[200deg] text-inverse opacity-7'
       />
 
-      <Wrap className='relative grid items-center gap-14 lg:grid-cols-[1.05fr_1fr] lg:gap-16'>
+      <Wrap
+        className={cn(
+          'relative grid items-center gap-14 lg:gap-16',
+          photo && 'lg:grid-cols-[1.05fr_1fr]',
+        )}
+      >
         <div>
-          <p className='reveal mb-7 inline-flex items-center gap-2.5 rounded-full border border-brand/60 bg-surface px-4 py-2 text-[13px] font-semibold tracking-wide text-brand-deep uppercase'>
-            <span className='size-2 rounded-full bg-brand' /> {eyebrow}
-          </p>
+          {eyebrow ? (
+            <p className='reveal mb-7 inline-flex items-center gap-2.5 rounded-full border border-brand/60 bg-surface px-4 py-2 text-[13px] font-semibold tracking-wide text-brand-deep uppercase'>
+              <span className='size-2 shrink-0 rounded-full bg-brand' /> {eyebrow}
+            </p>
+          ) : null}
           <Heading className='reveal mb-6 text-display text-heading [--d:.08s]'>
-            {title.split('\n').map((line, index) => (
+            {(title ?? '').split('\n').map((line, index) => (
               <Fragment key={index}>
                 {index ? <br /> : null}
                 {line}
@@ -61,7 +69,7 @@ export function Hero({
             {titleHighlight ? (
               <>
                 {' '}
-                <span className='relative inline-block whitespace-nowrap'>
+                <span className='relative inline-block'>
                   <span className='relative z-10'>{titleHighlight}</span>
                   <span
                     aria-hidden='true'
@@ -84,26 +92,22 @@ export function Hero({
           ) : null}
         </div>
 
-        <div className='reveal relative [--d:.15s]'>
-          {photo ? (
-            <Photo
-              {...photo}
-              preload
-              className='aspect-[4/3.6] rounded-br-[7rem] shadow-photo'
-            />
-          ) : null}
-          {badgeTitle ? (
-            <div className='absolute -bottom-7 -left-4 flex animate-float items-center gap-4 rounded-3xl bg-surface px-6 py-5 shadow-float sm:-left-8'>
-              <span className='grid size-12 shrink-0 place-items-center rounded-2xl bg-accent-soft text-accent-strong'>
-                <Icon name='team' size={24} strokeWidth={2.2} />
-              </span>
-              <span className='leading-tight'>
-                <strong className='block text-[19px] font-bold text-heading'>{badgeTitle}</strong>
-                <span className='text-[14px] text-muted'>{badgeText}</span>
-              </span>
-            </div>
-          ) : null}
-        </div>
+        {photo ? (
+          <div className='reveal relative [--d:.15s]'>
+            <Photo {...photo} preload className='aspect-[4/3.6] rounded-br-[7rem] shadow-photo' />
+            {badgeTitle ? (
+              <div className='absolute -bottom-7 -left-4 flex animate-float items-center gap-4 rounded-3xl bg-surface px-6 py-5 shadow-float sm:-left-8'>
+                <span className='grid size-12 shrink-0 place-items-center rounded-2xl bg-accent-soft text-accent-strong'>
+                  <Icon name='team' size={24} strokeWidth={2.2} />
+                </span>
+                <span className='leading-tight'>
+                  <strong className='block text-[19px] font-bold text-heading'>{badgeTitle}</strong>
+                  <span className='text-[14px] text-muted'>{badgeText}</span>
+                </span>
+              </div>
+            ) : null}
+          </div>
+        ) : null}
       </Wrap>
     </section>
   );

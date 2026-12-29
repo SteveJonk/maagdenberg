@@ -252,6 +252,12 @@ export const formGeneralSettingsType = defineType({
           description: '{{label}} is de naam van het veld.',
         }),
         defineField({
+          name: 'invalidEmail',
+          title: 'E-mailadres klopt niet',
+          type: 'string',
+          description: '{{label}} is de naam van het veld.',
+        }),
+        defineField({
           name: 'fileTooLarge',
           title: 'Bestand te groot',
           type: 'string',

@@ -37,6 +37,9 @@ export type MailTransport =
       password?: string;
     };
 
+/** Fail with a message instead of hanging until the host cuts the request off. */
+const PROVIDER_TIMEOUT = 15_000;
+
 /** Sends via Mailjet's HTTP API (v3.1). Throws on a non-2xx response. */
 async function sendViaMailjet(
   { apiKey, apiSecret }: { apiKey: string; apiSecret: string },
@@ -46,6 +49,7 @@ async function sendViaMailjet(
 
   const response = await fetch('https://api.mailjet.com/v3.1/send', {
     method: 'POST',
+    signal: AbortSignal.timeout(PROVIDER_TIMEOUT),
     headers: {
       Authorization: `Basic ${auth}`,
       'Content-Type': 'application/json',
@@ -79,6 +83,7 @@ async function sendViaMailjet(
 async function sendViaResend({ apiKey }: { apiKey: string }, message: MailMessage) {
   const response = await fetch('https://api.resend.com/emails', {
     method: 'POST',
+    signal: AbortSignal.timeout(PROVIDER_TIMEOUT),
     headers: {
       Authorization: `Bearer ${apiKey}`,
       'Content-Type': 'application/json',

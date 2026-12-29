@@ -4,6 +4,7 @@ import { Photo } from '@/components/ui/Photo';
 import { Swirl } from '@/components/ui/Swirl';
 import { Wave } from '@/components/ui/Wave';
 import { Wrap } from '@/components/ui/Wrap';
+import { cn } from '@/lib/cn';
 import { toImage } from '@/sanity/image';
 import type { BlockProps } from '@/sanity/types';
 
@@ -19,13 +20,18 @@ export function Benefits({ eyebrow, title, items, image }: BlockProps<'benefits'
         drift={-0.05}
         className='top-[18%] left-[-120px] z-0 hidden text-accent opacity-22 lg:block'
       />
-      <Wrap className='relative z-2 grid items-center gap-14 lg:grid-cols-[1fr_1.05fr] lg:gap-20'>
-        <div className='reveal'>
-          {photo ? (
+      <Wrap
+        className={cn(
+          'relative z-2 grid items-center gap-14 lg:gap-20',
+          photo && 'lg:grid-cols-[1fr_1.05fr]',
+        )}
+      >
+        {photo ? (
+          <div className='reveal'>
             <Photo {...photo} className='aspect-[4/3.3] rounded-br-[7rem] shadow-photo-soft' />
-          ) : null}
-        </div>
-        <div className='reveal [--d:.1s]'>
+          </div>
+        ) : null}
+        <div className='reveal max-w-3xl [--d:.1s]'>
           <Eyebrow>{eyebrow}</Eyebrow>
           <h2 className='mb-8 text-h2-lg text-heading'>{title}</h2>
           <CheckList

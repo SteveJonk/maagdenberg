@@ -34,7 +34,7 @@ export function Reviews({ eyebrow, title, link, reviews }: BlockProps<'reviews'>
                   {'★'.repeat(review.stars)}
                 </div>
               ) : null}
-              <blockquote className='mb-6 text-[1.18rem] leading-snug font-semibold text-heading'>
+              <blockquote className='-mr-4 mb-6 text-[1.18rem] leading-snug font-semibold text-heading'>
                 {review.quote}
               </blockquote>
               <figcaption className='mt-auto text-[15px] text-muted'>{review.author}</figcaption>

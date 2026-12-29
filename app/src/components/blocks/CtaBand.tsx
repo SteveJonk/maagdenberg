@@ -8,7 +8,7 @@ import type { BlockProps } from '@/sanity/types';
 
 export function CtaBand({ title, body, cta, image, context: { site } }: BlockProps<'ctaBand'>) {
   const photo = toImage(image, 1200);
-  const { x = 0.5, y = 0.5 } = image.hotspot ?? {};
+  const { x = 0.5, y = 0.5 } = image?.hotspot ?? {};
 
   return (
     <section className='pb-24 lg:pb-28'>

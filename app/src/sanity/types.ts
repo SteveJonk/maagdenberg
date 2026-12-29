@@ -8,6 +8,8 @@ export type Service = NonNullable<NonNullable<NAVIGATION_QUERY_RESULT>['services
 /** What a block may need to know about its surroundings. */
 export type BlockContext = {
   index: number;
+  /** This block's title is the page's <h1>. */
+  isMain: boolean;
   page: Page;
   /** The page's own path, `/` for the home page. */
   path: string;

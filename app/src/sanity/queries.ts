@@ -28,8 +28,11 @@ const faq = /* groq */ `{_id, title, answer${richText}}`;
  */
 const captchaProvider = /* groq */ `"captchaProvider": coalesce(captchaProvider, select(recaptchaEnabled => "recaptcha", "none"))`;
 
-/** The services from Navigatie: the one place that decides which and in what order. */
-const services = /* groq */ `services[]->{_id, title, icon, teaser, "slug": page->slug.current}`;
+/**
+ * The services from Navigatie: the one place that decides which and in what
+ * order. One without a page has nowhere to link to and is left out.
+ */
+const services = /* groq */ `services[defined(@->title) && defined(@->page->slug.current)]->{_id, title, icon, teaser, "slug": page->slug.current}`;
 
 /**
  * Everything the renderer needs to draw a form. `fields[]` and `steps[]` hold

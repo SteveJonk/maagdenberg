@@ -22,6 +22,8 @@ export const navigationType = defineType({
       type: 'array',
       of: [defineArrayMember({type: 'cta', title: 'Menu-item'})],
       description: 'Komen naast Diensten te staan.',
+      validation: (rule) =>
+        rule.max(4).warning('Meer dan 4 menu-items passen niet op een kleine laptop.'),
     }),
     defineField({name: 'cta', title: 'Knop', type: 'cta'}),
   ],

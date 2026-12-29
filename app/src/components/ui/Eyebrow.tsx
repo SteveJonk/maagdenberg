@@ -15,6 +15,8 @@ export function Eyebrow({
   accent = false,
   className,
 }: EyebrowProps) {
+  if (!children) return null;
+
   return (
     <p
       className={cn(
@@ -23,7 +25,7 @@ export function Eyebrow({
         className,
       )}
     >
-      <span className="h-[3px] w-7 rounded bg-accent" />
+      <span className="h-[3px] w-7 shrink-0 rounded bg-accent" />
       {children}
     </p>
   );

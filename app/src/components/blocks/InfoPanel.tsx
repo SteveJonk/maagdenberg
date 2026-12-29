@@ -7,9 +7,8 @@ import { toLabeledHref } from '@/lib/links';
 import type { BlockProps } from '@/sanity/types';
 
 /** With checks: text on the left, the list on the right. Without: title left, text right. */
-export function InfoPanel({ title, body, checks, link, context }: BlockProps<'infoPanel'>) {
+export function InfoPanel({ title, body, checks, link }: BlockProps<'infoPanel'>) {
   const cta = toLabeledHref(link);
-  const isLast = context.index === (context.page.content?.length ?? 0) - 1;
   const hasList = Boolean(checks?.length);
 
   const text = (
@@ -29,8 +28,7 @@ export function InfoPanel({ title, body, checks, link, context }: BlockProps<'in
   ) : null;
 
   return (
-    <>
-      <Panel tone='soft'>
+    <Panel tone='soft'>
         {hasList ? (
           <div className='grid items-center gap-8 lg:grid-cols-[.9fr_1.1fr] lg:gap-16'>
             <div>
@@ -50,8 +48,5 @@ export function InfoPanel({ title, body, checks, link, context }: BlockProps<'in
           </div>
         )}
       </Panel>
-      {/* Room for the wave on top of the footer. */}
-      {isLast ? <div className='h-12 lg:h-16' /> : null}
-    </>
   );
 }

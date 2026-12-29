@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "typegen": "npm --prefix ../studio run typegen",
     "check:jsonld": "tsx scripts/check-jsonld.ts",
+    "check:tidy": "tsx scripts/check-tidy.ts",
     "check:form": "tsx scripts/check-form.ts",
     "seed": "tsx --env-file=.env scripts/seed.ts"
   },

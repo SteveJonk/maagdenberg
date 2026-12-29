@@ -82,11 +82,13 @@ export default async function RootLayout({
           phone={site.phone}
           email={site.email}
           menuLabel={site.interfaceText.menuLabel}
-          services={(navigation?.services ?? []).map(({ title, icon, slug }) => ({
-            href: pathForSlug(slug),
-            label: title,
-            icon,
-          }))}
+          services={(navigation?.services ?? [])
+            .filter(({ title }) => title.trim())
+            .map(({ title, icon, slug }) => ({
+              href: pathForSlug(slug),
+              label: title,
+              icon,
+            }))}
           links={toLabeledHrefs(navigation?.links)}
           cta={toLabeledHref(navigation?.cta)}
         />

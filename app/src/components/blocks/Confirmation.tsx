@@ -5,7 +5,7 @@ import { Wrap } from '@/components/ui/Wrap';
 import type { BlockProps } from '@/sanity/types';
 
 export function Confirmation({ title, body, cta, context }: BlockProps<'confirmation'>) {
-  const Heading = context.index === 0 ? 'h1' : 'h2';
+  const Heading = context.isMain ? 'h1' : 'h2';
 
   return (
     <section className='relative overflow-hidden bg-linear-to-b/srgb from-surface-alt to-surface pt-16 pb-14 lg:pt-24 lg:pb-16'>

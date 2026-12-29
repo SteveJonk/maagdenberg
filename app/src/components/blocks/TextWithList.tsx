@@ -12,7 +12,7 @@ export function TextWithList({ title, body, listType, listTitle, items }: BlockP
       title={title}
       alignTop={panel}
       aside={
-        panel ? (
+        !items.length ? null : panel ? (
           <div className='rounded-4xl bg-surface-alt p-8 lg:p-10'>
             <h2 className='mb-6 text-[1.5rem] font-extrabold tracking-[-.02em] text-heading'>
               {listTitle}

@@ -200,6 +200,21 @@
   body {
     @apply overflow-x-hidden bg-surface font-sans leading-relaxed text-fg antialiased;
     font-size: 17px;
+    /* A word or web address longer than its column breaks instead of running out of it. */
+    overflow-wrap: anywhere;
+  }
+
+  /* Very long words get a hyphen; browsers that cannot be told "only very long" skip this. */
+  @supports (hyphenate-limit-chars: 22 6 6) {
+    body {
+      hyphens: auto;
+      hyphenate-limit-chars: 22 6 6;
+    }
+  }
+
+  /* A field left empty in the studio leaves no gap. */
+  :is(h1, h2, h3, p, ul, ol, dl, dt, dd, blockquote, figcaption):empty {
+    display: none;
   }
 
   h1,
