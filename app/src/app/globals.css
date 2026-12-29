@@ -270,7 +270,8 @@
   /* The clip sits on the <img>, never on the observed box, or the
      IntersectionObserver would measure a zero-area element and never fire. */
   .reveal-img > img {
-    clip-path: inset(0 0 100% 0);
+    /* Not 100%: a photo that is hidden completely only starts loading once it is revealed. */
+    clip-path: inset(0 0 99.9% 0);
     transform: scale(1.07);
     transition:
       clip-path 1.05s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s),
