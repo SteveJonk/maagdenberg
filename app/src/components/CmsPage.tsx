@@ -6,7 +6,7 @@ import { pageFaqs, pageJsonLd } from '@/lib/json-ld';
 import { breadcrumbTrail, HOME_SLUG, pathForSlug } from '@/lib/links';
 import { client } from '@/sanity/client';
 import { sanityCache } from '@/sanity/fetch';
-import { pageMetadata, seoImageUrl } from '@/sanity/metadata';
+import { pageImage, pageMetadata } from '@/sanity/metadata';
 import { PAGE_QUERY } from '@/sanity/queries';
 import { getSiteInformation } from '@/sanity/site-information';
 import { tidyPage } from '@/sanity/tidy';
@@ -18,7 +18,10 @@ async function getPage(slug: string) {
 }
 
 export async function cmsPageMetadata(slug: string): Promise<Metadata> {
-  return pageMetadata(await getPage(slug), { isHome: slug === HOME_SLUG });
+  return pageMetadata(await getPage(slug), {
+    isHome: slug === HOME_SLUG,
+    path: pathForSlug(slug),
+  });
 }
 
 /** One `page` document: its structured data and its blocks. */
@@ -36,7 +39,8 @@ export async function CmsPage({ slug }: { slug: string }) {
           path,
           title: page.seo?.title || (isHome ? site.name : page.title),
           description: page.seo?.description,
-          imageUrl: seoImageUrl(page.seo),
+          imageUrl: pageImage(page)?.url,
+          dateModified: page._updatedAt,
           faqs: pageFaqs(page.content),
           language: site.language,
           // The same levels as the visible breadcrumb in the pageHero block.

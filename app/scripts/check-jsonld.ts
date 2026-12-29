@@ -20,6 +20,7 @@ import {
   breadcrumbJsonLd,
   faqQuestions,
   jsonLdGraph,
+  openingHours,
   organizationJsonLd,
   pageFaqs,
   pageJsonLd,
@@ -138,7 +139,9 @@ assert.equal(websiteJsonLd(defaults).inLanguage, SITE_DEFAULTS.language);
 assert.equal(websiteJsonLd(merged).inLanguage, 'de', 'the language follows the CMS');
 
 const site = siteJsonLd(defaults);
-assert.equal(node(site, 'Organization')['@id'], ORGANIZATION_ID);
+assert.equal(node(site, 'AccountingService')['@id'], ORGANIZATION_ID);
+assert.equal(openingHours(SITE_DEFAULTS.openingHours), 'Mo-Fr 08:00-16:30');
+assert.equal(openingHours('Ma t/m vr op afspraak'), undefined, 'unknown hours are left out');
 assert.equal(node(site, 'WebSite')['@id'], WEBSITE_ID);
 
 // 3. A page with questions is also an FAQPage, with exactly those questions.

@@ -196,7 +196,8 @@ nothing about your project ends up in the generated files.
 Every `page` document has an `seo` object: meta title, description, OG image
 and a `noindex` toggle. `app/src/sanity/metadata.ts` maps it onto Next's
 `Metadata`, and anything left empty falls back to the site defaults in
-`layout.tsx`.
+`layout.tsx`. Without an OG image the first photo on the page is used. Every page
+also gets its own address as canonical URL.
 
 One trap worth knowing, because it is easy to reintroduce: **Next merges
 metadata by key presence, not by value.** Returning `{ title: undefined }`
@@ -219,7 +220,7 @@ separate blocks repeating the same facts:
 - `#organization` and `#website` are on every page — the layout renders them
   from the **Bedrijfsgegevens** singleton, including its social links
   (`sameAs`), with `src/lib/site.ts` as the fallback behind every field
-- each page adds a `WebPage` with its title, description and OG image
+- each page adds a `WebPage` with its title, description, OG image and last change
 - a page with an `faqs` or `faqTopics` block is *also* an `FAQPage`, on the same node — two
   nodes for one URL would claim two pages that do not exist
 - the levels above a page (its parent, or Diensten for a service) become a
@@ -236,16 +237,16 @@ Two rules are load-bearing and easy to undo by accident:
   a second reference is exactly what Google reports as duplicate rich results.
 
 ```bash
-npm run check:jsonld npm run check:form    # asserts both rules, plus the shapes above
+npm run check:jsonld    # asserts both rules, plus the shapes above
 ```
 
 That script is pure — no Sanity, no React, no `.env` — so it runs on a fresh
 clone in about a second and fails loudly when a shape changes. Structured data is invisible in the browser;
 without something like this you find out weeks later, from Search Console.
 
-To make the company something more specific than a generic `Organization`
-(`LocalBusiness`, `Restaurant`, `RealEstateAgent`, …), change the one `@type` in
-`organizationJsonLd` — the sub-types add opening hours, price range and the rest.
+The company is an `AccountingService`, schema.org's type for a bookkeeping office.
+Its opening hours are read from **Bedrijfsgegevens** when they are written like
+`Ma t/m vr, 08.00 tot 16.30`; any other wording is left out of the structured data.
 
 ### Sitemap and robots.txt
 

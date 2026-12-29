@@ -141,6 +141,7 @@ const ctaBandBlock = /* groq */ `_type == "ctaBand" => {title, body, cta${cta}, 
 export const PAGE_QUERY = defineQuery(`
   *[_type == "page" && slug.current == $slug][0]{
     _id,
+    _updatedAt,
     title,
     seo,
     parent->{title, "slug": slug.current},

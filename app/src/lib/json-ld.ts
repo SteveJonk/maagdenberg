@@ -113,17 +113,41 @@ export function postalAddress(
   });
 }
 
+const DAYS: Record<string, string> = {
+  ma: 'Mo',
+  di: 'Tu',
+  wo: 'We',
+  do: 'Th',
+  vr: 'Fr',
+  za: 'Sa',
+  zo: 'Su',
+};
+
 /**
- * The company behind the site. `Organization` is the safe generic type; swap it
- * for a more specific one (`LocalBusiness`, `Restaurant`, `RealEstateAgent`) if
- * the site is one — the sub-types carry opening hours, price range and the rest.
+ * `Ma t/m vr, 08.00 tot 16.30` -> `Mo-Fr 08:00-16:30`. Anything written another
+ * way is left out, which is better than telling search engines the wrong hours.
+ */
+export function openingHours(text: string): string | undefined {
+  const match =
+    /^(ma|di|wo|do|vr|za|zo) t\/m (ma|di|wo|do|vr|za|zo),? (\d{2})[.:](\d{2}) tot (\d{2})[.:](\d{2})$/i.exec(
+      text.trim(),
+    );
+  if (!match) return undefined;
+  const [, from, to, h1, m1, h2, m2] = match;
+  return `${DAYS[from.toLowerCase()]}-${DAYS[to.toLowerCase()]} ${h1}:${m1}-${h2}:${m2}`;
+}
+
+/**
+ * The company behind the site. `AccountingService` is schema.org's type for a
+ * bookkeeping office: a local business, and so an organisation, with an address
+ * and opening hours.
  *
  * Everything comes from the resolved `siteInformation`, so the CMS is what
  * search engines read; `site.ts` only supplies the defaults behind it.
  */
 export function organizationJsonLd(site: SiteInformation): JsonLdNode {
   return {
-    '@type': 'Organization',
+    '@type': 'AccountingService',
     '@id': ORGANIZATION_ID,
     name: site.name,
     url: SITE_URL,
@@ -131,7 +155,9 @@ export function organizationJsonLd(site: SiteInformation): JsonLdNode {
     telephone: site.phone,
     email: site.email,
     address: postalAddress(site.address, site.addressCountry),
-    logo: site.logoUrl ? { '@type': 'ImageObject', url: site.logoUrl } : undefined,
+    openingHours: openingHours(site.openingHours),
+    // The logo from the header, unless the CMS has a separate one for search engines.
+    logo: { '@type': 'ImageObject', url: site.logoUrl ?? absoluteUrl('/images/logo.png') },
     sameAs: site.socialLinks,
   };
 }
@@ -219,6 +245,8 @@ export type PageInput = {
   title?: string | null;
   description?: string | null;
   imageUrl?: string | null;
+  /** ISO date of the last change. */
+  dateModified?: string | null;
   faqs?: readonly FaqInput[] | null;
   trail?: Crumb[];
   /** BCP 47 tag from `siteInformation`; defaults to the one in `site.ts`. */
@@ -246,6 +274,7 @@ export function webPageJsonLd(input: PageInput): JsonLdNode {
     url,
     name: input.title,
     description: input.description,
+    dateModified: input.dateModified,
     inLanguage: input.language ?? SITE_DEFAULTS.language,
     isPartOf: WEBSITE_REF,
     // Deliberately NO `about` pointing at the organisation. The company already
