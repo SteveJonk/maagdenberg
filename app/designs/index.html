@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Van den Maagdenberg Administratie en Advies</title>
+<meta name="description" content="Administratie, belastingadvies en financieel advies voor ondernemers in Roosendaal en omgeving. Jij onderneemt, wij regelen de rest.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="assets/tailwind-config.js"></script>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="font-sans text-[17px] leading-relaxed text-navy-ink bg-white">
+
+<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:top-3 focus:left-3 focus:bg-white focus:text-navy focus:px-5 focus:py-3 focus:rounded-full focus:shadow-lg focus:font-semibold">Naar de inhoud</a>
+
+<!-- HEADER -->
+<header id="siteHeader" class="sticky top-0 z-50 bg-white/80 backdrop-blur-lg transition-shadow duration-300">
+  <div class="max-w-page mx-auto px-6 flex items-center justify-between gap-6 py-4">
+    <a href="#top" class="shrink-0" aria-label="Van den Maagdenberg Advies en Administratie, naar boven">
+      <img src="assets/logo.png" alt="van den Maagdenberg Advies en Administratie" class="h-14 lg:h-16 w-auto transition-all duration-300">
+    </a>
+
+    <nav class="hidden lg:flex items-center gap-1 text-[15px] font-medium" aria-label="Hoofdmenu">
+      <div class="dd relative">
+        <button type="button" class="px-4 py-2.5 rounded-full hover:bg-mist transition-colors inline-flex items-center gap-1.5" aria-expanded="false" aria-controls="dienstenMenu">Diensten <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div id="dienstenMenu" class="dd-menu absolute left-1/2 -ml-[290px] top-full pt-4 w-[580px]">
+          <ul class="grid grid-cols-2 gap-1.5 bg-white rounded-[1.75rem] p-3 shadow-[0_26px_60px_rgba(17,35,112,.22)] ring-1 ring-navy/5">
+            <li><a href="administratie.html" class="flex items-center gap-3.5 rounded-2xl px-3.5 py-3 font-semibold text-navy hover:bg-mist transition-colors aria-[current=page]:bg-mist aria-[current=page]:text-blue"><span class="w-10 h-10 rounded-xl bg-navy grid place-items-center shrink-0 [&_svg]:w-5 [&_svg]:h-5"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#79B8F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2h-2M9 3h6v3H9z"/><path d="M8 11h8M8 15h5"/></svg></span>Administratie</a></li>
+            <li><a href="belastingadvies.html" class="flex items-center gap-3.5 rounded-2xl px-3.5 py-3 font-semibold text-navy hover:bg-mist transition-colors aria-[current=page]:bg-mist aria-[current=page]:text-blue"><span class="w-10 h-10 rounded-xl bg-navy grid place-items-center shrink-0 [&_svg]:w-5 [&_svg]:h-5"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#79B8F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 3 7-8"/><path d="M15 7h5v5"/></svg></span>Belastingadvies</a></li>
+            <li><a href="financiering.html" class="flex items-center gap-3.5 rounded-2xl px-3.5 py-3 font-semibold text-navy hover:bg-mist transition-colors aria-[current=page]:bg-mist aria-[current=page]:text-blue"><span class="w-10 h-10 rounded-xl bg-navy grid place-items-center shrink-0 [&_svg]:w-5 [&_svg]:h-5"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#79B8F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5a2.8 2.8 0 00-2.5-1.3c-1.5 0-2.4.8-2.4 1.8 0 2.4 5 1.3 5 3.8 0 1.1-1 1.9-2.6 1.9a2.9 2.9 0 01-2.6-1.4M12 6.6v1.6m0 7.6v1.6"/></svg></span>Financiering</a></li>
+            <li><a href="startersbegeleiding.html" class="flex items-center gap-3.5 rounded-2xl px-3.5 py-3 font-semibold text-navy hover:bg-mist transition-colors aria-[current=page]:bg-mist aria-[current=page]:text-blue"><span class="w-10 h-10 rounded-xl bg-navy grid place-items-center shrink-0 [&_svg]:w-5 [&_svg]:h-5"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#79B8F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span>Startersbegeleiding</a></li>
+            <li><a href="vastgoed-investeringen.html" class="flex items-center gap-3.5 rounded-2xl px-3.5 py-3 font-semibold text-navy hover:bg-mist transition-colors aria-[current=page]:bg-mist aria-[current=page]:text-blue"><span class="w-10 h-10 rounded-xl bg-navy grid place-items-center shrink-0 [&_svg]:w-5 [&_svg]:h-5"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#79B8F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 4l9 6.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg></span>Vastgoedinvesteringen</a></li>
+            <li><a href="financiele-dienstverlening.html" class="flex items-center gap-3.5 rounded-2xl px-3.5 py-3 font-semibold text-navy hover:bg-mist transition-colors aria-[current=page]:bg-mist aria-[current=page]:text-blue"><span class="w-10 h-10 rounded-xl bg-navy grid place-items-center shrink-0 [&_svg]:w-5 [&_svg]:h-5"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#79B8F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V7z"/><path d="M9 12l2.2 2.2L15 10"/></svg></span>Financiële dienstverlening</a></li>
+          </ul>
+        </div>
+      </div>
+      <a href="over-ons.html" class="px-4 py-2.5 rounded-full hover:bg-mist transition-colors aria-[current=page]:bg-mist aria-[current=page]:text-blue">Over ons</a>
+      <a href="vragen.html" class="px-4 py-2.5 rounded-full hover:bg-mist transition-colors aria-[current=page]:bg-mist aria-[current=page]:text-blue">Vragen</a>
+      <a href="contact.html" class="ml-3 inline-flex items-center gap-2 bg-lime text-navy-ink font-semibold px-6 py-3 rounded-full hover:bg-lime-dark transition-all hover:-translate-y-0.5 shadow-[0_8px_20px_rgba(185,220,30,.4)]">
+        Plan een kennismaking
+      </a>
+    </nav>
+
+    <button id="burger" class="lg:hidden w-12 h-12 rounded-2xl border-2 border-mist grid place-items-center" aria-expanded="false" aria-controls="mobileNav" aria-label="Menu openen">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#112370" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+  <div id="navScrim" class="nav-scrim fixed inset-0 z-[60] bg-navy-ink/55 backdrop-blur-sm lg:hidden" hidden></div>
+  <nav id="mobileNav" class="nav-panel fixed top-0 right-0 z-[70] h-[100dvh] w-[86%] max-w-[380px] bg-white shadow-[-20px_0_60px_rgba(17,35,112,.25)] px-7 pt-6 pb-8 flex flex-col lg:hidden" aria-label="Mobiel menu" hidden>
+    <div class="flex items-center justify-between mb-8">
+      <span class="font-semibold text-[13px] tracking-[.14em] uppercase text-sky-dark">Menu</span>
+      <button id="navClose" class="w-12 h-12 rounded-2xl bg-mist grid place-items-center" aria-label="Menu sluiten">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#112370" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <details class="nav-item border-b border-mist">
+      <summary class="flex items-center justify-between cursor-pointer list-none py-4 text-[1.35rem] font-bold text-navy">Diensten <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <ul class="pb-4 -mt-1">
+        <li><a href="administratie.html" class="block py-2.5 text-[1.08rem] font-medium text-slate2 aria-[current=page]:text-blue aria-[current=page]:font-semibold">Administratie</a></li>
+        <li><a href="belastingadvies.html" class="block py-2.5 text-[1.08rem] font-medium text-slate2 aria-[current=page]:text-blue aria-[current=page]:font-semibold">Belastingadvies</a></li>
+        <li><a href="financiering.html" class="block py-2.5 text-[1.08rem] font-medium text-slate2 aria-[current=page]:text-blue aria-[current=page]:font-semibold">Financiering</a></li>
+        <li><a href="startersbegeleiding.html" class="block py-2.5 text-[1.08rem] font-medium text-slate2 aria-[current=page]:text-blue aria-[current=page]:font-semibold">Startersbegeleiding</a></li>
+        <li><a href="vastgoed-investeringen.html" class="block py-2.5 text-[1.08rem] font-medium text-slate2 aria-[current=page]:text-blue aria-[current=page]:font-semibold">Vastgoedinvesteringen</a></li>
+        <li><a href="financiele-dienstverlening.html" class="block py-2.5 text-[1.08rem] font-medium text-slate2 aria-[current=page]:text-blue aria-[current=page]:font-semibold">Financiële dienstverlening</a></li>
+      </ul>
+    </details>
+    <a href="over-ons.html" class="nav-item block py-4 text-[1.35rem] font-bold text-navy border-b border-mist aria-[current=page]:text-blue">Over ons</a>
+    <a href="vragen.html" class="nav-item block py-4 text-[1.35rem] font-bold text-navy border-b border-mist aria-[current=page]:text-blue">Vragen</a>
+    <a href="contact.html" class="nav-item mt-8 inline-flex items-center justify-center gap-2.5 bg-lime text-navy-ink font-semibold text-[17px] px-7 py-4 rounded-full shadow-[0_12px_26px_rgba(185,220,30,.42)]">Plan een kennismaking</a>
+    <div class="nav-item mt-auto pt-8 text-[15px] text-slate2">
+      <a href="tel:0165558002" class="block font-semibold text-navy text-[1.05rem]">0165 55 80 02</a>
+      <a href="mailto:info@nvdma.nl" class="block">info@nvdma.nl</a>
+    </div>
+  </nav>
+
+
+<main id="main">
+
+<!-- HERO -->
+<section id="top" class="relative overflow-hidden bg-gradient-to-b from-mist to-white pt-14 pb-32 lg:pt-20 lg:pb-44">
+  <div aria-hidden="true" class="pointer-events-none absolute -top-40 -right-32 w-[520px] h-[520px] rounded-full bg-sky/20 blur-3xl"></div>
+  <div aria-hidden="true" class="pointer-events-none absolute -bottom-52 -left-40 w-[480px] h-[480px] rounded-full bg-blue/15 blur-3xl"></div>
+  <svg data-drift="0.07" class="drift pointer-events-none absolute right-[-90px] top-[60px] hidden lg:block" width="520" viewBox="0 0 460 330" fill="none" aria-hidden="true" style="opacity:.3"><path d="M14 196C58 56 214 6 336 52c96 36 128 150 62 214-54 52-142 40-178-12" stroke="#79B8F2" stroke-width="17" stroke-linecap="round"/><path d="M96 262c44 46 136 54 190 4" stroke="#79B8F2" stroke-width="11" stroke-linecap="round" opacity=".55"/></svg>
+  <svg class="pointer-events-none absolute left-[-150px] bottom-[-40px] rotate-[200deg]" width="340" viewBox="0 0 460 330" fill="none" aria-hidden="true" style="opacity:.07"><path d="M14 196C58 56 214 6 336 52c96 36 128 150 62 214-54 52-142 40-178-12" stroke="#112370" stroke-width="17" stroke-linecap="round"/><path d="M96 262c44 46 136 54 190 4" stroke="#112370" stroke-width="11" stroke-linecap="round" opacity=".55"/></svg>
+
+  <div class="relative max-w-page mx-auto px-6 grid lg:grid-cols-[1.05fr_1fr] gap-14 lg:gap-16 items-center">
+    <div>
+      <p class="reveal inline-flex items-center gap-2.5 bg-white border border-lime/60 text-lime-deep font-semibold text-[13px] tracking-wide uppercase px-4 py-2 rounded-full mb-7">
+        <span class="w-2 h-2 rounded-full bg-lime"></span> Al jaren het vertrouwde kantoor van Roosendaal
+      </p>
+      <h1 class="reveal text-[clamp(2.4rem,6vw,4.1rem)] font-extrabold leading-[1.05] tracking-[-.03em] text-navy mb-6" style="--d:.08s">
+        Jij onderneemt.<br>Wij regelen <span class="relative inline-block whitespace-nowrap"><span class="relative z-10">de rest.</span><span aria-hidden="true" class="absolute left-0 right-1.5 bottom-1.5 h-3.5 bg-lime/55 rounded z-0"></span></span>
+      </h1>
+      <p class="reveal text-[1.18rem] text-slate2 max-w-[33rem] mb-9" style="--d:.16s">
+        Administratie, belastingadvies en financieel advies voor ondernemers in Roosendaal en omgeving. Geen papierwinkel, geen dure software, wel een vast gezicht dat je zaken kent.
+      </p>
+      <div class="reveal flex flex-wrap gap-3.5 items-center" style="--d:.24s">
+        <a href="#contact" class="inline-flex items-center gap-2.5 bg-lime text-navy-ink font-semibold text-[17px] px-8 py-4 rounded-full hover:bg-lime-dark hover:-translate-y-0.5 transition-all shadow-[0_12px_28px_rgba(185,220,30,.42)]">
+          Plan een kennismaking
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#diensten" class="inline-flex items-center bg-white border-2 border-navy/15 text-navy font-semibold text-[17px] px-8 py-4 rounded-full hover:border-navy hover:-translate-y-0.5 transition-all">
+          Bekijk wat we doen
+        </a>
+      </div>
+      <p class="reveal mt-7 flex items-center gap-2.5 text-[15px] text-slate2" style="--d:.3s">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1766B5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0"><path d="M4 12.5l5 5L20 6.5"/></svg>
+        Een kennismaking is vrijblijvend en kost je een half uur.
+      </p>
+    </div>
+
+    <div class="reveal relative" style="--d:.15s">
+      <div class="imgfallback reveal-img rounded-[2rem] rounded-br-[7rem] overflow-hidden shadow-[0_30px_60px_rgba(17,35,112,.22)] aspect-[4/3.6]">
+        <img src="assets/home-gesprek.jpg"
+             alt="Twee mensen bespreken samen de stukken aan een bureau met een laptop"
+             class="w-full h-full object-cover" width="1200" height="800">
+      </div>
+      <div class="float-y absolute -bottom-7 -left-4 sm:-left-8 bg-white rounded-3xl shadow-[0_18px_40px_rgba(17,35,112,.18)] px-6 py-5 flex items-center gap-4">
+        <span class="w-12 h-12 rounded-2xl bg-sky-soft grid place-items-center shrink-0">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1766B5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 20h5v-2a3 3 0 00-4-2.8M9 20H2v-2a3 3 0 014-2.8m3-2.2a3.5 3.5 0 100-7 3.5 3.5 0 000 7zm7 0a3 3 0 100-6M12 20a3.5 3.5 0 017 0"/></svg>
+        </span>
+        <span class="leading-tight">
+          <strong class="block font-bold text-[19px] text-navy">Een team van 7</strong>
+          <span class="text-[14px] text-slate2">Korte lijnen, vaste contactpersoon</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KERNGEGEVENS -->
+<section aria-label="Kerngegevens" class="relative z-[3] -mt-14 lg:-mt-20">
+  <div class="max-w-page mx-auto px-6">
+    <div class="reveal-scale relative isolate overflow-hidden bg-navy text-white rounded-[2rem] lg:rounded-[2.5rem] shadow-[0_26px_60px_rgba(17,35,112,.3)] grid grid-cols-2 lg:grid-cols-4">
+      <svg class="pointer-events-none absolute right-[-40px] -top-16 z-0 hidden sm:block" width="280" viewBox="0 0 460 330" fill="none" aria-hidden="true" style="opacity:.13"><path d="M14 196C58 56 214 6 336 52c96 36 128 150 62 214-54 52-142 40-178-12" stroke="#79B8F2" stroke-width="17" stroke-linecap="round"/><path d="M96 262c44 46 136 54 190 4" stroke="#79B8F2" stroke-width="11" stroke-linecap="round" opacity=".55"/></svg>
+      <div class="contents relative z-[2]">
+        <div class="px-7 py-7 lg:px-8 lg:py-9 lg:border-r border-white/15"><p class="font-extrabold text-[1.45rem] lg:text-[1.6rem] leading-none mb-2">Roosendaal</p><p class="text-[14.5px] text-white/70">Gewoon bij je om de hoek</p></div>
+        <div class="px-7 py-7 lg:px-8 lg:py-9 lg:border-r border-white/15"><p class="font-extrabold text-[1.45rem] lg:text-[1.6rem] leading-none mb-2">7 mensen</p><p class="text-[14.5px] text-white/70">Je kent ze bij naam</p></div>
+        <div class="px-7 py-7 lg:px-8 lg:py-9 lg:border-r border-white/15"><p class="font-extrabold text-[1.45rem] lg:text-[1.6rem] leading-none mb-2">Binnen 1 dag</p><p class="text-[14.5px] text-white/70">Reactie op je vraag</p></div>
+        <div class="px-7 py-7 lg:px-8 lg:py-9"><p class="font-extrabold text-[1.45rem] lg:text-[1.6rem] leading-none mb-2">Vaste prijs</p><p class="text-[14.5px] text-white/70">Vooraf duidelijk, geen verrassingen</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIENSTEN -->
+<section id="diensten" class="pt-28 pb-24 lg:pt-32 lg:pb-28">
+  <div class="max-w-page mx-auto px-6">
+    <div class="reveal max-w-2xl mb-14">
+      <p class="flex items-center gap-3 text-sky-dark font-semibold text-[13px] tracking-[.12em] uppercase mb-4"><span class="w-7 h-[3px] rounded bg-sky"></span>Wat we doen</p>
+      <h2 class="text-[clamp(2rem,4vw,2.9rem)] font-extrabold leading-tight tracking-[-.02em] text-navy mb-5">Van de boekhouding tot de grote beslissingen</h2>
+      <p class="text-[1.1rem] text-slate2">Je kunt bij ons terecht voor de maandelijkse routine, maar net zo goed voor het moment dat er echt iets op het spel staat.</p>
+    </div>
+
+    <div class="stagger grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- 1 -->
+      <article class="group bg-mist rounded-[1.75rem] p-8 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_22px_45px_rgba(17,35,112,.13)]">
+        <span class="w-14 h-14 rounded-2xl bg-navy grid place-items-center mb-6 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#79B8F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2h-2M9 3h6v3H9z"/><path d="M8 11h8M8 15h5"/></svg>
+        </span>
+        <h3 class="font-bold text-[1.32rem] text-navy mb-2.5">Administratie</h3>
+        <p class="text-slate2 mb-5">Wij houden je administratie bij en up-to-date, zodat jij je uren in je bedrijf steekt in plaats van in je ordners.</p>
+        <a href="administratie.html" aria-label="Lees meer over administratie" class="inline-flex items-center gap-2 font-semibold text-blue hover:gap-3 transition-all">Lees meer <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+      <!-- 2 -->
+      <article class="group bg-mist rounded-[1.75rem] p-8 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_22px_45px_rgba(17,35,112,.13)]" style="--d:.06s">
+        <span class="w-14 h-14 rounded-2xl bg-navy grid place-items-center mb-6 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#79B8F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 3 7-8"/><path d="M15 7h5v5"/></svg>
+        </span>
+        <h3 class="font-bold text-[1.32rem] text-navy mb-2.5">Belastingadvies</h3>
+        <p class="text-slate2 mb-5">We kijken verder dan de aangifte. Welke mogelijkheden biedt de wet jou, en welke laat je nu liggen?</p>
+        <a href="belastingadvies.html" aria-label="Lees meer over belastingadvies" class="inline-flex items-center gap-2 font-semibold text-blue hover:gap-3 transition-all">Lees meer <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+      <!-- 3 -->
+      <article class="group bg-mist rounded-[1.75rem] p-8 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_22px_45px_rgba(17,35,112,.13)]" style="--d:.12s">
+        <span class="w-14 h-14 rounded-2xl bg-navy grid place-items-center mb-6 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#79B8F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5a2.8 2.8 0 00-2.5-1.3c-1.5 0-2.4.8-2.4 1.8 0 2.4 5 1.3 5 3.8 0 1.1-1 1.9-2.6 1.9a2.9 2.9 0 01-2.6-1.4M12 6.6v1.6m0 7.6v1.6"/></svg>
+        </span>
+        <h3 class="font-bold text-[1.32rem] text-navy mb-2.5">Financiering</h3>
+        <p class="text-slate2 mb-5">Overnames, waarderingen en financieringsaanvragen. We hebben het vaker gedaan en weten waar banken op letten.</p>
+        <a href="financiering.html" aria-label="Lees meer over financiering" class="inline-flex items-center gap-2 font-semibold text-blue hover:gap-3 transition-all">Lees meer <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+      <!-- 4 -->
+      <article class="group bg-mist rounded-[1.75rem] p-8 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_22px_45px_rgba(17,35,112,.13)]" style="--d:.06s">
+        <span class="w-14 h-14 rounded-2xl bg-navy grid place-items-center mb-6 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#79B8F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>
+        </span>
+        <h3 class="font-bold text-[1.32rem] text-navy mb-2.5">Startersbegeleiding</h3>
+        <p class="text-slate2 mb-5">Net begonnen? We zetten samen je administratie op en zorgen dat je vanaf dag één aan de eisen voldoet.</p>
+        <a href="startersbegeleiding.html" aria-label="Lees meer over startersbegeleiding" class="inline-flex items-center gap-2 font-semibold text-blue hover:gap-3 transition-all">Lees meer <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+      <!-- 5 -->
+      <article class="group bg-mist rounded-[1.75rem] p-8 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_22px_45px_rgba(17,35,112,.13)]" style="--d:.12s">
+        <span class="w-14 h-14 rounded-2xl bg-navy grid place-items-center mb-6 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#79B8F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 4l9 6.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg>
+        </span>
+        <h3 class="font-bold text-[1.32rem] text-navy mb-2.5">Vastgoedinvesteringen</h3>
+        <p class="text-slate2 mb-5">Fiscaal advies dat specifiek op vastgoed is toegesneden, van de eerste aankoop tot een groeiende portefeuille.</p>
+        <a href="vastgoed-investeringen.html" aria-label="Lees meer over vastgoedinvesteringen" class="inline-flex items-center gap-2 font-semibold text-blue hover:gap-3 transition-all">Lees meer <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+      <!-- 6 -->
+      <article class="group bg-mist rounded-[1.75rem] p-8 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_22px_45px_rgba(17,35,112,.13)]" style="--d:.18s">
+        <span class="w-14 h-14 rounded-2xl bg-navy grid place-items-center mb-6 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#79B8F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V7z"/><path d="M9 12l2.2 2.2L15 10"/></svg>
+        </span>
+        <h3 class="font-bold text-[1.32rem] text-navy mb-2.5">Financiële dienstverlening</h3>
+        <p class="text-slate2 mb-5">Overzicht kwijt, of twijfel je of alles goed geregeld is? We brengen het in kaart en vertellen je eerlijk waar je staat.</p>
+        <a href="financiele-dienstverlening.html" aria-label="Lees meer over financiële dienstverlening" class="inline-flex items-center gap-2 font-semibold text-blue hover:gap-3 transition-all">Lees meer <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- VOOR WIE -->
+<section id="voor-wie" class="pb-24 lg:pb-28">
+  <div class="max-w-page mx-auto px-6">
+    <div class="reveal-scale relative isolate overflow-hidden bg-sky-soft rounded-[2rem] lg:rounded-[2.5rem] p-10 lg:p-14">
+      <svg class="pointer-events-none absolute right-[-70px] bottom-[-80px] z-0 rotate-[200deg] hidden sm:block" width="340" viewBox="0 0 460 330" fill="none" aria-hidden="true" style="opacity:.07"><path d="M14 196C58 56 214 6 336 52c96 36 128 150 62 214-54 52-142 40-178-12" stroke="#112370" stroke-width="17" stroke-linecap="round"/><path d="M96 262c44 46 136 54 190 4" stroke="#112370" stroke-width="11" stroke-linecap="round" opacity=".55"/></svg>
+      <div class="relative z-[2] grid lg:grid-cols-[.85fr_1.15fr] gap-10 lg:gap-14 items-center">
+        <div>
+          <p class="flex items-center gap-3 text-sky-dark font-semibold text-[13px] tracking-[.12em] uppercase mb-4"><span class="w-7 h-[3px] rounded bg-sky"></span>Voor wie</p>
+          <h2 class="text-[clamp(1.8rem,3.4vw,2.6rem)] font-extrabold leading-tight tracking-[-.02em] text-navy">Van net begonnen tot flink gegroeid</h2>
+        </div>
+        <div class="stagger grid sm:grid-cols-2 gap-4">
+          <div class="bg-white rounded-2xl px-6 py-5"><p class="font-bold text-navy text-[1.1rem] mb-1">Zzp'ers</p><p class="text-slate2 text-[15.5px]">Eén aanspreekpunt voor je aangifte en je administratie.</p></div>
+          <div class="bg-white rounded-2xl px-6 py-5"><p class="font-bold text-navy text-[1.1rem] mb-1">Mkb met personeel</p><p class="text-slate2 text-[15.5px]">Van loonadministratie tot de jaarrekening.</p></div>
+          <div class="bg-white rounded-2xl px-6 py-5"><p class="font-bold text-navy text-[1.1rem] mb-1">Starters</p><p class="text-slate2 text-[15.5px]">We zetten het samen op, zodat je goed begint.</p></div>
+          <div class="bg-white rounded-2xl px-6 py-5"><p class="font-bold text-navy text-[1.1rem] mb-1">Vastgoedinvesteerders</p><p class="text-slate2 text-[15.5px]">Fiscaal advies dat op vastgoed is toegesneden.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SILKE & MARINA -->
+<section id="team" class="relative isolate overflow-hidden bg-navy text-white pt-32 pb-32 lg:pt-40 lg:pb-40">
+  <svg class="pointer-events-none absolute -top-px left-0 w-full h-[48px] sm:h-[70px] lg:h-[100px] z-[1] rotate-180" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0,100 C200,40 430,88 700,70 C980,52 1180,0 1440,38 L1440,100 Z" fill="#ffffff"/></svg>
+  <svg class="pointer-events-none absolute -bottom-px left-0 w-full h-[48px] sm:h-[70px] lg:h-[100px] z-[1]" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0,100 C260,18 520,2 760,34 C1000,66 1230,78 1440,26 L1440,100 Z" fill="#ffffff"/></svg>
+  <div aria-hidden="true" class="pointer-events-none absolute -right-40 -top-40 w-[560px] h-[560px] rounded-full bg-sky/15 blur-3xl"></div>
+  <div class="relative z-[2] max-w-page mx-auto px-6 grid lg:grid-cols-2 gap-14 lg:gap-20 items-center">
+    <div class="reveal order-2 lg:order-1">
+      <p class="flex items-center gap-3 text-sky font-semibold text-[13px] tracking-[.12em] uppercase mb-4"><span class="w-7 h-[3px] rounded bg-sky"></span>Silke en Marina</p>
+      <h2 class="text-[clamp(2rem,4vw,2.9rem)] font-extrabold leading-tight tracking-[-.02em] mb-6">Twee vaste gezichten achter je cijfers</h2>
+      <p class="text-[1.12rem] text-white/80 mb-6">
+        Silke houdt de dagelijkse administratie op koers, Marina kijkt mee naar belastingen en de grotere beslissingen. Ze overleggen kort en direct, dus jij hoeft je verhaal maar één keer te vertellen.
+      </p>
+      <div class="grid sm:grid-cols-2 gap-4 mb-9">
+        <div class="bg-white/8 border border-white/15 rounded-3xl p-6">
+          <p class="font-bold text-[1.2rem] mb-1">Silke Uijtdehaag</p>
+          <p class="text-[14.5px] text-sky font-semibold mb-3">Administratie en klantcontact</p>
+          <p class="text-[15px] text-white/75">Zorgt dat je boekhouding klopt en bijblijft. Bel Silke met vragen over facturen, btw of salarissen.</p>
+        </div>
+        <div class="bg-white/8 border border-white/15 rounded-3xl p-6">
+          <p class="font-bold text-[1.2rem] mb-1">Marina van den Maagdenberg</p>
+          <p class="text-[14.5px] text-sky font-semibold mb-3">Belasting en advies</p>
+          <p class="text-[15px] text-white/75">Denkt mee over wat er fiscaal en financieel kan. Bel Marina over je aangifte, een investering of een volgende stap.</p>
+        </div>
+      </div>
+      <p class="text-[1.05rem] text-white/80 italic border-l-2 border-sky pl-5">
+        Administratie uit handen geven doe je pas als het klikt. Daarom stellen we onszelf liever eerst even voor.
+      </p>
+    </div>
+    <div class="reveal order-1 lg:order-2" style="--d:.12s">
+      <div class="imgfallback reveal-img rounded-[2rem] rounded-tl-[7rem] overflow-hidden shadow-[0_30px_60px_rgba(0,0,0,.3)] aspect-[4/3.4]">
+        <img src="assets/aan-tafel.jpg"
+             alt="Handen boven documenten op een tafel met laptops"
+             loading="lazy" class="w-full h-full object-cover" width="1200" height="800">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WERKWIJZE -->
+<section id="werkwijze" class="py-24 lg:py-28">
+  <div class="max-w-page mx-auto px-6">
+    <div class="reveal max-w-2xl mb-14">
+      <p class="flex items-center gap-3 text-sky-dark font-semibold text-[13px] tracking-[.12em] uppercase mb-4"><span class="w-7 h-[3px] rounded bg-sky"></span>Zo werkt het</p>
+      <h2 class="text-[clamp(2rem,4vw,2.9rem)] font-extrabold leading-tight tracking-[-.02em] text-navy mb-5">In drie stappen uit je administratie</h2>
+    </div>
+
+    <div class="stagger grid md:grid-cols-3 gap-6">
+      <div class="relative bg-white border-2 border-mist rounded-[1.75rem] p-8 hover:border-lime transition-colors duration-300">
+        <span class="absolute -top-5 left-8 w-11 h-11 rounded-2xl bg-lime text-navy-ink font-extrabold text-[20px] grid place-items-center shadow-[0_8px_18px_rgba(185,220,30,.42)]">1</span>
+        <h3 class="font-bold text-[1.3rem] text-navy mt-4 mb-3">Kennismaken</h3>
+        <p class="text-slate2">Een half uur, vrijblijvend, bij ons op kantoor of digitaal. We horen wat je doet en waar je tegenaan loopt.</p>
+      </div>
+      <div class="relative bg-white border-2 border-mist rounded-[1.75rem] p-8 hover:border-lime transition-colors duration-300" style="--d:.08s">
+        <span class="absolute -top-5 left-8 w-11 h-11 rounded-2xl bg-lime text-navy-ink font-extrabold text-[20px] grid place-items-center shadow-[0_8px_18px_rgba(185,220,30,.42)]">2</span>
+        <h3 class="font-bold text-[1.3rem] text-navy mt-4 mb-3">Een voorstel op maat</h3>
+        <p class="text-slate2">Je krijgt zwart op wit wat we doen en wat het kost. Een vaste prijs per maand, zodat je nooit voor verrassingen staat.</p>
+      </div>
+      <div class="relative bg-white border-2 border-mist rounded-[1.75rem] p-8 hover:border-lime transition-colors duration-300" style="--d:.16s">
+        <span class="absolute -top-5 left-8 w-11 h-11 rounded-2xl bg-lime text-navy-ink font-extrabold text-[20px] grid place-items-center shadow-[0_8px_18px_rgba(185,220,30,.42)]">3</span>
+        <h3 class="font-bold text-[1.3rem] text-navy mt-4 mb-3">Wij nemen het over</h3>
+        <p class="text-slate2">Wij regelen het verder. Jij krijgt op vaste momenten een duidelijk overzicht en weet precies hoe je ervoor staat.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OVERSTAPPEN -->
+<section id="overstappen" class="pb-24 lg:pb-28">
+  <div class="max-w-page mx-auto px-6">
+    <div class="reveal-scale relative isolate overflow-hidden bg-navy text-white rounded-[2rem] lg:rounded-[2.5rem] p-10 lg:p-14">
+      <svg class="pointer-events-none absolute left-[-80px] top-[-60px] z-0 rotate-[15deg]" width="360" viewBox="0 0 460 330" fill="none" aria-hidden="true" style="opacity:.14"><path d="M14 196C58 56 214 6 336 52c96 36 128 150 62 214-54 52-142 40-178-12" stroke="#79B8F2" stroke-width="17" stroke-linecap="round"/><path d="M96 262c44 46 136 54 190 4" stroke="#79B8F2" stroke-width="11" stroke-linecap="round" opacity=".55"/></svg>
+      <div class="relative z-[2] grid lg:grid-cols-[1fr_.95fr] gap-10 lg:gap-16 items-center">
+        <div>
+          <p class="flex items-center gap-3 text-sky font-semibold text-[13px] tracking-[.12em] uppercase mb-4"><span class="w-7 h-[3px] rounded bg-sky"></span>Overstappen</p>
+          <h2 class="text-[clamp(1.9rem,3.6vw,2.7rem)] font-extrabold leading-tight tracking-[-.02em] mb-5">Al een boekhouder? Overstappen is zo geregeld</h2>
+          <p class="text-[1.08rem] text-white/80 mb-8 max-w-lg">Veel ondernemers stellen het uit omdat ze gedoe verwachten. In de praktijk valt dat mee. Wij nemen het grootste deel van jou over.</p>
+          <a href="#contact" class="inline-flex items-center gap-2.5 bg-lime text-navy-ink font-semibold text-[17px] px-8 py-4 rounded-full hover:bg-lime-dark hover:-translate-y-0.5 transition-all">Vraag een overstapgesprek aan <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <ol class="stagger space-y-4">
+          <li class="flex gap-4 bg-white/8 border border-white/15 rounded-2xl px-6 py-5"><span class="w-8 h-8 rounded-full bg-lime text-navy-ink font-extrabold grid place-items-center shrink-0">1</span><span><strong class="block font-semibold">Jij zegt op</strong><span class="text-white/75 text-[15.5px]">Eén mailtje naar je huidige kantoor. Wij geven je de tekst.</span></span></li>
+          <li class="flex gap-4 bg-white/8 border border-white/15 rounded-2xl px-6 py-5"><span class="w-8 h-8 rounded-full bg-lime text-navy-ink font-extrabold grid place-items-center shrink-0">2</span><span><strong class="block font-semibold">Wij vragen je dossier op</strong><span class="text-white/75 text-[15.5px]">Dat loopt tussen de kantoren onderling, daar heb jij geen werk aan.</span></span></li>
+          <li class="flex gap-4 bg-white/8 border border-white/15 rounded-2xl px-6 py-5"><span class="w-8 h-8 rounded-full bg-lime text-navy-ink font-extrabold grid place-items-center shrink-0">3</span><span><strong class="block font-semibold">Wij nemen het over</strong><span class="text-white/75 text-[15.5px]">Je loopt geen termijn mis, ook niet als je midden in het jaar overstapt.</span></span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAAROM -->
+<section class="relative isolate bg-mist pt-32 pb-32 lg:pt-40 lg:pb-40">
+  <svg class="pointer-events-none absolute -top-px left-0 w-full h-[48px] sm:h-[70px] lg:h-[100px] z-[1] rotate-180" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0,100 C300,74 560,96 820,52 C1050,14 1250,4 1440,46 L1440,100 Z" fill="#ffffff"/></svg>
+  <svg class="pointer-events-none absolute -bottom-px left-0 w-full h-[48px] sm:h-[70px] lg:h-[100px] z-[1]" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0,100 C200,40 430,88 700,70 C980,52 1180,0 1440,38 L1440,100 Z" fill="#ffffff"/></svg>
+  <svg data-drift="-0.05" class="drift pointer-events-none absolute left-[-120px] top-[18%] hidden lg:block z-0" width="380" viewBox="0 0 460 330" fill="none" aria-hidden="true" style="opacity:.22"><path d="M14 196C58 56 214 6 336 52c96 36 128 150 62 214-54 52-142 40-178-12" stroke="#79B8F2" stroke-width="17" stroke-linecap="round"/><path d="M96 262c44 46 136 54 190 4" stroke="#79B8F2" stroke-width="11" stroke-linecap="round" opacity=".55"/></svg>
+  <div class="relative z-[2] max-w-page mx-auto px-6 grid lg:grid-cols-[1fr_1.05fr] gap-14 lg:gap-20 items-center">
+    <div class="reveal">
+      <div class="imgfallback reveal-img rounded-[2rem] rounded-br-[7rem] overflow-hidden shadow-[0_26px_55px_rgba(17,35,112,.2)] aspect-[4/3.3]">
+        <img src="assets/ondernemer-winkel.jpg"
+             alt="Winkelier helpt lachend een klant aan de toonbank"
+             loading="lazy" class="w-full h-full object-cover" width="1200" height="800">
+      </div>
+    </div>
+    <div class="reveal" style="--d:.1s">
+      <p class="flex items-center gap-3 text-sky-dark font-semibold text-[13px] tracking-[.12em] uppercase mb-4"><span class="w-7 h-[3px] rounded bg-sky"></span>Waarom ondernemers voor ons kiezen</p>
+      <h2 class="text-[clamp(2rem,4vw,2.9rem)] font-extrabold leading-tight tracking-[-.02em] text-navy mb-8">Meedenken, en een stap verder denken</h2>
+      <ul class="stagger space-y-5">
+        <li class="flex gap-4">
+          <span class="w-7 h-7 rounded-full bg-sky grid place-items-center shrink-0 mt-0.5"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0C1A52" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+          <span><strong class="font-semibold text-navy">Geen kostbare uren kwijt.</strong> <span class="text-slate2">Jouw tijd gaat naar je klanten, niet naar bonnetjes.</span></span>
+        </li>
+        <li class="flex gap-4">
+          <span class="w-7 h-7 rounded-full bg-sky grid place-items-center shrink-0 mt-0.5"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0C1A52" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+          <span><strong class="font-semibold text-navy">Altijd inzicht in de stand van zaken.</strong> <span class="text-slate2">Duidelijke overzichten, geen cijferbrij.</span></span>
+        </li>
+        <li class="flex gap-4">
+          <span class="w-7 h-7 rounded-full bg-sky grid place-items-center shrink-0 mt-0.5"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0C1A52" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+          <span><strong class="font-semibold text-navy">Geen dure software nodig.</strong> <span class="text-slate2">Je hoeft zelf geen abonnement aan te schaffen of bij te houden.</span></span>
+        </li>
+        <li class="flex gap-4">
+          <span class="w-7 h-7 rounded-full bg-sky grid place-items-center shrink-0 mt-0.5"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0C1A52" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+          <span><strong class="font-semibold text-navy">Korte lijnen en direct contact.</strong> <span class="text-slate2">Geen callcenter, gewoon iemand die je kent en je dossier kent.</span></span>
+        </li>
+        <li class="flex gap-4">
+          <span class="w-7 h-7 rounded-full bg-sky grid place-items-center shrink-0 mt-0.5"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0C1A52" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+          <span><strong class="font-semibold text-navy">Overdag afgehandeld.</strong> <span class="text-slate2">Wij werken je administratie gewoon onder werktijd weg.</span></span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ERVARINGEN -->
+<section id="ervaringen" class="py-24 lg:py-28">
+  <div class="max-w-page mx-auto px-6">
+    <div class="reveal flex flex-wrap items-end justify-between gap-6 mb-12">
+      <div class="max-w-xl">
+        <p class="flex items-center gap-3 text-sky-dark font-semibold text-[13px] tracking-[.12em] uppercase mb-4"><span class="w-7 h-[3px] rounded bg-sky"></span>Ervaringen</p>
+        <h2 class="text-[clamp(2rem,4vw,2.9rem)] font-extrabold leading-tight tracking-[-.02em] text-navy">Wat onze klanten zeggen</h2>
+      </div>
+      <a href="https://share.google/NcifI8SkQAMrVdCga" target="_blank" rel="noopener" class="inline-flex items-center gap-2 border-2 border-navy/15 text-navy font-semibold px-6 py-3.5 rounded-full hover:border-navy transition-colors">Bekijk alle reviews</a>
+    </div>
+
+    <div class="stagger grid md:grid-cols-3 gap-5">
+      <figure class="bg-sky-soft rounded-[1.75rem] p-8 flex flex-col">
+        <div class="text-blue tracking-[3px] text-[20px] mb-4" aria-label="Vijf sterren">★★★★★</div>
+        <blockquote class="text-[1.18rem] leading-snug font-semibold text-navy mb-6">Super team, ze denken met je mee en staan altijd voor je klaar.</blockquote>
+        <figcaption class="mt-auto text-[15px] text-slate2">Abbas Hoteit</figcaption>
+      </figure>
+      <figure class="bg-mist rounded-[1.75rem] p-8 flex flex-col" style="--d:.08s">
+        <p class="text-blue font-semibold text-[15px] leading-[30px] mb-4">Review op Google</p>
+        <blockquote class="text-[1.18rem] leading-snug font-semibold text-navy mb-6">Een fijn boekhoudkantoor. Goede communicatie en klant gericht. Denken graag mee en helpen je echt daar waar nodig. Goede adviezen.</blockquote>
+        <figcaption class="mt-auto text-[15px] text-slate2">Dennis Crusio</figcaption>
+      </figure>
+      <figure class="bg-sky-soft rounded-[1.75rem] p-8 flex flex-col" style="--d:.16s">
+        <p class="text-blue font-semibold text-[15px] leading-[30px] mb-4">Review op Trustoo</p>
+        <blockquote class="text-[1.18rem] leading-snug font-semibold text-navy mb-6">Goed luisterend, empathisch vermogen en bereidwillig.</blockquote>
+        <figcaption class="mt-auto text-[15px] text-slate2">Monk Peters</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="pb-24 lg:pb-28">
+  <div class="max-w-page mx-auto px-6 grid lg:grid-cols-[.8fr_1.2fr] gap-10 lg:gap-16 items-start">
+    <div class="reveal lg:sticky lg:top-28">
+      <p class="flex items-center gap-3 text-sky-dark font-semibold text-[13px] tracking-[.12em] uppercase mb-4"><span class="w-7 h-[3px] rounded bg-sky"></span>Veelgestelde vragen</p>
+      <h2 class="text-[clamp(1.9rem,3.6vw,2.7rem)] font-extrabold leading-tight tracking-[-.02em] text-navy mb-5">Goed om te weten</h2>
+      <p class="text-slate2 mb-7">Staat je vraag er niet bij? Bel gerust, we denken graag even mee.</p>
+      <a href="tel:0165558002" class="inline-flex items-center gap-2.5 border-2 border-navy/15 text-navy font-semibold px-7 py-3.5 rounded-full hover:border-navy transition-colors">0165 55 80 02</a>
+      <a href="vragen.html" class="mt-6 flex items-center gap-2 font-semibold text-blue hover:gap-3 transition-all">Bekijk alle vragen <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="stagger space-y-3">
+        <details class="group bg-mist rounded-2xl border border-transparent open:border-lime/45 transition-colors" open>
+          <summary class="flex items-start justify-between gap-5 cursor-pointer list-none px-7 py-5 min-h-[56px] font-semibold text-[1.08rem] text-navy marker:hidden">
+            <span>Wat kost het om mijn administratie uit te besteden?</span>
+            <span class="shrink-0 mt-1 w-7 h-7 rounded-full bg-white grid place-items-center transition-transform duration-300 group-open:rotate-45">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#112370" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </span>
+          </summary>
+          <p class="px-7 pb-6 -mt-1 text-slate2">Dat hangt af van je omvang en van wat je zelf wilt blijven doen. We spreken altijd een vaste prijs per maand af, zodat je vooraf weet waar je aan toe bent. Na een kennismaking van een half uur kunnen we je een concreet bedrag noemen.</p>
+        </details>
+        <details class="group bg-mist rounded-2xl border border-transparent open:border-lime/45 transition-colors">
+          <summary class="flex items-start justify-between gap-5 cursor-pointer list-none px-7 py-5 min-h-[56px] font-semibold text-[1.08rem] text-navy marker:hidden">
+            <span>Kan ik midden in het jaar overstappen?</span>
+            <span class="shrink-0 mt-1 w-7 h-7 rounded-full bg-white grid place-items-center transition-transform duration-300 group-open:rotate-45">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#112370" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </span>
+          </summary>
+          <p class="px-7 pb-6 -mt-1 text-slate2">Ja. We vragen je dossier op bij je huidige kantoor en pakken het op vanaf het punt waar zij gebleven zijn. Je loopt geen aangiftetermijn mis.</p>
+        </details>
+        <details class="group bg-mist rounded-2xl border border-transparent open:border-lime/45 transition-colors">
+          <summary class="flex items-start justify-between gap-5 cursor-pointer list-none px-7 py-5 min-h-[56px] font-semibold text-[1.08rem] text-navy marker:hidden">
+            <span>Moet ik zelf software aanschaffen?</span>
+            <span class="shrink-0 mt-1 w-7 h-7 rounded-full bg-white grid place-items-center transition-transform duration-300 group-open:rotate-45">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#112370" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </span>
+          </summary>
+          <p class="px-7 pb-6 -mt-1 text-slate2">Nee. Je hoeft geen abonnement af te sluiten of bij te houden. Je levert je stukken aan op de manier die voor jou het makkelijkst werkt.</p>
+        </details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="pb-24 lg:pb-28">
+  <div class="max-w-page mx-auto px-6">
+    <div class="reveal-scale relative isolate bg-navy rounded-[2.5rem] overflow-hidden grid lg:grid-cols-[1fr_.9fr]">
+      <svg class="pointer-events-none absolute left-[-70px] bottom-[-70px] z-0 rotate-[25deg]" width="320" viewBox="0 0 460 330" fill="none" aria-hidden="true" style="opacity:.16"><path d="M14 196C58 56 214 6 336 52c96 36 128 150 62 214-54 52-142 40-178-12" stroke="#79B8F2" stroke-width="17" stroke-linecap="round"/><path d="M96 262c44 46 136 54 190 4" stroke="#79B8F2" stroke-width="11" stroke-linecap="round" opacity=".55"/></svg>
+      <div class="relative z-[2] p-10 lg:p-14 text-white">
+        <p class="flex items-center gap-3 text-sky font-semibold text-[13px] tracking-[.12em] uppercase mb-4"><span class="w-7 h-[3px] rounded bg-sky"></span>Kennismaken</p>
+        <h2 class="text-[clamp(1.9rem,3.6vw,2.6rem)] font-extrabold leading-tight tracking-[-.02em] mb-5">Even sparren over jouw situatie?</h2>
+        <p class="text-[1.08rem] text-white/80 mb-9 max-w-md">Laat je gegevens achter, dan bellen we je binnen één werkdag terug. Je zit nergens aan vast.</p>
+
+        <ul class="space-y-5 text-[16px]">
+          <li class="flex gap-4 items-start">
+            <span class="w-11 h-11 rounded-2xl bg-white/10 grid place-items-center shrink-0"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#79B8F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0114 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+            <span><strong class="block font-semibold">Vijfhuizenberg 157</strong><span class="text-white/70">4708 AJ Roosendaal</span></span>
+          </li>
+          <li class="flex gap-4 items-start">
+            <span class="w-11 h-11 rounded-2xl bg-white/10 grid place-items-center shrink-0"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#79B8F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></span>
+            <span><strong class="block font-semibold">0165 55 80 02</strong><a href="mailto:info@nvdma.nl" class="text-white/70 underline underline-offset-2 hover:text-sky transition-colors">info@nvdma.nl</a></span>
+          </li>
+          <li class="flex gap-4 items-start">
+            <span class="w-11 h-11 rounded-2xl bg-white/10 grid place-items-center shrink-0"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#79B8F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <span><strong class="block font-semibold">Ma t/m vr, 08.00 tot 16.30</strong><span class="text-white/70">'s Avonds op afspraak</span></span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="relative z-[2] bg-white m-3 lg:my-3 lg:mr-3 lg:ml-0 rounded-[2rem] p-8 lg:p-10">
+        <form id="form">
+          <h3 class="font-bold text-[1.4rem] text-navy mb-1.5">Plan een kennismaking</h3>
+          <p class="text-slate2 text-[15px] mb-7">We bellen je binnen één werkdag terug.</p>
+
+          <div class="mb-5">
+            <label for="naam" class="block font-semibold text-[15px] text-navy mb-2">Naam</label>
+            <input id="naam" name="naam" type="text" autocomplete="name" required
+                   class="w-full min-h-[54px] px-4 py-3 text-[17px] rounded-2xl border-2 border-mist focus:border-blue focus:outline-none focus:ring-4 focus:ring-blue/15 transition">
+          </div>
+          <div class="mb-5">
+            <label for="tel" class="block font-semibold text-[15px] text-navy mb-2">Telefoonnummer</label>
+            <input id="tel" name="tel" type="tel" autocomplete="tel" required
+                   class="w-full min-h-[54px] px-4 py-3 text-[17px] rounded-2xl border-2 border-mist focus:border-blue focus:outline-none focus:ring-4 focus:ring-blue/15 transition">
+          </div>
+          <div class="mb-7">
+            <label for="onderwerp" class="block font-semibold text-[15px] text-navy mb-2">Waar gaat het over?</label>
+            <select id="onderwerp" name="onderwerp"
+                    class="w-full min-h-[54px] px-4 py-3 text-[17px] rounded-2xl border-2 border-mist bg-white focus:border-blue focus:outline-none focus:ring-4 focus:ring-blue/15 transition">
+              <option>Administratie uitbesteden</option>
+              <option>Belastingadvies</option>
+              <option>Ik start een bedrijf</option>
+              <option>Financiering of overname</option>
+              <option>Vastgoed</option>
+              <option>Iets anders</option>
+            </select>
+          </div>
+          <button type="submit" class="w-full inline-flex items-center justify-center gap-2.5 bg-lime text-navy-ink font-semibold text-[17px] px-8 py-4 rounded-full hover:bg-lime-dark hover:-translate-y-0.5 transition-all shadow-[0_12px_26px_rgba(185,220,30,.42)]">
+            Verstuur
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="relative isolate bg-navy-ink text-white/70 pt-28 pb-12 lg:pt-36">
+  <svg class="pointer-events-none absolute -top-px left-0 w-full h-[48px] sm:h-[70px] lg:h-[100px] z-[1] rotate-180" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0,100 C300,74 560,96 820,52 C1050,14 1250,4 1440,46 L1440,100 Z" fill="#ffffff"/></svg>
+  <div class="relative z-[2] max-w-page mx-auto px-6 flex flex-wrap gap-8 justify-between items-start">
+    <div>
+      <div class="mb-4"><span class="inline-block bg-white rounded-2xl px-4 py-3"><img src="assets/logo.png" alt="van den Maagdenberg Advies en Administratie" class="h-10 w-auto"></span></div>
+      <p class="text-[14.5px]">© 2027 Van den Maagdenberg Administratie en Advies V.O.F., Roosendaal</p>
+    </div>
+    <nav class="flex flex-wrap gap-x-7 gap-y-2 text-[15px]" aria-label="Voetmenu">
+      <a href="index.html#diensten" class="py-1.5 hover:text-sky transition-colors">Diensten</a>
+      <a href="over-ons.html" class="py-1.5 hover:text-sky transition-colors">Over ons</a>
+      <a href="vragen.html" class="py-1.5 hover:text-sky transition-colors">Vragen</a>
+      <a href="contact.html" class="py-1.5 hover:text-sky transition-colors">Contact</a>
+      <a href="https://www.facebook.com/VanDenMaagdenbergAdviesEnAdministratie/" class="py-1.5 hover:text-sky transition-colors">Facebook</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

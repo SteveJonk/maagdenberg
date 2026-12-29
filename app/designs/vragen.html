@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veelgestelde vragen | Van den Maagdenberg Advies en Administratie</title>
+<meta name="description" content="Antwoord op vragen over overstappen, kosten, btw, aangifte en starten. Met een fiscale kalender en boekhoudtaal in gewoon Nederlands.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="assets/tailwind-config.js"></script>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="font-sans text-[17px] leading-relaxed text-navy-ink bg-white">
+
+<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:top-3 focus:left-3 focus:bg-white focus:text-navy focus:px-5 focus:py-3 focus:rounded-full focus:shadow-lg focus:font-semibold">Naar de inhoud</a>
+
+<!-- HEADER -->
+<header id="siteHeader" class="sticky top-0 z-50 bg-white/80 backdrop-blur-lg transition-shadow duration-300">
+  <div class="max-w-page mx-auto px-6 flex items-center justify-between gap-6 py-4">
+    <a href="index.html" class="shrink-0" aria-label="Van den Maagdenberg Advies en Administratie, naar de homepage">
+      <img src="assets/logo.png" alt="van den Maagdenberg Advies en Administratie" class="h-14 lg:h-16 w-auto transition-all duration-300">
+    </a>
+
+    <nav class="hidden lg:flex items-center gap-1 text-[15px] font-medium" aria-label="Hoofdmenu">
+      <div class="dd relative">
+        <button type="button" class="px-4 py-2.5 rounded-full hover:bg-mist transition-colors inline-flex items-center gap-1.5" aria-expanded="false" aria-controls="dienstenMenu">Diensten <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div id="dienstenMenu" class="dd-menu absolute left-1/2 -ml-[290px] top-full pt-4 w-[580px]">
+          <ul class="grid grid-cols-2 gap-1.5 bg-white rounded-[1.75rem] p-3 shadow-[0_26px_60px_rgba(17,35,112,.22)] ring-1 ring-navy/5">
+            <li><a href="administratie.html" class="flex items-center gap-3.5 rounded-2xl px-3.5 py-3 font-semibold text-navy hover:bg-mist transition-colors aria-[current=page]:bg-mist aria-[current=page]:text-blue"><span class="w-10 h-10 rounded-xl bg-navy grid place-items-center shrink-0 [&_svg]:w-5 [&_svg]:h-5"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#79B8F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2h-2M9 3h6v3H9z"/><path d="M8 11h8M8 15h5"/></svg></span>Administratie</a></li>
+            <li><a href="belastingadvies.html" class="flex items-center gap-3.5 rounded-2xl px-3.5 py-3 font-semibold text-navy hover:bg-mist transition-colors aria-[current=page]:bg-mist aria-[current=page]:text-blue"><span class="w-10 h-10 rounded-xl bg-navy grid place-items-center shrink-0 [&_svg]:w-5 [&_svg]:h-5"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#79B8F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 3 7-8"/><path d="M15 7h5v5"/></svg></span>Belastingadvies</a></li>
+            <li><a href="financiering.html" class="flex items-center gap-3.5 rounded-2xl px-3.5 py-3 font-semibold text-navy hover:bg-mist transition-colors aria-[current=page]:bg-mist aria-[current=page]:text-blue"><span class="w-10 h-10 rounded-xl bg-navy grid place-items-center shrink-0 [&_svg]:w-5 [&_svg]:h-5"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#79B8F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5a2.8 2.8 0 00-2.5-1.3c-1.5 0-2.4.8-2.4 1.8 0 2.4 5 1.3 5 3.8 0 1.1-1 1.9-2.6 1.9a2.9 2.9 0 01-2.6-1.4M12 6.6v1.6m0 7.6v1.6"/></svg></span>Financiering</a></li>
+            <li><a href="startersbegeleiding.html" class="flex items-center gap-3.5 rounded-2xl px-3.5 py-3 font-semibold text-navy hover:bg-mist transition-colors aria-[current=page]:bg-mist aria-[current=page]:text-blue"><span class="w-10 h-10 rounded-xl bg-navy grid place-items-center shrink-0 [&_svg]:w-5 [&_svg]:h-5"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#79B8F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span>Startersbegeleiding</a></li>
+            <li><a href="vastgoed-investeringen.html" class="flex items-center gap-3.5 rounded-2xl px-3.5 py-3 font-semibold text-navy hover:bg-mist transition-colors aria-[current=page]:bg-mist aria-[current=page]:text-blue"><span class="w-10 h-10 rounded-xl bg-navy grid place-items-center shrink-0 [&_svg]:w-5 [&_svg]:h-5"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#79B8F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 4l9 6.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg></span>Vastgoedinvesteringen</a></li>
+            <li><a href="financiele-dienstverlening.html" class="flex items-center gap-3.5 rounded-2xl px-3.5 py-3 font-semibold text-navy hover:bg-mist transition-colors aria-[current=page]:bg-mist aria-[current=page]:text-blue"><span class="w-10 h-10 rounded-xl bg-navy grid place-items-center shrink-0 [&_svg]:w-5 [&_svg]:h-5"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#79B8F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V7z"/><path d="M9 12l2.2 2.2L15 10"/></svg></span>Financiële dienstverlening</a></li>
+          </ul>
+        </div>
+      </div>
+      <a href="over-ons.html" class="px-4 py-2.5 rounded-full hover:bg-mist transition-colors aria-[current=page]:bg-mist aria-[current=page]:text-blue">Over ons</a>
+      <a href="vragen.html" aria-current="page" class="px-4 py-2.5 rounded-full hover:bg-mist transition-colors aria-[current=page]:bg-mist aria-[current=page]:text-blue">Vragen</a>
+      <a href="contact.html" class="ml-3 inline-flex items-center gap-2 bg-lime text-navy-ink font-semibold px-6 py-3 rounded-full hover:bg-lime-dark transition-all hover:-translate-y-0.5 shadow-[0_8px_20px_rgba(185,220,30,.4)]">
+        Plan een kennismaking
+      </a>
+    </nav>
+
+    <button id="burger" class="lg:hidden w-12 h-12 rounded-2xl border-2 border-mist grid place-items-center" aria-expanded="false" aria-controls="mobileNav" aria-label="Menu openen">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#112370" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+  <div id="navScrim" class="nav-scrim fixed inset-0 z-[60] bg-navy-ink/55 backdrop-blur-sm lg:hidden" hidden></div>
+  <nav id="mobileNav" class="nav-panel fixed top-0 right-0 z-[70] h-[100dvh] w-[86%] max-w-[380px] bg-white shadow-[-20px_0_60px_rgba(17,35,112,.25)] px-7 pt-6 pb-8 flex flex-col lg:hidden" aria-label="Mobiel menu" hidden>
+    <div class="flex items-center justify-between mb-8">
+      <span class="font-semibold text-[13px] tracking-[.14em] uppercase text-sky-dark">Menu</span>
+      <button id="navClose" class="w-12 h-12 rounded-2xl bg-mist grid place-items-center" aria-label="Menu sluiten">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#112370" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <details class="nav-item border-b border-mist">
+      <summary class="flex items-center justify-between cursor-pointer list-none py-4 text-[1.35rem] font-bold text-navy">Diensten <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <ul class="pb-4 -mt-1">
+        <li><a href="administratie.html" class="block py-2.5 text-[1.08rem] font-medium text-slate2 aria-[current=page]:text-blue aria-[current=page]:font-semibold">Administratie</a></li>
+        <li><a href="belastingadvies.html" class="block py-2.5 text-[1.08rem] font-medium text-slate2 aria-[current=page]:text-blue aria-[current=page]:font-semibold">Belastingadvies</a></li>
+        <li><a href="financiering.html" class="block py-2.5 text-[1.08rem] font-medium text-slate2 aria-[current=page]:text-blue aria-[current=page]:font-semibold">Financiering</a></li>
+        <li><a href="startersbegeleiding.html" class="block py-2.5 text-[1.08rem] font-medium text-slate2 aria-[current=page]:text-blue aria-[current=page]:font-semibold">Startersbegeleiding</a></li>
+        <li><a href="vastgoed-investeringen.html" class="block py-2.5 text-[1.08rem] font-medium text-slate2 aria-[current=page]:text-blue aria-[current=page]:font-semibold">Vastgoedinvesteringen</a></li>
+        <li><a href="financiele-dienstverlening.html" class="block py-2.5 text-[1.08rem] font-medium text-slate2 aria-[current=page]:text-blue aria-[current=page]:font-semibold">Financiële dienstverlening</a></li>
+      </ul>
+    </details>
+    <a href="over-ons.html" class="nav-item block py-4 text-[1.35rem] font-bold text-navy border-b border-mist aria-[current=page]:text-blue">Over ons</a>
+    <a href="vragen.html" aria-current="page" class="nav-item block py-4 text-[1.35rem] font-bold text-navy border-b border-mist aria-[current=page]:text-blue">Vragen</a>
+    <a href="contact.html" class="nav-item mt-8 inline-flex items-center justify-center gap-2.5 bg-lime text-navy-ink font-semibold text-[17px] px-7 py-4 rounded-full shadow-[0_12px_26px_rgba(185,220,30,.42)]">Plan een kennismaking</a>
+    <div class="nav-item mt-auto pt-8 text-[15px] text-slate2">
+      <a href="tel:0165558002" class="block font-semibold text-navy text-[1.05rem]">0165 55 80 02</a>
+      <a href="mailto:info@nvdma.nl" class="block">info@nvdma.nl</a>
+    </div>
+  </nav>
+
+
+<main id="main">
+<section class="relative overflow-hidden bg-gradient-to-b from-mist to-white pt-10 pb-14 lg:pt-14 lg:pb-16"><svg class="pointer-events-none absolute z-0 right-[-60px] top-[10px] hidden lg:block" width="420" viewBox="0 0 460 330" fill="none" aria-hidden="true" style="opacity:0.3"><path d="M14 196C58 56 214 6 336 52c96 36 128 150 62 214-54 52-142 40-178-12" stroke="#79B8F2" stroke-width="17" stroke-linecap="round"/><path d="M96 262c44 46 136 54 190 4" stroke="#79B8F2" stroke-width="11" stroke-linecap="round" opacity=".55"/></svg><div class="relative max-w-page mx-auto px-6"><nav aria-label="Kruimelpad" class="reveal mb-5"><ol class="flex flex-wrap gap-x-2.5 items-center text-[15px] text-slate2"><li><a href="index.html" class="inline-block py-1.5 hover:text-blue underline-offset-4 hover:underline">Home</a></li><li aria-hidden="true">/</li><li aria-current="page" class="font-semibold text-navy">Vragen</li></ol></nav><h1 class="reveal text-[clamp(2.2rem,5vw,3.5rem)] font-extrabold leading-[1.08] tracking-[-.03em] text-navy mb-6">Goed om te weten</h1><p class="reveal text-[1.15rem] text-slate2 max-w-[36rem] mb-8" style="--d:.06s">De vragen die ondernemers het vaakst hebben over hun cijfers, met een antwoord waar je iets aan hebt.</p><ul class="reveal flex flex-wrap gap-2.5" style="--d:.12s"><li><a href="#overstappen" class="inline-block bg-white border-2 border-navy/15 rounded-full px-5 py-2.5 font-semibold text-navy hover:border-navy transition-colors">Kennismaken en overstappen</a></li><li><a href="#samenwerken" class="inline-block bg-white border-2 border-navy/15 rounded-full px-5 py-2.5 font-semibold text-navy hover:border-navy transition-colors">Kosten en samenwerken</a></li><li><a href="#btw" class="inline-block bg-white border-2 border-navy/15 rounded-full px-5 py-2.5 font-semibold text-navy hover:border-navy transition-colors">Administratie en btw</a></li><li><a href="#aangifte" class="inline-block bg-white border-2 border-navy/15 rounded-full px-5 py-2.5 font-semibold text-navy hover:border-navy transition-colors">Aangifte inkomstenbelasting</a></li><li><a href="#starten" class="inline-block bg-white border-2 border-navy/15 rounded-full px-5 py-2.5 font-semibold text-navy hover:border-navy transition-colors">Een bedrijf starten</a></li></ul></div></section><section class="pb-10 lg:pb-14"><div class="max-w-page mx-auto px-6 space-y-14 lg:space-y-20"><div id="overstappen" class="scroll-mt-28 grid grid-cols-1 lg:grid-cols-[.7fr_1.3fr] gap-6 lg:gap-16 items-start"><h2 class="reveal lg:sticky lg:top-32 text-[clamp(1.5rem,2.6vw,2rem)] font-extrabold leading-tight tracking-[-.02em] text-navy">Kennismaken en overstappen</h2><div class="stagger space-y-3 min-w-0">        <details class="group bg-mist rounded-2xl border border-transparent open:border-lime/45 transition-colors">
+          <summary class="flex items-start justify-between gap-5 cursor-pointer list-none px-7 py-5 min-h-[56px] font-semibold text-[1.08rem] text-navy marker:hidden">
+            <span>Kan ik midden in het jaar overstappen?</span>
+            <span class="shrink-0 mt-1 w-7 h-7 rounded-full bg-white grid place-items-center transition-transform duration-300 group-open:rotate-45">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#112370" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </span>
+          </summary>
+          <p class="px-7 pb-6 -mt-1 text-slate2">Ja. We vragen je dossier op bij je huidige kantoor en pakken het op vanaf het punt waar zij gebleven zijn. Je loopt geen aangiftetermijn mis.</p>
+        </details>
+        <details class="group bg-mist rounded-2xl border border-transparent open:border-lime/45 transition-colors">
+          <summary class="flex items-start justify-between gap-5 cursor-pointer list-none px-7 py-5 min-h-[56px] font-semibold text-[1.08rem] text-navy marker:hidden">
+            <span>Zit ik na een kennismaking ergens aan vast?</span>
+            <span class="shrink-0 mt-1 w-7 h-7 rounded-full bg-white grid place-items-center transition-transform duration-300 group-open:rotate-45">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#112370" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </span>
+          </summary>
+          <p class="px-7 pb-6 -mt-1 text-slate2">Nee. Een kennismaking duurt een half uur en is vrijblijvend. Daarna krijg je een voorstel en beslis je zelf of je verder wilt.</p>
+        </details>
+        <details class="group bg-mist rounded-2xl border border-transparent open:border-lime/45 transition-colors">
+          <summary class="flex items-start justify-between gap-5 cursor-pointer list-none px-7 py-5 min-h-[56px] font-semibold text-[1.08rem] text-navy marker:hidden">
+            <span>Wat neem ik mee naar een kennismaking?</span>
+            <span class="shrink-0 mt-1 w-7 h-7 rounded-full bg-white grid place-items-center transition-transform duration-300 group-open:rotate-45">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#112370" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </span>
+          </summary>
+          <p class="px-7 pb-6 -mt-1 text-slate2">Niets is verplicht. Handig zijn je laatste jaarrekening of aangifte, je meest recente btw-aangifte en een lijstje met vragen. Op de <a class="text-blue font-semibold underline underline-offset-4" href="contact.html">contactpagina</a> zie je hoe zo’n gesprek verloopt.</p>
+        </details>
+</div></div><div id="samenwerken" class="scroll-mt-28 grid grid-cols-1 lg:grid-cols-[.7fr_1.3fr] gap-6 lg:gap-16 items-start"><h2 class="reveal lg:sticky lg:top-32 text-[clamp(1.5rem,2.6vw,2rem)] font-extrabold leading-tight tracking-[-.02em] text-navy">Kosten en samenwerken</h2><div class="stagger space-y-3 min-w-0">        <details class="group bg-mist rounded-2xl border border-transparent open:border-lime/45 transition-colors">
+          <summary class="flex items-start justify-between gap-5 cursor-pointer list-none px-7 py-5 min-h-[56px] font-semibold text-[1.08rem] text-navy marker:hidden">
+            <span>Wat kost het om mijn administratie uit te besteden?</span>
+            <span class="shrink-0 mt-1 w-7 h-7 rounded-full bg-white grid place-items-center transition-transform duration-300 group-open:rotate-45">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#112370" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </span>
+          </summary>
+          <p class="px-7 pb-6 -mt-1 text-slate2">Dat hangt af van je omvang en van wat je zelf wilt blijven doen. We spreken altijd een vaste prijs per maand af, zodat je vooraf weet waar je aan toe bent. Na een kennismaking van een half uur kunnen we je een concreet bedrag noemen.</p>
+        </details>
+        <details class="group bg-mist rounded-2xl border border-transparent open:border-lime/45 transition-colors">
+          <summary class="flex items-start justify-between gap-5 cursor-pointer list-none px-7 py-5 min-h-[56px] font-semibold text-[1.08rem] text-navy marker:hidden">
+            <span>Moet ik zelf software aanschaffen?</span>
+            <span class="shrink-0 mt-1 w-7 h-7 rounded-full bg-white grid place-items-center transition-transform duration-300 group-open:rotate-45">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#112370" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </span>
+          </summary>
+          <p class="px-7 pb-6 -mt-1 text-slate2">Nee. Je hoeft geen abonnement af te sluiten of bij te houden. Je levert je stukken aan op de manier die voor jou het makkelijkst werkt.</p>
+        </details>
+        <details class="group bg-mist rounded-2xl border border-transparent open:border-lime/45 transition-colors">
+          <summary class="flex items-start justify-between gap-5 cursor-pointer list-none px-7 py-5 min-h-[56px] font-semibold text-[1.08rem] text-navy marker:hidden">
+            <span>Krijg ik een vast aanspreekpunt?</span>
+            <span class="shrink-0 mt-1 w-7 h-7 rounded-full bg-white grid place-items-center transition-transform duration-300 group-open:rotate-45">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#112370" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </span>
+          </summary>
+          <p class="px-7 pb-6 -mt-1 text-slate2">Ja. Je hebt een vaste contactpersoon die je dossier kent. Geen callcenter en geen wisselende gezichten.</p>
+        </details>
+        <details class="group bg-mist rounded-2xl border border-transparent open:border-lime/45 transition-colors">
+          <summary class="flex items-start justify-between gap-5 cursor-pointer list-none px-7 py-5 min-h-[56px] font-semibold text-[1.08rem] text-navy marker:hidden">
+            <span>Hoe snel krijg ik antwoord op een vraag?</span>
+            <span class="shrink-0 mt-1 w-7 h-7 rounded-full bg-white grid place-items-center transition-transform duration-300 group-open:rotate-45">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#112370" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </span>
+          </summary>
+          <p class="px-7 pb-6 -mt-1 text-slate2">In de regel binnen één werkdag. We zijn bereikbaar van maandag tot en met vrijdag van 08.00 tot 16.30, en 's avonds op afspraak.</p>
+        </details>
+</div></div><div id="btw" class="scroll-mt-28 grid grid-cols-1 lg:grid-cols-[.7fr_1.3fr] gap-6 lg:gap-16 items-start"><h2 class="reveal lg:sticky lg:top-32 text-[clamp(1.5rem,2.6vw,2rem)] font-extrabold leading-tight tracking-[-.02em] text-navy">Administratie en btw</h2><div class="stagger space-y-3 min-w-0">        <details class="group bg-mist rounded-2xl border border-transparent open:border-lime/45 transition-colors">
+          <summary class="flex items-start justify-between gap-5 cursor-pointer list-none px-7 py-5 min-h-[56px] font-semibold text-[1.08rem] text-navy marker:hidden">
+            <span>Hoe vaak moet ik btw-aangifte doen?</span>
+            <span class="shrink-0 mt-1 w-7 h-7 rounded-full bg-white grid place-items-center transition-transform duration-300 group-open:rotate-45">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#112370" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </span>
+          </summary>
+          <p class="px-7 pb-6 -mt-1 text-slate2">De meeste ondernemers doen dat per kwartaal. Soms is het per maand of per jaar. Bij een kwartaalaangifte moeten je aangifte en je betaling uiterlijk op de laatste dag van de maand na het kwartaal binnen zijn.</p>
+        </details>
+        <details class="group bg-mist rounded-2xl border border-transparent open:border-lime/45 transition-colors">
+          <summary class="flex items-start justify-between gap-5 cursor-pointer list-none px-7 py-5 min-h-[56px] font-semibold text-[1.08rem] text-navy marker:hidden">
+            <span>Hoe lang moet ik mijn administratie bewaren?</span>
+            <span class="shrink-0 mt-1 w-7 h-7 rounded-full bg-white grid place-items-center transition-transform duration-300 group-open:rotate-45">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#112370" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </span>
+          </summary>
+          <p class="px-7 pb-6 -mt-1 text-slate2">In de meeste gevallen zeven jaar. Voor gegevens over onroerende zaken geldt tien jaar. De termijn begint pas te lopen als een stuk niet meer actueel is, dus bij een contract nadat het is afgelopen.</p>
+        </details>
+        <details class="group bg-mist rounded-2xl border border-transparent open:border-lime/45 transition-colors">
+          <summary class="flex items-start justify-between gap-5 cursor-pointer list-none px-7 py-5 min-h-[56px] font-semibold text-[1.08rem] text-navy marker:hidden">
+            <span>Wat is de kleine&shy;ondernemers&shy;regeling?</span>
+            <span class="shrink-0 mt-1 w-7 h-7 rounded-full bg-white grid place-items-center transition-transform duration-300 group-open:rotate-45">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#112370" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </span>
+          </summary>
+          <p class="px-7 pb-6 -mt-1 text-slate2">Blijft je omzet onder de € 20.000 per kalenderjaar, dan kun je je aanmelden voor de KOR. Je rekent dan geen btw aan je klanten en doet geen btw-aangifte. Je kunt de btw over je eigen inkopen dan ook niet aftrekken. Of dat gunstig is, hangt af van je kosten en je klanten.</p>
+        </details>
+        <details class="group bg-mist rounded-2xl border border-transparent open:border-lime/45 transition-colors">
+          <summary class="flex items-start justify-between gap-5 cursor-pointer list-none px-7 py-5 min-h-[56px] font-semibold text-[1.08rem] text-navy marker:hidden">
+            <span>Welke kosten mag ik op de zaak zetten?</span>
+            <span class="shrink-0 mt-1 w-7 h-7 rounded-full bg-white grid place-items-center transition-transform duration-300 group-open:rotate-45">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#112370" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </span>
+          </summary>
+          <p class="px-7 pb-6 -mt-1 text-slate2">Kosten die je voor je bedrijf maakt, zijn in principe aftrekbaar. Voor sommige kosten gelden aparte regels, zoals voor eten en drinken of een auto die je ook privé gebruikt. Twijfel je? Bewaar de bon en leg het aan ons voor.</p>
+        </details>
+</div></div><div id="aangifte" class="scroll-mt-28 grid grid-cols-1 lg:grid-cols-[.7fr_1.3fr] gap-6 lg:gap-16 items-start"><h2 class="reveal lg:sticky lg:top-32 text-[clamp(1.5rem,2.6vw,2rem)] font-extrabold leading-tight tracking-[-.02em] text-navy">Aangifte inkomstenbelasting</h2><div class="stagger space-y-3 min-w-0">        <details class="group bg-mist rounded-2xl border border-transparent open:border-lime/45 transition-colors">
+          <summary class="flex items-start justify-between gap-5 cursor-pointer list-none px-7 py-5 min-h-[56px] font-semibold text-[1.08rem] text-navy marker:hidden">
+            <span>Wanneer moet ik aangifte doen?</span>
+            <span class="shrink-0 mt-1 w-7 h-7 rounded-full bg-white grid place-items-center transition-transform duration-300 group-open:rotate-45">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#112370" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </span>
+          </summary>
+          <p class="px-7 pb-6 -mt-1 text-slate2">Vanaf 1 maart kun je aangifte doen over het jaar ervoor. Meestal moet die voor 1 mei binnen zijn. Kijk voor de zekerheid op je aangiftebrief. Lees ook <a class="text-blue font-semibold underline underline-offset-4" href="aangifte-inkomstenbelasting.html">wanneer uitbesteden verstandig is</a>.</p>
+        </details>
+        <details class="group bg-mist rounded-2xl border border-transparent open:border-lime/45 transition-colors">
+          <summary class="flex items-start justify-between gap-5 cursor-pointer list-none px-7 py-5 min-h-[56px] font-semibold text-[1.08rem] text-navy marker:hidden">
+            <span>Ik red het niet voor 1 mei. Wat nu?</span>
+            <span class="shrink-0 mt-1 w-7 h-7 rounded-full bg-white grid place-items-center transition-transform duration-300 group-open:rotate-45">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#112370" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </span>
+          </summary>
+          <p class="px-7 pb-6 -mt-1 text-slate2">Vraag dan voor 1 mei uitstel aan bij de Belastingdienst. Doe je te laat aangifte zonder uitstel, dan kun je belastingrente of een boete krijgen. Bel ons op tijd, dan kijken we met je mee.</p>
+        </details>
+        <details class="group bg-mist rounded-2xl border border-transparent open:border-lime/45 transition-colors">
+          <summary class="flex items-start justify-between gap-5 cursor-pointer list-none px-7 py-5 min-h-[56px] font-semibold text-[1.08rem] text-navy marker:hidden">
+            <span>Heb ik mijn DigiD nodig als jullie de aangifte doen?</span>
+            <span class="shrink-0 mt-1 w-7 h-7 rounded-full bg-white grid place-items-center transition-transform duration-300 group-open:rotate-45">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#112370" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </span>
+          </summary>
+          <p class="px-7 pb-6 -mt-1 text-slate2">Nee, die heb je niet nodig als wij je aangifte verzorgen.</p>
+        </details>
+        <details class="group bg-mist rounded-2xl border border-transparent open:border-lime/45 transition-colors">
+          <summary class="flex items-start justify-between gap-5 cursor-pointer list-none px-7 py-5 min-h-[56px] font-semibold text-[1.08rem] text-navy marker:hidden">
+            <span>Werken jullie ook voor particulieren?</span>
+            <span class="shrink-0 mt-1 w-7 h-7 rounded-full bg-white grid place-items-center transition-transform duration-300 group-open:rotate-45">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#112370" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </span>
+          </summary>
+          <p class="px-7 pb-6 -mt-1 text-slate2">Ja. Voor je aangifte inkomstenbelasting of bij financiële vragen kun je ook bij ons terecht, ook als je geen onderneming hebt.</p>
+        </details>
+</div></div><div id="starten" class="scroll-mt-28 grid grid-cols-1 lg:grid-cols-[.7fr_1.3fr] gap-6 lg:gap-16 items-start"><h2 class="reveal lg:sticky lg:top-32 text-[clamp(1.5rem,2.6vw,2rem)] font-extrabold leading-tight tracking-[-.02em] text-navy">Een bedrijf starten</h2><div class="stagger space-y-3 min-w-0">        <details class="group bg-mist rounded-2xl border border-transparent open:border-lime/45 transition-colors">
+          <summary class="flex items-start justify-between gap-5 cursor-pointer list-none px-7 py-5 min-h-[56px] font-semibold text-[1.08rem] text-navy marker:hidden">
+            <span>Welke rechtsvorm past bij mij?</span>
+            <span class="shrink-0 mt-1 w-7 h-7 rounded-full bg-white grid place-items-center transition-transform duration-300 group-open:rotate-45">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#112370" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </span>
+          </summary>
+          <p class="px-7 pb-6 -mt-1 text-slate2">Dat hangt af van je plannen, je risico’s en wat je verwacht te verdienen. Bij een eenmanszaak ben je bijvoorbeeld met je privévermogen aansprakelijk voor schulden van de zaak, bij een bv in principe niet. We zetten de verschillen graag met je op een rij.</p>
+        </details>
+        <details class="group bg-mist rounded-2xl border border-transparent open:border-lime/45 transition-colors">
+          <summary class="flex items-start justify-between gap-5 cursor-pointer list-none px-7 py-5 min-h-[56px] font-semibold text-[1.08rem] text-navy marker:hidden">
+            <span>Vanaf wanneer moet ik een administratie bijhouden?</span>
+            <span class="shrink-0 mt-1 w-7 h-7 rounded-full bg-white grid place-items-center transition-transform duration-300 group-open:rotate-45">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#112370" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </span>
+          </summary>
+          <p class="px-7 pb-6 -mt-1 text-slate2">Begin op de dag dat je je eerste kosten maakt. Ook uitgaven van vóór je inschrijving bij de Kamer van Koophandel kunnen vaak meetellen, dus bewaar die bonnen. Bij <a class="text-blue font-semibold underline underline-offset-4" href="startersbegeleiding.html">startersbegeleiding</a> zetten we het samen met je op.</p>
+        </details>
+</div></div></div></section>
+<section class="relative isolate overflow-hidden bg-navy text-white mt-10 pt-28 pb-28 lg:pt-40 lg:pb-40"><svg class="pointer-events-none absolute -top-px left-0 w-full h-[48px] sm:h-[70px] lg:h-[100px] z-[1] rotate-180" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0,100 C200,40 430,88 700,70 C980,52 1180,0 1440,38 L1440,100 Z" fill="#ffffff"/></svg><svg class="pointer-events-none absolute -bottom-px left-0 w-full h-[48px] sm:h-[70px] lg:h-[100px] z-[1]" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0,100 C260,18 520,2 760,34 C1000,66 1230,78 1440,26 L1440,100 Z" fill="#ffffff"/></svg>
+  <div aria-hidden="true" class="pointer-events-none absolute -right-40 -top-40 w-[560px] h-[560px] rounded-full bg-sky/15 blur-3xl"></div>
+  <div class="relative z-[2] max-w-page mx-auto px-6"><div class="max-w-2xl mb-10"><h2 class="reveal text-[clamp(1.8rem,3.6vw,2.6rem)] font-extrabold leading-tight tracking-[-.02em] mb-4">Fiscale kalender 2027</h2><p class="reveal text-[1.08rem] text-white/80">Uiterste datums voor ondernemers met een kwartaalaangifte. Valt de datum in het weekend, zorg dan dat je betaling op vrijdag de deur uit is.</p></div><ol class="stagger grid sm:grid-cols-2 lg:grid-cols-3 gap-4"><li class="deadline border-2 border-white/20 rounded-3xl p-6" data-date="2027-01-31"><p class="flex items-center justify-between gap-3 mb-2"><time datetime="2027-01-31" class="font-extrabold text-[1.5rem] tracking-[-.02em]">31 januari</time><span class="badge bg-lime text-navy-ink font-semibold text-[13.5px] px-3 py-1 rounded-full">Eerstvolgende</span></p><p class="font-semibold text-sky">Btw-aangifte</p><p class="text-white/75">Vierde kwartaal van 2026</p></li><li class="deadline border-2 border-white/20 rounded-3xl p-6" data-date="2027-03-01"><p class="flex items-center justify-between gap-3 mb-2"><time datetime="2027-03-01" class="font-extrabold text-[1.5rem] tracking-[-.02em]">1 maart</time><span class="badge bg-lime text-navy-ink font-semibold text-[13.5px] px-3 py-1 rounded-full">Eerstvolgende</span></p><p class="font-semibold text-sky">Inkomstenbelasting</p><p class="text-white/75">Je kunt aangifte doen over 2026</p></li><li class="deadline border-2 border-white/20 rounded-3xl p-6" data-date="2027-04-30"><p class="flex items-center justify-between gap-3 mb-2"><time datetime="2027-04-30" class="font-extrabold text-[1.5rem] tracking-[-.02em]">30 april</time><span class="badge bg-lime text-navy-ink font-semibold text-[13.5px] px-3 py-1 rounded-full">Eerstvolgende</span></p><p class="font-semibold text-sky">Btw-aangifte</p><p class="text-white/75">Eerste kwartaal</p></li><li class="deadline border-2 border-white/20 rounded-3xl p-6" data-date="2027-05-01"><p class="flex items-center justify-between gap-3 mb-2"><time datetime="2027-05-01" class="font-extrabold text-[1.5rem] tracking-[-.02em]">1 mei</time><span class="badge bg-lime text-navy-ink font-semibold text-[13.5px] px-3 py-1 rounded-full">Eerstvolgende</span></p><p class="font-semibold text-sky">Inkomstenbelasting</p><p class="text-white/75">Aangifte binnen, of uitstel aangevraagd</p></li><li class="deadline border-2 border-white/20 rounded-3xl p-6" data-date="2027-07-31"><p class="flex items-center justify-between gap-3 mb-2"><time datetime="2027-07-31" class="font-extrabold text-[1.5rem] tracking-[-.02em]">31 juli</time><span class="badge bg-lime text-navy-ink font-semibold text-[13.5px] px-3 py-1 rounded-full">Eerstvolgende</span></p><p class="font-semibold text-sky">Btw-aangifte</p><p class="text-white/75">Tweede kwartaal</p></li><li class="deadline border-2 border-white/20 rounded-3xl p-6" data-date="2027-10-31"><p class="flex items-center justify-between gap-3 mb-2"><time datetime="2027-10-31" class="font-extrabold text-[1.5rem] tracking-[-.02em]">31 oktober</time><span class="badge bg-lime text-navy-ink font-semibold text-[13.5px] px-3 py-1 rounded-full">Eerstvolgende</span></p><p class="font-semibold text-sky">Btw-aangifte</p><p class="text-white/75">Derde kwartaal</p></li></ol></div>
+</section><section class="py-16 lg:py-20"><div class="max-w-page mx-auto px-6"><h2 class="reveal text-[clamp(1.8rem,3.6vw,2.6rem)] font-extrabold leading-tight tracking-[-.02em] text-navy mb-10">Boekhoudtaal, maar dan in gewoon Nederlands</h2><dl class="stagger grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-9"><div class="border-t-4 border-sky pt-5"><dt class="font-bold text-[1.2rem] text-navy mb-1.5">Jaarrekening</dt><dd class="text-slate2">Het rapport van je jaar: wat je verdiende, wat je bezit en wat je nog moet betalen.</dd></div><div class="border-t-4 border-sky pt-5"><dt class="font-bold text-[1.2rem] text-navy mb-1.5">Voorlopige aanslag</dt><dd class="text-slate2">Een schatting van je belasting, die je alvast in delen betaalt of terugkrijgt.</dd></div><div class="border-t-4 border-sky pt-5"><dt class="font-bold text-[1.2rem] text-navy mb-1.5">Voorbelasting</dt><dd class="text-slate2">De btw die jij aan anderen betaalt en meestal mag terugvragen.</dd></div><div class="border-t-4 border-sky pt-5"><dt class="font-bold text-[1.2rem] text-navy mb-1.5">Liquiditeit</dt><dd class="text-slate2">Of er genoeg geld op de rekening staat om de rekeningen van deze maand te betalen.</dd></div><div class="border-t-4 border-sky pt-5"><dt class="font-bold text-[1.2rem] text-navy mb-1.5">Afschrijven</dt><dd class="text-slate2">De kosten van iets duurs, zoals een machine, verdelen over de jaren dat je het gebruikt.</dd></div><div class="border-t-4 border-sky pt-5"><dt class="font-bold text-[1.2rem] text-navy mb-1.5">Debiteuren en crediteuren</dt><dd class="text-slate2">Debiteuren moeten jou nog betalen. Crediteuren betaal jij nog.</dd></div></dl></div></section><section class="pb-24 lg:pb-28"><div class="max-w-page mx-auto px-6"><div class="reveal-scale bg-sky-soft rounded-[2rem] lg:rounded-[2.5rem] overflow-hidden grid lg:grid-cols-2"><div class="p-8 sm:p-10 lg:p-14 self-center"><h2 class="text-[clamp(1.8rem,3.6vw,2.6rem)] font-extrabold leading-tight tracking-[-.02em] text-navy mb-4">Staat je vraag er niet bij?</h2><p class="text-[1.08rem] text-slate2 mb-8">Bel gerust, we denken graag even mee. We zijn er van maandag tot en met vrijdag, van 08.00 tot 16.30.</p><div class="flex flex-wrap gap-3.5"><a href="contact.html" class="inline-flex items-center gap-2.5 bg-lime text-navy-ink font-semibold text-[17px] px-8 py-4 rounded-full hover:bg-lime-dark hover:-translate-y-0.5 transition-all shadow-[0_12px_28px_rgba(185,220,30,.42)]">Stel je vraag <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="tel:0165558002" class="inline-flex items-center bg-white border-2 border-navy/15 text-navy font-semibold text-[17px] px-8 py-4 rounded-full hover:border-navy hover:-translate-y-0.5 transition-all">0165 55 80 02</a></div></div><div class="imgfallback min-h-[260px] relative"><img src="assets/telefoon.jpg" alt="Vrouw aan de telefoon achter een bureau met een laptop" loading="lazy" class="absolute inset-0 w-full h-full object-cover"></div></div></div></section>
+</main>
+
+<!-- FOOTER -->
+<footer class="relative isolate bg-navy-ink text-white/70 pt-28 pb-12 lg:pt-36">
+  <svg class="pointer-events-none absolute -top-px left-0 w-full h-[48px] sm:h-[70px] lg:h-[100px] z-[1] rotate-180" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0,100 C300,74 560,96 820,52 C1050,14 1250,4 1440,46 L1440,100 Z" fill="#ffffff"/></svg>
+  <div class="relative z-[2] max-w-page mx-auto px-6 flex flex-wrap gap-8 justify-between items-start">
+    <div>
+      <div class="mb-4"><span class="inline-block bg-white rounded-2xl px-4 py-3"><img src="assets/logo.png" alt="van den Maagdenberg Advies en Administratie" class="h-10 w-auto"></span></div>
+      <p class="text-[14.5px]">© 2027 Van den Maagdenberg Administratie en Advies V.O.F., Roosendaal</p>
+    </div>
+    <nav class="flex flex-wrap gap-x-7 gap-y-2 text-[15px]" aria-label="Voetmenu">
+      <a href="index.html#diensten" class="py-1.5 hover:text-sky transition-colors">Diensten</a>
+      <a href="over-ons.html" class="py-1.5 hover:text-sky transition-colors">Over ons</a>
+      <a href="vragen.html" class="py-1.5 hover:text-sky transition-colors">Vragen</a>
+      <a href="contact.html" class="py-1.5 hover:text-sky transition-colors">Contact</a>
+      <a href="https://www.facebook.com/VanDenMaagdenbergAdviesEnAdministratie/" class="py-1.5 hover:text-sky transition-colors">Facebook</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>
