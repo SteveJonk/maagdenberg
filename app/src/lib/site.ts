@@ -12,28 +12,28 @@
  * component, or an editor's change will not show up there.
  */
 export const SITE_DEFAULTS = {
-  name: 'Fieldnote',
+  name: 'Van den Maagdenberg Advies en Administratie',
   description:
-    'A small design and engineering studio. We take on a handful of projects a year and stay on them until they are finished.',
+    'Administratie, belastingadvies en financieel advies voor ondernemers in Roosendaal en omgeving. Jij onderneemt, wij regelen de rest.',
   /** BCP 47 language tag. Sets `<html lang>` and `inLanguage` in the graph. */
-  language: 'en',
-  phone: '+31 (0)20 123 4567',
-  email: 'hello@fieldnote.example',
-  address: ['Prinsengracht 263', '1016 GV Amsterdam'],
+  language: 'nl',
+  phone: '0165 55 80 02',
+  email: 'info@nvdma.nl',
+  address: ['Vijfhuizenberg 157', '4708 AJ Roosendaal'],
   /** ISO 3166-1 alpha-2 code for the address above. Structured data only. */
   addressCountry: 'NL',
   /** Memberships, certifications, awards. Empty hides the footer row. */
-  badges: ['B CORP', 'ISO 27001'],
+  badges: [],
   /** Fixed bits of copy in the header, footer and 404 page. */
   interfaceText: {
     menuLabel: 'Menu',
     footerContactTitle: 'Contact',
-    notFoundMetaTitle: 'Page not found',
+    notFoundMetaTitle: 'Pagina niet gevonden',
     notFoundEyebrow: '404',
-    notFoundTitle: 'This page does not exist',
+    notFoundTitle: 'Deze pagina bestaat niet',
     notFoundBody:
-      'The link has expired, moved, or never existed. Head back to the home page, or get in touch if you were looking for something specific.',
-    notFoundButtonLabel: 'Back to home',
+      'De link is verlopen, verplaatst of heeft nooit bestaan. Ga terug naar de homepage, of neem contact op als je iets specifieks zocht.',
+    notFoundButtonLabel: 'Terug naar home',
   },
 } as const;
 

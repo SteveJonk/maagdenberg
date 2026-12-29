@@ -2,173 +2,276 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useEffect, useRef, useState } from 'react';
+import { Icon } from '@/components/ui/Icon';
 import { LogoMark } from '@/components/ui/LogoMark';
 import { useMobileNav } from '@/hooks/useMobileNav';
 import { useStickyTopbar } from '@/hooks/useStickyTopbar';
 import { cn } from '@/lib/cn';
-import { SITE_DEFAULTS, type NavLink } from '@/lib/site';
+import { SERVICES } from '@/lib/services';
 
-function isActivePath(pathname: string, href: string) {
-  if (href === '#' || href === '/') return pathname === href;
-  return pathname === href || pathname.startsWith(`${href}/`);
+function currentPage(pathname: string, href: string) {
+  return pathname === href ? ('page' as const) : undefined;
 }
 
-function DesktopNav({
-  links,
-  align = 'start',
-  stuck,
-}: {
-  links: NavLink[];
-  align?: 'start' | 'end';
-  stuck: boolean;
-}) {
-  const pathname = usePathname();
+function ServicesMenu({ pathname }: { pathname: string }) {
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onClick = (event: MouseEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      setOpen(false);
+      buttonRef.current?.focus();
+    };
+    document.addEventListener('click', onClick);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('click', onClick);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [open]);
 
   return (
-    <ul
-      className={cn(
-        'flex list-none items-center gap-[30px] max-lg:gap-[18px] max-md:hidden',
-        align === 'end' && 'justify-end',
-      )}
+    <div
+      ref={rootRef}
+      className='relative'
+      onBlur={(event) => {
+        // No relatedTarget means a click on something unfocusable; the click
+        // listener above decides about those.
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
+          setOpen(false);
+        }
+      }}
     >
-      {links.map((link) => {
-        const active = isActivePath(pathname, link.href);
-        return (
-          <li key={link.label}>
-            <Link
-              href={link.href}
-              className={cn(
-                'relative py-1.5 text-nav font-medium transition-colors duration-[400ms] ease-brand max-lg:text-[0.79rem]',
-                stuck ? 'text-fg' : 'text-white',
-                'after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-right after:scale-x-0 after:bg-current',
-                'after:transition-transform after:duration-[350ms] after:ease-brand',
-                'hover:after:origin-left hover:after:scale-x-100',
-                active && 'after:origin-left after:scale-x-100',
-              )}
-            >
-              {link.label}
-            </Link>
-          </li>
-        );
-      })}
-    </ul>
+      <button
+        ref={buttonRef}
+        type='button'
+        aria-expanded={open}
+        aria-controls='dienstenMenu'
+        onClick={() => setOpen((prev) => !prev)}
+        className='inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 transition-colors hover:bg-surface-alt'
+      >
+        Diensten{' '}
+        <Icon
+          name='chevron'
+          size={16}
+          strokeWidth={2.6}
+          className={cn('transition-transform duration-200 ease-[ease]', open && 'rotate-180')}
+        />
+      </button>
+      <div
+        id='dienstenMenu'
+        className={cn(
+          'absolute top-full left-1/2 -ml-[290px] w-[580px] pt-4 transition-all duration-[180ms] ease-[ease]',
+          open ? 'visible opacity-100' : 'invisible -translate-y-1.5 opacity-0',
+        )}
+      >
+        <ul className='grid grid-cols-2 gap-1.5 rounded-[1.75rem] bg-surface p-3 shadow-menu ring-1 ring-heading/5'>
+          {SERVICES.map((service) => (
+            <li key={service.href}>
+              <Link
+                href={service.href}
+                aria-current={currentPage(pathname, service.href)}
+                onClick={() => setOpen(false)}
+                className='flex items-center gap-3.5 rounded-2xl px-3.5 py-3 font-semibold text-heading transition-colors hover:bg-surface-alt aria-[current=page]:bg-surface-alt aria-[current=page]:text-accent-strong'
+              >
+                <span className='grid size-10 shrink-0 place-items-center rounded-xl bg-inverse text-accent'>
+                  <Icon name={service.icon} />
+                </span>
+                {service.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
   );
 }
 
-function Burger({
-  label,
+const desktopLinkClass =
+  'rounded-full px-4 py-2.5 transition-colors hover:bg-surface-alt aria-[current=page]:bg-surface-alt aria-[current=page]:text-accent-strong';
+
+const mobileLinkClass =
+  'nav-item block border-b border-surface-alt py-4 text-[1.35rem] font-bold text-heading aria-[current=page]:text-accent-strong';
+
+function MobileNav({
+  pathname,
   open,
-  stuck,
-  onToggle,
+  onClose,
 }: {
-  label: string;
+  pathname: string;
   open: boolean;
-  stuck: boolean;
-  onToggle: () => void;
+  onClose: () => void;
 }) {
-  const barTone = open || stuck ? 'bg-inverse' : 'bg-white';
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (open) dialog?.showModal();
+    else dialog?.close();
+  }, [open]);
 
   return (
-    <button
-      type='button'
-      aria-label={label}
-      aria-expanded={open}
-      onClick={onToggle}
-      className='relative z-[130] mr-[-8px] hidden size-11 max-md:block'
+    <dialog
+      ref={dialogRef}
+      id='mobileNav'
+      aria-label='Mobiel menu'
+      onClose={onClose}
+      onClick={(event) => {
+        // The dialog itself is only hit on its backdrop or padding.
+        const target = event.target as Element;
+        if (event.clientX < event.currentTarget.getBoundingClientRect().left || target.closest('a')) {
+          onClose();
+        }
+      }}
+      className='nav-panel fixed top-0 right-0 left-auto h-dvh max-h-none w-[86%] max-w-[380px] overflow-y-auto overscroll-contain bg-surface px-7 pt-6 pb-8 text-fg shadow-drawer'
     >
-      <span
-        className={cn(
-          'absolute left-[9px] h-[1.5px] w-[26px] transition duration-300 ease-brand',
-          barTone,
-          open ? 'top-[22px] rotate-45' : 'top-[15px]',
-        )}
-      />
-      <span
-        className={cn(
-          'absolute top-[22px] left-[9px] h-[1.5px] w-[26px] transition duration-300 ease-brand',
-          barTone,
-          open && 'opacity-0',
-        )}
-      />
-      <span
-        className={cn(
-          'absolute left-[9px] h-[1.5px] w-[26px] transition duration-300 ease-brand',
-          barTone,
-          open ? 'top-[22px] -rotate-45' : 'top-[29px]',
-        )}
-      />
-    </button>
+      <nav aria-label='Mobiel menu' className='flex min-h-full flex-col'>
+        <div className='mb-8 flex items-center justify-between'>
+          <span className='text-[13px] font-semibold tracking-[.14em] text-accent-strong uppercase'>
+            Menu
+          </span>
+          <button
+            type='button'
+            aria-label='Menu sluiten'
+            onClick={onClose}
+            className='grid size-12 place-items-center rounded-2xl bg-surface-alt text-heading'
+          >
+            <Icon name='close' strokeWidth={2.4} />
+          </button>
+        </div>
+        <details
+          key={pathname}
+          open={SERVICES.some((service) => service.href === pathname)}
+          className='nav-item group border-b border-surface-alt'
+        >
+          <summary className='flex cursor-pointer list-none items-center justify-between py-4 text-[1.35rem] font-bold text-heading'>
+            Diensten{' '}
+            <Icon
+              name='chevron'
+              size={22}
+              strokeWidth={2.6}
+              className='transition-transform duration-200 ease-[ease] group-open:rotate-180'
+            />
+          </summary>
+          <ul className='-mt-1 pb-4'>
+            {SERVICES.map((service) => (
+              <li key={service.href}>
+                <Link
+                  href={service.href}
+                  aria-current={currentPage(pathname, service.href)}
+                  className='block py-2.5 text-[1.08rem] font-medium text-muted aria-[current=page]:font-semibold aria-[current=page]:text-accent-strong'
+                >
+                  {service.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </details>
+        <Link
+          href='/over-ons'
+          aria-current={currentPage(pathname, '/over-ons')}
+          className={mobileLinkClass}
+        >
+          Over ons
+        </Link>
+        <Link
+          href='/vragen'
+          aria-current={currentPage(pathname, '/vragen')}
+          className={mobileLinkClass}
+        >
+          Vragen
+        </Link>
+        <Link
+          href='/contact'
+          aria-current={currentPage(pathname, '/contact')}
+          className='nav-item mt-8 inline-flex items-center justify-center gap-2.5 rounded-full bg-brand px-7 py-4 text-btn font-semibold text-brand-fg shadow-btn'
+        >
+          Plan een kennismaking
+        </Link>
+        <div className='nav-item mt-auto pt-8 text-[15px] text-muted'>
+          <a href='tel:0165558002' className='block text-[1.05rem] font-semibold text-heading'>
+            0165 55 80 02
+          </a>
+          <a href='mailto:info@nvdma.nl' className='block'>
+            info@nvdma.nl
+          </a>
+        </div>
+      </nav>
+    </dialog>
   );
 }
 
-type SiteHeaderProps = {
-  siteName?: string;
-  menuLabel?: string;
-  navLeft?: NavLink[] | null;
-  navRight?: NavLink[] | null;
-};
-
-export function SiteHeader({
-  siteName = SITE_DEFAULTS.name,
-  menuLabel = SITE_DEFAULTS.interfaceText.menuLabel,
-  navLeft = [],
-  navRight = [],
-}: SiteHeaderProps) {
+export function SiteHeader() {
+  const pathname = usePathname();
   const stuck = useStickyTopbar();
   const { open, toggle, close } = useMobileNav();
-  const left = navLeft ?? [];
-  const right = navRight ?? [];
-  const navMobile = left.concat(right);
+  const isHome = pathname === '/';
 
   return (
     <>
-      <div
+      <header
         className={cn(
-          'fixed inset-x-0 top-0 z-[120] grid grid-cols-[1fr_auto_1fr] items-center gap-[30px] px-wrap',
-          'transition-[padding,background-color,box-shadow] duration-[400ms] ease-brand',
-          stuck ? 'bg-surface py-2.5 shadow-topbar' : 'bg-transparent py-5',
-          'max-md:flex max-md:justify-between max-md:gap-4 max-md:px-wrap-md',
-          stuck ? 'max-md:py-[9px]' : 'max-md:py-[14px]',
-          'max-xs:px-wrap-sm',
-          'before:pointer-events-none before:absolute before:inset-0 before:-z-10',
-          'before:bg-gradient-to-b before:from-[rgba(28,22,19,0.5)] before:to-transparent',
-          'before:transition-opacity before:duration-[400ms] before:ease-brand',
-          (stuck || open) && 'before:opacity-0',
+          'sticky top-0 z-50 bg-surface/80 backdrop-blur-lg transition-shadow duration-300',
+          stuck && 'shadow-topbar',
         )}
       >
-        <DesktopNav links={left} stuck={stuck} />
-        <Link href='/' aria-label={siteName}>
-          <LogoMark name={siteName} stuck={stuck} />
-        </Link>
-        <DesktopNav links={right} align='end' stuck={stuck} />
-        <Burger label={menuLabel} open={open} stuck={stuck} onToggle={toggle} />
-      </div>
-
-      <nav
-        aria-hidden={!open}
-        className={cn(
-          'fixed inset-0 z-[115] flex flex-col justify-center gap-1.5 bg-surface px-wrap',
-          'transition-transform duration-[550ms] ease-brand',
-          open ? 'translate-y-0' : '-translate-y-full',
-          'max-md:justify-start max-md:overflow-y-auto max-md:px-wrap-md max-md:pt-[110px] max-md:pb-11',
-          'max-xs:px-wrap-sm',
-        )}
-      >
-        {navMobile.map((link) => (
+        <div className='mx-auto flex max-w-site items-center justify-between gap-6 px-wrap py-4'>
           <Link
-            key={link.label}
-            href={link.href}
-            onClick={close}
-            className={cn(
-              'border-b border-fg/10 py-[9px] font-display text-[2rem]',
-              'max-md:py-[13px] max-md:text-[1.72rem]',
-              'max-xs:py-[11px] max-xs:text-[1.5rem]',
-            )}
+            href={isHome ? '#top' : '/'}
+            aria-label={`Van den Maagdenberg Advies en Administratie, naar ${isHome ? 'boven' : 'de homepage'}`}
+            className='shrink-0'
           >
-            {link.label}
+            <LogoMark className='h-14 lg:h-16' />
           </Link>
-        ))}
-      </nav>
+
+          <nav
+            aria-label='Hoofdmenu'
+            className='hidden items-center gap-1 text-nav font-medium lg:flex'
+          >
+            <ServicesMenu pathname={pathname} />
+            <Link
+              href='/over-ons'
+              aria-current={currentPage(pathname, '/over-ons')}
+              className={desktopLinkClass}
+            >
+              Over ons
+            </Link>
+            <Link
+              href='/vragen'
+              aria-current={currentPage(pathname, '/vragen')}
+              className={desktopLinkClass}
+            >
+              Vragen
+            </Link>
+            <Link
+              href='/contact'
+              aria-current={currentPage(pathname, '/contact')}
+              className='ml-3 inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 font-semibold text-brand-fg shadow-btn-sm transition-all hover:-translate-y-0.5 hover:bg-brand-hover'
+            >
+              Plan een kennismaking
+            </Link>
+          </nav>
+
+          <button
+            type='button'
+            aria-label='Menu openen'
+            aria-expanded={open}
+            aria-controls='mobileNav'
+            onClick={toggle}
+            className='grid size-12 place-items-center rounded-2xl border-2 border-surface-alt text-heading lg:hidden'
+          >
+            <Icon name='menu' size={22} strokeWidth={2.2} />
+          </button>
+        </div>
+      </header>
+      <MobileNav pathname={pathname} open={open} onClose={close} />
     </>
   );
 }

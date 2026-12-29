@@ -16,15 +16,15 @@ export function Eyebrow({
   className,
 }: EyebrowProps) {
   return (
-    <span
+    <p
       className={cn(
-        "mb-[18px] block text-eyebrow font-semibold uppercase",
-        light ? "text-white/80" : accent ? "text-accent" : "text-brand-deep",
-        "max-sm:mb-[13px] max-sm:tracking-[0.16em]",
+        "mb-4 flex items-center gap-3 text-eyebrow font-semibold uppercase",
+        light ? "text-white/80" : accent ? "text-accent" : "text-accent-strong",
         className,
       )}
     >
+      <span className="h-[3px] w-7 rounded bg-accent" />
       {children}
-    </span>
+    </p>
   );
 }

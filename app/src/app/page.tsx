@@ -1,48 +1,43 @@
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
-import { JsonLd } from '@/components/JsonLd';
-import { PageBuilder } from '@/components/PageBuilder';
-import { HOME_SLUG } from '@/lib/links';
-import { client } from '@/sanity/client';
-import { sanityCache } from '@/sanity/fetch';
-import { pageFaqs, pageJsonLd } from '@/lib/json-ld';
-import { pageMetadata, seoImageUrl } from '@/sanity/metadata';
-import { getSiteInformation } from '@/sanity/site-information';
-import { PAGE_QUERY } from '@/sanity/queries';
+import { ContactSection } from '@/components/sections/ContactSection';
+import { Audience } from '@/components/sections/home/Audience';
+import { HomeFaq } from '@/components/sections/home/HomeFaq';
+import { HomeHero } from '@/components/sections/home/HomeHero';
+import { HowItWorks } from '@/components/sections/home/HowItWorks';
+import { KeyFacts } from '@/components/sections/home/KeyFacts';
+import { Reviews } from '@/components/sections/home/Reviews';
+import { ServicesGrid } from '@/components/sections/home/ServicesGrid';
+import { Switching } from '@/components/sections/home/Switching';
+import { WhyUs } from '@/components/sections/home/WhyUs';
+import { TeamSection } from '@/components/sections/TeamSection';
 
-const options = sanityCache;
+// The description is the layout's default.
+export const metadata: Metadata = {
+  title: { absolute: 'Van den Maagdenberg Administratie en Advies' },
+};
 
-export async function generateMetadata(): Promise<Metadata> {
-  const page = await client.fetch(PAGE_QUERY, { slug: HOME_SLUG }, options);
-
-  return pageMetadata(page, { isHome: true });
-}
-
-export default async function HomePage() {
-  const [page, site] = await Promise.all([
-    client.fetch(PAGE_QUERY, { slug: HOME_SLUG }, options),
-    getSiteInformation(),
-  ]);
-
-  if (!page) {
-    notFound();
-  }
-
+export default function HomePage() {
   return (
-    <>
-      <JsonLd
-        data={pageJsonLd({
-          path: '/',
-          title: page.seo?.title || page.title,
-          description: page.seo?.description,
-          imageUrl: seoImageUrl(page.seo),
-          faqs: pageFaqs(page.content),
-          language: site.language,
-        })}
+    <main id='main'>
+      <HomeHero />
+      <KeyFacts />
+      <ServicesGrid />
+      <Audience />
+      <TeamSection
+        image={{
+          src: '/images/aan-tafel.jpg',
+          alt: 'Handen boven documenten op een tafel met laptops',
+        }}
       />
-      <main>
-        <PageBuilder content={page.content} path='/' />
-      </main>
-    </>
+      <HowItWorks />
+      <Switching />
+      <WhyUs />
+      <Reviews />
+      <HomeFaq />
+      <ContactSection
+        title='Even sparren over jouw situatie?'
+        body='Laat je gegevens achter, dan bellen we je binnen één werkdag terug. Je zit nergens aan vast.'
+      />
+    </main>
   );
 }

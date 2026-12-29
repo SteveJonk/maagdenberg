@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/cn';
+import { Icon } from './Icon';
 import { IconArrow } from './IconArrow';
 import Link from 'next/link';
 
@@ -26,23 +27,22 @@ export const arrowLinkCircClass = {
 type ArrowLinkProps = {
   href: string;
   children: ReactNode;
-  iconSize?: number;
   className?: string;
+  'aria-label'?: string;
 };
 
-/** Standalone text link with circular arrow (renders as `<a>`). */
-export function ArrowLink({
-  href,
-  children,
-  iconSize = 13,
-  className,
-}: ArrowLinkProps) {
+/** Standalone text link with an arrow that slides out on hover. */
+export function ArrowLink({ href, children, className, ...rest }: ArrowLinkProps) {
   return (
-    <Link href={href} className={cn(arrowLinkClass, className)}>
-      {children}{' '}
-      <span className={arrowLinkCircClass.md}>
-        <IconArrow size={iconSize} />
-      </span>
+    <Link
+      href={href}
+      className={cn(
+        'inline-flex items-center gap-2 font-semibold text-accent-strong transition-all hover:gap-3',
+        className,
+      )}
+      {...rest}
+    >
+      {children} <Icon name='arrow' size={17} strokeWidth={2.6} />
     </Link>
   );
 }
@@ -54,7 +54,7 @@ type ArrowLinkLabelProps = {
   className?: string;
 };
 
-/** Same look as ArrowLink, but as a `<span>` for nesting inside another link. */
+/** Label with a circular arrow, as a `<span>` for nesting inside another link. */
 export function ArrowLinkLabel({
   children,
   iconSize = 12,
